@@ -1,0 +1,63 @@
+name: Cubical torus pilot
+on:
+  push:
+    branches: [experiment/cubical-torus]
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: haskell-actions/setup@v2
+        with:
+          ghc-version: '9.10.2'
+          cabal-version: '3.12.1.0'
+          cabal-update: true
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cabal/packages
+            ~/.cabal/store
+            ~/.cabal/bin
+          key: agda-2.8.0-ghc-9.10.2-cabal-3.12.1.0
+      - name: Install official Agda source
+        shell: bash
+        run: |
+          if [ ! -x "$HOME/.cabal/bin/agda" ]; then
+            git clone --depth 1 --branch v2.8.0 https://github.com/agda/agda.git agda-source
+            cd agda-source
+            test "$(git rev-parse HEAD)" = 3d04bacca842729f9c0869b9287256321b5f450f
+            cabal install --overwrite-policy=always --ghc-options='-O1 +RTS -M6G -RTS'
+          fi
+          "$HOME/.cabal/bin/agda" --version
+      - name: Obtain matching Cubical release
+        shell: bash
+        run: |
+          git clone --depth 1 --branch v0.9 https://github.com/agda/cubical.git cubical-library
+          test "$(git -C cubical-library rev-parse HEAD)" = b150186d2544e7efeddd31e5d14a8b9ecbb100f7
+          printf '%s\n' "$GITHUB_WORKSPACE/cubical-library/cubical.agda-lib" > "$RUNNER_TEMP/libraries"
+          git -C cubical-library rev-parse HEAD
+      - name: Typecheck import, examples and homomorphism
+        shell: bash
+        run: |
+          set -euo pipefail
+          AGDA="$HOME/.cabal/bin/agda"
+          LIB="$RUNNER_TEMP/libraries"
+          "$AGDA" --library-file "$LIB" -l cubical-0.9 -i CubicalPilot CubicalPilot/ImportGate.agda
+          "$AGDA" --library-file "$LIB" -l cubical-0.9 -i CubicalPilot CubicalPilot/TorusPilot.agda
+          "$AGDA" --library-file "$LIB" -l cubical-0.9 -i CubicalPilot CubicalPilot/TorusHom.agda
+      - name: Reject wrong winding
+        shell: bash
+        run: |
+          set -euo pipefail
+          if "$HOME/.cabal/bin/agda" --library-file "$RUNNER_TEMP/libraries" -l cubical-0.9 -i CubicalPilot CubicalPilot/TorusPilotNegative.agda > "$RUNNER_TEMP/negative.log" 2>&1; then
+            echo 'Wrong winding unexpectedly accepted'
+            exit 1
+          fi
+          cat "$RUNNER_TEMP/negative.log"
+          if ! grep -Eq 'does not match|not equal|UnequalTerms' "$RUNNER_TEMP/negative.log"; then
+            echo 'Negative control failed for an unrelated reason'
+            exit 1
+          fi
