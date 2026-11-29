@@ -10,7 +10,7 @@ results.
 - ✅ No `sorry`, no `native_decide`, no new axioms (the only exceptions are the comparator challenges
   `FormalizationsTest/Comparator/Challenge*.lean`: they state the trusted statements with `sorry` by design, are not
   part of any build target, and `lake comparator` checks the solutions against them).
-  All 2758 main results depend only on the standard axioms
+  All 2771 main results depend only on the standard axioms
   (`propext`, `Classical.choice`, `Quot.sound`), checked by `scripts/check_axioms.sh` on every push (CI).
   The choice-free core of `SetTheory.Ordinal.Gentzen` depends on `propext` alone.
 - 🔬 Most files are the machine-checked core of a research note: the identities and finite certificates a paper
@@ -235,6 +235,7 @@ commitment; Lake does not enforce it.
 | | `Descartes` 🆕 | The Budan–Fourier count at `0` is Mathlib's `Polynomial.signVariations` |
 | | `NewtonInequalities` 🆕 | Newton's inequalities `e_k² C(n,k−1) C(n,k+1) ≥ e_{k−1} e_{k+1} C(n,k)²` for real-rooted polynomials; log-concavity of the normalized means; real-rootedness survives `derivative` and `reverse` |
 | | `AlternatingRoots` 🆕 | Alternating coefficients of a monic real polynomial force all roots >= 0; real symmetric matrices with alternating charpoly are PSD (`AlternatingRoots.root_nonneg_of_alternating`, `AlternatingRoots.posSemidef_of_charpoly_alternating`). |
+| | `IsolationCount` 🆕 | Roots of a real polynomial isolated by `d` ordered sign-change intervals: one simple root per interval; count above a threshold (`IsolationCount.isolation_roots`, `IsolationCount.isolation_count_above`, `IsolationCount.isolation_count_above_nb`). |
 | `Analysis.SpecialFunctions.Airy` | `PowerSeries` 🆕 | The Airy recurrence `c_{k+3} = c_k/((k+2)(k+3))` gives `y'' = X y` in `ℚ⟦X⟧` |
 | | `Basic` 🆕 | The real Airy functions are entire and solve `y'' = x y`; zeros unbounded below (Sturm comparison from Rolle and the IVT); dominant solutions do not decay; a recessive solution by reduction of order and an entire one; infinitely many quantum-bouncer levels |
 | | `Perturbation` 🆕 | `w = u²` for `u'' = (x − E) u` satisfies `w''' = 4 (x − E) w' + 2 w` |
@@ -345,6 +346,7 @@ commitment; Lake does not enforce it.
 | | `SchurRank` 🆕 | Rank of a block matrix through its Schur complement, and the PSD rank certificate A ≻ 0, zero Schur complement ⇒ PSD of rank \|A\| (`Matrix.rank_fromBlocks_of_isUnit₁₁`, `Matrix.posSemidef_rank_of_schur_eq_zero`). |
 | | `BiquadraticOrthogonal` 🆕 | Orthogonal change of variables in the biquadratic form P_H: P_H(x, Dy) = P_{DᵀHD}(x, y) and transport of sums of squares of bilinear forms, including signed-graph switching (`BiquadraticSOS.P_mulVec_orthogonal`, `BiquadraticSOS.sos_transport`). |
 | | `IntOrthonormal` 🆕 | Integer vectors of norm one are ±e_i, and the columns of an integer matrix with AᵀA = I are signed unit vectors in distinct rows (`IntOrthonormal.eq_single_of_dotProduct_self_eq_one`, `IntOrthonormal.columns_of_transpose_mul_self`). |
+| `Logic` | `SynapseGate` 🆕 | Decision rule of the SYNAPSE receipt: acceptance and rejection characterised, monotone under ablation, bounded impossibility for indistinguishable views (`SynapseGate.decidir_aceptada_iff`, `SynapseGate.monotonia`, `SynapseGate.indistinguibles_no_aceptan`). |
 | `MachineLearning.ReLU` | `MaxFive` 🆕 | Bakaev et al. (2025): `max(x₁,…,x₅)` is computed by a ReLU network with two hidden layers (refutes the `⌈log₂ n⌉` depth conjecture at n = 5). |
 | `MeasureTheory` | `PappusGuldin` 🆕 | Pappus–Guldin: the solid of revolution of a measurable region `R` has volume `2π ∫_R r` (via polar coordinates). |
 | | `Torricelli` 🆕 | Torricelli's trumpet: volume `π`, and with the unit cylinder the volume of the cylinder of radius `√2`; infinite cross-section and surface (on our Pappus–Guldin). |

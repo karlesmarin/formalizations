@@ -12,6 +12,7 @@ public import Formalizations.Analysis.Polynomial.RealRoots.Sturm
 public import Formalizations.Analysis.Polynomial.RealRoots.VirtualRoots.Basic
 public import Formalizations.Analysis.Polynomial.RealRoots.VirtualRoots.Count
 public import Formalizations.Analysis.Polynomial.RealRoots.AlternatingRoots
+public import Formalizations.Analysis.Polynomial.RealRoots.IsolationCount
 public import Formalizations.Analysis.Polynomial.McMullin
 public import Formalizations.Analysis.SpecialFunctions.Airy.Basic
 public import Formalizations.Analysis.SpecialFunctions.Airy.Perturbation
@@ -330,3 +331,4 @@ public import Formalizations.Reusable.LinearAlgebra
 public import Formalizations.Reusable.MeasureTheory
 public import Formalizations.Reusable.NumberTheory
 public import Formalizations.Reusable.Polynomial
+public import Formalizations.Logic.SynapseGate

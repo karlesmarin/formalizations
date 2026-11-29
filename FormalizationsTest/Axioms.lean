@@ -2768,3 +2768,13 @@ import Formalizations
 #print axioms Formalizations.Reusable.virtualRoots_derivative_count_le
 #print axioms Formalizations.Reusable.virtualRoots_count_le_derivative_add_one
 #print axioms Formalizations.Reusable.gate_time_ge_eigenphase_gap
+#print axioms SynapseGate.decidir_aceptada_iff
+#print axioms SynapseGate.decidir_rechazada_iff
+#print axioms SynapseGate.declarado_no_acepta
+#print axioms SynapseGate.monotonia
+#print axioms SynapseGate.indistinguibles_no_aceptan
+#print axioms IsolationCount.isolation_roots
+#print axioms IsolationCount.isolation_count_above
+#print axioms IsolationCount.isolation_count_above_mult
+#print axioms IsolationCount.iso_order_of_neighbors
+#print axioms IsolationCount.isolation_count_above_nb
