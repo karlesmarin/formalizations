@@ -27,7 +27,7 @@ with the author's implementation on all 680 combinations of 1 to 4 obligations.
 
 ## References
 
-* C. Marín, *SYNAPSE v2: Evidence Receipts and Verification Limits for AI Agents in Mathematical Research*, working draft (29 November 2026). Earlier version: *SYNAPSE* (v1), Zenodo (2026), doi:10.5281/zenodo.18614899.
+* C. Marín, *SYNAPSE v2: Evidence Receipts and Verification Limits for AI Agents in Mathematical Research*, working draft (29 November 2026).
 -/
 
 @[expose] public section
