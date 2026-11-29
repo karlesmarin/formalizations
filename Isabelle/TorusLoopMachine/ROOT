@@ -1,0 +1,8 @@
+chapter AFP
+
+session "Torus_Word_Machine" (AFP) = Circle_Torus_Algebraic_Topology +
+  theories
+    Torus_Word_Machine
+    Torus_Geometric_Loops
+    Torus_Polygonal_Loops
+    Torus_Sample_Lifting
