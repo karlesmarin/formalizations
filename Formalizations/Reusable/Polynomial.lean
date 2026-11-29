@@ -9,6 +9,7 @@ public import Formalizations.Analysis.Polynomial.RealRoots.RealRooted
 public import Formalizations.Analysis.Polynomial.RealRoots.NewtonInequalities
 public import Formalizations.Analysis.Polynomial.RealRoots.Sturm
 public import Formalizations.Analysis.Polynomial.RealRoots.BudanFourier
+public import Formalizations.Analysis.Polynomial.RealRoots.VirtualRoots.Count
 public import Formalizations.RingTheory.Polynomial.Chebyshev.Docagne
 
 /-!
@@ -233,5 +234,33 @@ theorem chebyshev_S_docagne (R : Type*) [CommRing R] (p q : ℤ) :
         Polynomial.Chebyshev.S R q * Polynomial.Chebyshev.S R (p - 1) =
       - Polynomial.Chebyshev.S R (p - q - 1) :=
   Orbit.S_docagne R p q
+
+/-- **Virtual-root count, derivative lower bound.** On a bracketing interval `lo ≤ hi`,
+the number of virtual roots of `p'` strictly above `x` is at most the number for `p`.
+Together with `virtualRoots_count_le_derivative_add_one`, this makes one recursive
+root-counting step change the count by either zero or one.
+
+* Archive: `VirtualRoots.N_deriv_le_N` (`Formalizations.Analysis.Polynomial.RealRoots.VirtualRoots.Count`).
+* Classical reference: derivative interlacing; this virtual-root formulation is from the archive.
+* Example: compare `p = X² - 1` and its derivative at `x = 0`. -/
+theorem virtualRoots_derivative_count_le {lo hi : ℝ} (hab : lo ≤ hi)
+    (p : Polynomial ℝ) (x : ℝ) :
+    ((VirtualRoots.vroots lo hi (Polynomial.derivative p) : Multiset ℝ).filter
+      (fun r => x < r)).card ≤
+      ((VirtualRoots.vroots lo hi p : Multiset ℝ).filter (fun r => x < r)).card :=
+  VirtualRoots.N_deriv_le_N hab p x
+
+/-- **Virtual-root count, derivative upper bound.** On `lo ≤ hi`, the number of
+virtual roots of `p` strictly above `x` exceeds the number for `p'` by at most one.
+
+* Archive: `VirtualRoots.N_le_N_deriv_succ` (`Formalizations.Analysis.Polynomial.RealRoots.VirtualRoots.Count`).
+* Classical reference: derivative interlacing; this virtual-root formulation is from the archive.
+* Example: combine with `virtualRoots_derivative_count_le` to bound a recursive count. -/
+theorem virtualRoots_count_le_derivative_add_one {lo hi : ℝ} (hab : lo ≤ hi)
+    (p : Polynomial ℝ) (x : ℝ) :
+    ((VirtualRoots.vroots lo hi p : Multiset ℝ).filter (fun r => x < r)).card ≤
+      ((VirtualRoots.vroots lo hi (Polynomial.derivative p) : Multiset ℝ).filter
+        (fun r => x < r)).card + 1 :=
+  VirtualRoots.N_le_N_deriv_succ hab p x
 
 end Formalizations.Reusable

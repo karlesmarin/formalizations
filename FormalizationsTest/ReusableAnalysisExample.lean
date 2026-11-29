@@ -5,6 +5,9 @@ same code a user pastes into a file of their own project (README, section "Reusa
 import Formalizations.Reusable.Analysis
 
 open Formalizations.Reusable Real Set
+open scoped Matrix Matrix.Norms.L2Operator
+open NormedSpace QSL.Qudit
+open QSL.TwoQubit (act)
 
 /-- The zero set of a solution of `y'' = x y` is not bounded below. -/
 example (f f' : ℝ → ℝ) (hf : ∀ x, HasDerivAt f (f' x) x)
@@ -134,3 +137,22 @@ example : 2 * Dilog.rogersL (1 / 2) = Dilog.rogersL (1 / 4) + 2 * Dilog.rogersL 
 example : (Dilog.Li₂c Complex.I).im = Dilog.catalanConst := by
   rw [Li₂c_I, Complex.add_im, Complex.ofReal_im, Complex.mul_im]
   simp
+
+/-- R0085: `gate_time_ge_eigenphase_gap` turns a certified eigenphase gap into a
+lower bound on total gate time when the width Ω is positive. -/
+example {n : Type*} [Fintype n] [DecidableEq n]
+    (Ω : ℝ) (hΩpos : 0 < Ω) (steps : List (ℝ × ℝ × Matrix n n ℂ))
+    (hτ : ∀ s ∈ steps, 0 ≤ s.1) (hH : ∀ s ∈ steps, s.2.2.IsHermitian)
+    (hΩ : ∀ s ∈ steps, ‖s.2.2 - (s.2.1 : ℂ) • (1 : Matrix n n ℂ)‖ ≤ Ω / 2)
+    (ω : ℂ) (G : Matrix n n ℂ)
+    (hUG : (steps.map fun s => exp ((-(s.1 : ℂ) * Complex.I) • s.2.2)).prod = ω • G)
+    (ej ek : EuclideanSpace ℂ n) (hj : ‖ej‖ = 1) (hk : ‖ek‖ = 1)
+    (hjk : inner ℂ ej ek = 0) (φj φk : ℝ)
+    (hGj : act G ej = Complex.exp (φj * Complex.I) • ej)
+    (hGk : act G ek = Complex.exp (φk * Complex.I) • ek)
+    (hgap : |φj - φk| ≤ Real.pi) :
+    |φj - φk| / Ω ≤ (steps.map Prod.fst).sum := by
+  apply (div_le_iff₀ hΩpos).2
+  simpa only [mul_comm] using
+    gate_time_ge_eigenphase_gap Ω steps hτ hH hΩ ω G hUG ej ek hj hk hjk
+      φj φk hGj hGk hgap

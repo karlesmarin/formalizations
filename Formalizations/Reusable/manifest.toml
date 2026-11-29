@@ -1,4 +1,4 @@
-# Manifest of the reusable layer of karlesmarin/formalizations (package version 0.15.0).
+# Manifest of the reusable layer of karlesmarin/formalizations (package version 0.16.0).
 # One entry per theorem `Formalizations.Reusable.<name>`. Each is proved by the archive theorem in `archive_decl`
 # (no proof is copied). Usage examples, one file per area with that area's minimal import:
 # FormalizationsTest/Reusable<Area>Example.lean (all of them together: FormalizationsTest/ReusableExamples.lean).
@@ -10,7 +10,7 @@
 
 [layer]
 package = "formalizations"
-version = "0.15.0"
+version = "0.16.0"
 lean = "leanprover/lean4:v4.35.0"
 mathlib = "f0b4c8150aa0dbc758aff1291410c5ae335aff3a"
 import_all = "Formalizations.Reusable"
@@ -1408,3 +1408,54 @@ role = "showcase"
 upstream_candidate = false
 upstream_reason = "Uses the archive’s Hashimoto matrix with Mathlib’s graph matrices, determinants and formal power series."
 repo_dependencies = ["Formalizations.Combinatorics.SimpleGraph.Ihara.Bass"]
+
+[[entry]]
+id = "R0083"
+lean_name = "Formalizations.Reusable.virtualRoots_derivative_count_le"
+statement = "For lo ≤ hi and every real polynomial p, the number of virtual roots of p' strictly above x is at most the number of virtual roots of p strictly above x."
+area = "Polynomial"
+msc = "12D10"
+import = "Formalizations.Reusable.Polynomial"
+archive_module = "Formalizations.Analysis.Polynomial.RealRoots.VirtualRoots.Count"
+archive_decl = "VirtualRoots.N_deriv_le_N"
+paper = "none"
+classical_reference = "Derivative interlacing; virtual-root formulation in the archive"
+status = "reusable"
+role = "API"
+upstream_candidate = false
+upstream_reason = "Uses the archive's virtual-root list; Mathlib does not define that list."
+repo_dependencies = ["Formalizations.Analysis.Polynomial.RealRoots.VirtualRoots.Basic"]
+
+[[entry]]
+id = "R0084"
+lean_name = "Formalizations.Reusable.virtualRoots_count_le_derivative_add_one"
+statement = "For lo ≤ hi and every real polynomial p, the number of virtual roots of p strictly above x is at most one plus the number of virtual roots of p' strictly above x."
+area = "Polynomial"
+msc = "12D10"
+import = "Formalizations.Reusable.Polynomial"
+archive_module = "Formalizations.Analysis.Polynomial.RealRoots.VirtualRoots.Count"
+archive_decl = "VirtualRoots.N_le_N_deriv_succ"
+paper = "none"
+classical_reference = "Derivative interlacing; virtual-root formulation in the archive"
+status = "reusable"
+role = "API"
+upstream_candidate = false
+upstream_reason = "Uses the archive's virtual-root list; Mathlib does not define that list."
+repo_dependencies = ["Formalizations.Analysis.Polynomial.RealRoots.VirtualRoots.Basic"]
+
+[[entry]]
+id = "R0085"
+lean_name = "Formalizations.Reusable.gate_time_ge_eigenphase_gap"
+statement = "For a product of nonnegative-time Hermitian evolutions with spectral width bounded by Ω, implementing a gate up to global phase, the gap of two orthonormal eigenvectors with eigenphases differing by at most π is at most Ω times total time."
+area = "Analysis"
+msc = "81P45"
+import = "Formalizations.Reusable.Analysis"
+archive_module = "Formalizations.Physics.QuantumMechanics.SpeedLimit.GateEigenphases"
+archive_decl = "QSL.Gate.gate_time_ge_eigenphase_gap"
+paper = "none (the archive cites Nelson–Barnes, arXiv:2604.23031, eq. 3)"
+classical_reference = "Mandelstam–Tamm type quantum speed limit; see assumptions in the theorem"
+status = "reusable"
+role = "API"
+upstream_candidate = false
+upstream_reason = "Uses the archive's gate action and Hilbert-space setup; Mathlib has no matching gate-time statement."
+repo_dependencies = ["Formalizations.Physics.QuantumMechanics.SpeedLimit.GateEigenphases"]

@@ -16,6 +16,7 @@ public import Formalizations.RepresentationTheory.SpinRhoLine
 public import Formalizations.Reusable.Polynomial
 public import Formalizations.Analysis.InnerProductSpace.Hlawka
 public import Formalizations.Physics.QuantumMechanics.SpeedLimit.ZielinskiZych
+public import Formalizations.Physics.QuantumMechanics.SpeedLimit.GateEigenphases
 public import Formalizations.Physics.QuantumMechanics.SpeedLimit.MargolusLevitin
 
 /-!
@@ -238,5 +239,37 @@ is Catalan's constant. Archive: `Dilog.Li₂c_I`. -/
 theorem Li₂c_I :
     Dilog.Li₂c Complex.I = ((-(π ^ 2) / 48 : ℝ) : ℂ) + (Dilog.catalanConst : ℂ) * Complex.I :=
   Dilog.Li₂c_I
+
+open scoped Matrix
+open scoped Matrix.Norms.L2Operator
+open NormedSpace
+open QSL.TwoQubit (act)
+open QSL.Qudit
+
+/-- **Time bound from a gate's eigenphase gap.** A sequence of nonnegative-time
+Hermitian evolutions, each with spectral width at most `Ω`, needs total time at
+least `|φj - φk| / Ω` to implement a gate with two orthogonal eigenvectors whose
+phase gap is at most `π`. The formal inequality avoids division by `Ω` and
+includes a possible global phase `ω`.
+
+* Archive: `QSL.Gate.gate_time_ge_eigenphase_gap`
+  (`Formalizations.Physics.QuantumMechanics.SpeedLimit.GateEigenphases`).
+* Classical reference: Mandelstam–Tamm type bound; the archive cites
+  Nelson–Barnes, arXiv:2604.23031, equation (3), for this gate setting.
+* Example: apply the bound to an explicit two-eigenvector certificate. -/
+theorem gate_time_ge_eigenphase_gap {n : Type*} [Fintype n] [DecidableEq n]
+    (Ω : ℝ) (steps : List (ℝ × ℝ × Matrix n n ℂ))
+    (hτ : ∀ s ∈ steps, 0 ≤ s.1) (hH : ∀ s ∈ steps, s.2.2.IsHermitian)
+    (hΩ : ∀ s ∈ steps, ‖s.2.2 - (s.2.1 : ℂ) • (1 : Matrix n n ℂ)‖ ≤ Ω / 2)
+    (ω : ℂ) (G : Matrix n n ℂ)
+    (hUG : (steps.map fun s => exp ((-(s.1 : ℂ) * Complex.I) • s.2.2)).prod = ω • G)
+    (ej ek : EuclideanSpace ℂ n) (hj : ‖ej‖ = 1) (hk : ‖ek‖ = 1)
+    (hjk : inner ℂ ej ek = 0) (φj φk : ℝ)
+    (hGj : act G ej = Complex.exp (φj * Complex.I) • ej)
+    (hGk : act G ek = Complex.exp (φk * Complex.I) • ek)
+    (hgap : |φj - φk| ≤ Real.pi) :
+    |φj - φk| ≤ Ω * (steps.map Prod.fst).sum :=
+  QSL.Gate.gate_time_ge_eigenphase_gap Ω steps hτ hH hΩ ω G hUG ej ek hj hk hjk
+    φj φk hGj hGk hgap
 
 end Formalizations.Reusable

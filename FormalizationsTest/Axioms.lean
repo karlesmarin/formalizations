@@ -2765,3 +2765,6 @@ import Formalizations
 #print axioms Formalizations.Reusable.trace_hashimoto_pow
 #print axioms Formalizations.Reusable.trace_sub_matchingPoly_root_power_sum_eq_trace_hashimoto
 #print axioms Formalizations.Reusable.ihara_Nk_explicit
+#print axioms Formalizations.Reusable.virtualRoots_derivative_count_le
+#print axioms Formalizations.Reusable.virtualRoots_count_le_derivative_add_one
+#print axioms Formalizations.Reusable.gate_time_ge_eigenphase_gap

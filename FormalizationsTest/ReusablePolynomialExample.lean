@@ -102,3 +102,21 @@ example : Polynomial.Chebyshev.S ℤ 2 * Polynomial.Chebyshev.S ℤ (1 - 1) -
       Polynomial.Chebyshev.S ℤ 1 * Polynomial.Chebyshev.S ℤ (2 - 1) =
     - Polynomial.Chebyshev.S ℤ (2 - 1 - 1) :=
   chebyshev_S_docagne ℤ 2 1
+
+/-- R0083: `virtualRoots_derivative_count_le` gives the lower side of a recursive
+root-count interval, here for `X² - 1` on `[-2,2]`. -/
+example (x : ℝ) :
+    ((VirtualRoots.vroots (-2) 2 (Polynomial.derivative (Polynomial.X ^ 2 - 1 : Polynomial ℝ)) :
+      Multiset ℝ).filter (fun r => x < r)).card ≤
+      ((VirtualRoots.vroots (-2) 2 (Polynomial.X ^ 2 - 1 : Polynomial ℝ) :
+        Multiset ℝ).filter (fun r => x < r)).card :=
+  virtualRoots_derivative_count_le (by norm_num) _ x
+
+/-- R0084: `virtualRoots_count_le_derivative_add_one` gives the upper side for
+the same polynomial; together the two cards differ by at most one. -/
+example (x : ℝ) :
+    ((VirtualRoots.vroots (-2) 2 (Polynomial.X ^ 2 - 1 : Polynomial ℝ) :
+      Multiset ℝ).filter (fun r => x < r)).card ≤
+      ((VirtualRoots.vroots (-2) 2 (Polynomial.derivative (Polynomial.X ^ 2 - 1 : Polynomial ℝ)) :
+        Multiset ℝ).filter (fun r => x < r)).card + 1 :=
+  virtualRoots_count_le_derivative_add_one (by norm_num) _ x
