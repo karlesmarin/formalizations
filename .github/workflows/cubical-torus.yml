@@ -28,6 +28,7 @@ jobs:
           if [ ! -x "$HOME/.cabal/bin/agda" ]; then
             git clone --depth 1 --branch v2.8.0 https://github.com/agda/agda.git agda-source
             cd agda-source
+            test "$(git rev-parse HEAD)" = 3d04bacca842729f9c0869b9287256321b5f450f
             cabal install --overwrite-policy=always --ghc-options='-O1 +RTS -M6G -RTS'
           fi
           "$HOME/.cabal/bin/agda" --version
@@ -35,6 +36,7 @@ jobs:
         shell: bash
         run: |
           git clone --depth 1 --branch v0.9 https://github.com/agda/cubical.git cubical-library
+          test "$(git -C cubical-library rev-parse HEAD)" = b150186d2544e7efeddd31e5d14a8b9ecbb100f7
           printf '%s\n' "$GITHUB_WORKSPACE/cubical-library/cubical.agda-lib" > "$RUNNER_TEMP/libraries"
           git -C cubical-library rev-parse HEAD
       - name: Typecheck import, examples and homomorphism
