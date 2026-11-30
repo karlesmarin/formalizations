@@ -306,3 +306,63 @@ example : ∃ x : ZMod 5, x.val < 2 ∧ 2 ≤ ((2 : ZMod 5) * x).val := by
   have h := amiot_interval (n := 5) (k := 2) (by decide) (by decide) 0 a (by decide) (by decide)
   push Not at h
   simpa [a] using h
+
+/-- A complete isolation certificate supplies every simple root. -/
+example {p : Polynomial ℝ} {d : ℕ} (hd : 0 < d) (hdeg : p.natDegree = d)
+    (a b : Fin d → ℝ) (hint : ∀ i, IsolationCount.IsoOK p (a i) (b i))
+    (hord : ∀ i j : Fin d, i < j → b i < a j) :
+    ∃ r : Fin d → ℝ, StrictMono r ∧
+      (∀ i, a i ≤ r i ∧ r i ≤ b i ∧ (a i < b i → a i < r i ∧ r i < b i)) ∧
+      p.roots.toFinset = Finset.univ.image r ∧ p.roots.Nodup :=
+  isolation_roots_complete hd hdeg a b hint hord
+
+/-- The interval certificate counts roots above a query threshold. -/
+example {p : Polynomial ℝ} {d : ℕ} (hd : 0 < d) (hdeg : p.natDegree = d)
+    (a b : Fin d → ℝ) (hint : ∀ i, IsolationCount.IsoOK p (a i) (b i))
+    (hord : ∀ i j : Fin d, i < j → b i < a j) (q : ℝ)
+    (hq : ∀ i, q ≤ a i ∨ b i ≤ q) :
+    (p.roots.toFinset.filter (fun x => q < x)).card =
+      (Finset.univ.filter (fun i : Fin d => q < b i)).card :=
+  isolation_count_above hd hdeg a b hint hord q hq
+
+/-- The same threshold query counts roots with multiplicity. -/
+example {p : Polynomial ℝ} {d : ℕ} (hd : 0 < d) (hdeg : p.natDegree = d)
+    (a b : Fin d → ℝ) (hint : ∀ i, IsolationCount.IsoOK p (a i) (b i))
+    (hord : ∀ i j : Fin d, i < j → b i < a j) (q : ℝ)
+    (hq : ∀ i, q ≤ a i ∨ b i ≤ q) :
+    (p.roots.filter (fun x => q < x)).card =
+      (Finset.univ.filter (fun i : Fin d => q < b i)).card :=
+  isolation_count_above_mult hd hdeg a b hint hord q hq
+
+/-- Only neighboring intervals need to be checked for separation. -/
+example {p : Polynomial ℝ} {n : ℕ} (hdeg : p.natDegree = n + 1)
+    (a b : Fin (n + 1) → ℝ) (hint : ∀ i, IsolationCount.IsoOK p (a i) (b i))
+    (hn : ∀ i : Fin n, b i.castSucc < a i.succ) (q : ℝ)
+    (hq : ∀ i, q ≤ a i ∨ b i ≤ q) :
+    (p.roots.toFinset.filter (fun x => q < x)).card =
+      (Finset.univ.filter (fun i : Fin (n + 1) => q < b i)).card :=
+  isolation_count_above_neighbors hdeg a b hint hn q hq
+
+/-- A failed obligation forces rejection, regardless of the priority flag. -/
+example (p : Bool) :
+    SynapseGate.decidir [.pasa, .falla] p = .rechazada :=
+  (synapse_reject_iff _ _).2 (by simp)
+
+/-- Passing obligations with no priority flag suffice for acceptance. -/
+example : SynapseGate.decidir [.pasa, .pasa] false = .aceptada :=
+  (synapse_accept_iff _ _).2 (by simp)
+
+/-- Strengthening each status cannot turn an accepted receipt into an unaccepted one. -/
+example (a b : List SynapseGate.Estado) (p : Bool)
+    (h : List.Forall₂ (fun x y => SynapseGate.rango x ≤ SynapseGate.rango y) a b)
+    (ha : SynapseGate.decidir a p = .aceptada) :
+    SynapseGate.decidir b p = .aceptada :=
+  (synapse_gate_monotone a b p h).1 ha
+
+/-- The no-acceptance result also applies to a proposed gate outside SYNAPSE. -/
+example {M V : Type} (view : M → V) (gate : M → Bool)
+    (hview : ∀ m₁ m₂, view m₁ = view m₂ → gate m₁ = gate m₂)
+    (truth : M → Prop) (hsound : ∀ m, gate m = true → truth m)
+    (m₁ m₂ : M) (hv : view m₁ = view m₂) (hfalse : ¬ truth m₂) :
+    gate m₁ = false :=
+  synapse_indistinguishable_not_accepted view gate hview truth hsound m₁ m₂ hv hfalse

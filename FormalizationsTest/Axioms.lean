@@ -2778,3 +2778,11 @@ import Formalizations
 #print axioms IsolationCount.isolation_count_above_mult
 #print axioms IsolationCount.iso_order_of_neighbors
 #print axioms IsolationCount.isolation_count_above_nb
+#print axioms Formalizations.Reusable.isolation_roots_complete
+#print axioms Formalizations.Reusable.isolation_count_above
+#print axioms Formalizations.Reusable.isolation_count_above_mult
+#print axioms Formalizations.Reusable.isolation_count_above_neighbors
+#print axioms Formalizations.Reusable.synapse_accept_iff
+#print axioms Formalizations.Reusable.synapse_reject_iff
+#print axioms Formalizations.Reusable.synapse_gate_monotone
+#print axioms Formalizations.Reusable.synapse_indistinguishable_not_accepted

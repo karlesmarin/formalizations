@@ -1459,3 +1459,139 @@ role = "API"
 upstream_candidate = false
 upstream_reason = "Uses the archive's gate action and Hilbert-space setup; Mathlib has no matching gate-time statement."
 repo_dependencies = ["Formalizations.Physics.QuantumMechanics.SpeedLimit.GateEigenphases"]
+
+[[entry]]
+id = "R0086"
+lean_name = "Formalizations.Reusable.isolation_roots_complete"
+statement = "A real polynomial of degree d with d disjoint ordered isolating intervals has exactly one root in each interval, no other roots, and only simple roots."
+area = "Polynomial"
+msc = "12D10"
+import = "Formalizations.Reusable.Polynomial"
+archive_module = "Formalizations.Analysis.Polynomial.RealRoots.IsolationCount"
+archive_decl = "IsolationCount.isolation_roots"
+paper = "none"
+classical_reference = "Intermediate value theorem and the degree bound on polynomial roots"
+status = "reusable"
+role = "API"
+upstream_candidate = false
+upstream_reason = "The interval certificate uses the archive's IsoOK predicate; a Mathlib proposal would need a public interface review."
+repo_dependencies = []
+
+[[entry]]
+id = "R0087"
+lean_name = "Formalizations.Reusable.isolation_count_above"
+statement = "For a threshold outside each isolating interval, the number of distinct roots above it equals the number of intervals whose right endpoint lies above it."
+area = "Polynomial"
+msc = "12D10"
+import = "Formalizations.Reusable.Polynomial"
+archive_module = "Formalizations.Analysis.Polynomial.RealRoots.IsolationCount"
+archive_decl = "IsolationCount.isolation_count_above"
+paper = "none"
+classical_reference = "Intermediate value theorem and the degree bound on polynomial roots"
+status = "reusable"
+role = "API"
+upstream_candidate = false
+upstream_reason = "Uses the archive's IsoOK certificate; no exact Mathlib statement was found locally."
+repo_dependencies = []
+
+[[entry]]
+id = "R0088"
+lean_name = "Formalizations.Reusable.isolation_count_above_mult"
+statement = "The isolation count above a threshold also counts roots with multiplicity, because the certificate forces all roots to be simple."
+area = "Polynomial"
+msc = "12D10"
+import = "Formalizations.Reusable.Polynomial"
+archive_module = "Formalizations.Analysis.Polynomial.RealRoots.IsolationCount"
+archive_decl = "IsolationCount.isolation_count_above_mult"
+paper = "none"
+classical_reference = "Degree bound for polynomial roots counted with multiplicity"
+status = "reusable"
+role = "API"
+upstream_candidate = false
+upstream_reason = "Uses the archive's IsoOK certificate."
+repo_dependencies = []
+
+[[entry]]
+id = "R0089"
+lean_name = "Formalizations.Reusable.isolation_count_above_neighbors"
+statement = "Root count above a threshold from adjacent-interval separation checks, without supplying pairwise separation for every interval pair."
+area = "Polynomial"
+msc = "12D10"
+import = "Formalizations.Reusable.Polynomial"
+archive_module = "Formalizations.Analysis.Polynomial.RealRoots.IsolationCount"
+archive_decl = "IsolationCount.isolation_count_above_nb"
+paper = "none"
+classical_reference = "Ordered interval separation and the intermediate value theorem"
+status = "reusable"
+role = "API"
+upstream_candidate = false
+upstream_reason = "Uses the archive's IsoOK certificate."
+repo_dependencies = []
+
+[[entry]]
+id = "R0090"
+lean_name = "Formalizations.Reusable.synapse_accept_iff"
+statement = "The SYNAPSE receipt accepts exactly when its priority flag is false and every obligation has passed."
+area = "Logic"
+msc = "03B35"
+import = "Formalizations.Reusable.Logic"
+archive_module = "Formalizations.Logic.SynapseGate"
+archive_decl = "SynapseGate.decidir_aceptada_iff"
+paper = "C. Marín, SYNAPSE v2, working draft (2026)"
+classical_reference = "none; specification of the archive's decision rule"
+status = "reusable"
+role = "API"
+upstream_candidate = false
+upstream_reason = "Specific to the SYNAPSE receipt's status and decision types."
+repo_dependencies = []
+
+[[entry]]
+id = "R0091"
+lean_name = "Formalizations.Reusable.synapse_reject_iff"
+statement = "The SYNAPSE receipt rejects exactly when some obligation failed."
+area = "Logic"
+msc = "03B35"
+import = "Formalizations.Reusable.Logic"
+archive_module = "Formalizations.Logic.SynapseGate"
+archive_decl = "SynapseGate.decidir_rechazada_iff"
+paper = "C. Marín, SYNAPSE v2, working draft (2026)"
+classical_reference = "none; specification of the archive's decision rule"
+status = "reusable"
+role = "API"
+upstream_candidate = false
+upstream_reason = "Specific to the SYNAPSE receipt's status and decision types."
+repo_dependencies = []
+
+[[entry]]
+id = "R0092"
+lean_name = "Formalizations.Reusable.synapse_gate_monotone"
+statement = "Improving obligation statuses pointwise preserves acceptance, and worsening them preserves rejection, for the specified information order."
+area = "Logic"
+msc = "03B35"
+import = "Formalizations.Reusable.Logic"
+archive_module = "Formalizations.Logic.SynapseGate"
+archive_decl = "SynapseGate.monotonia"
+paper = "C. Marín, SYNAPSE v2, working draft (2026)"
+classical_reference = "Monotonicity of a finite decision rule"
+status = "reusable"
+role = "API"
+upstream_candidate = false
+upstream_reason = "Specific to the SYNAPSE receipt's status order and decision types."
+repo_dependencies = []
+
+[[entry]]
+id = "R0093"
+lean_name = "Formalizations.Reusable.synapse_indistinguishable_not_accepted"
+statement = "Any sound gate depending only on an observable view must reject acceptance of a claim sharing its view with a false claim."
+area = "Logic"
+msc = "03B35"
+import = "Formalizations.Reusable.Logic"
+archive_module = "Formalizations.Logic.SynapseGate"
+archive_decl = "SynapseGate.indistinguibles_no_aceptan"
+paper = "C. Marín, SYNAPSE v2, working draft (2026)"
+classical_reference = "Indistinguishability argument for sound decision rules"
+status = "reusable"
+role = "showcase"
+upstream_candidate = false
+upstream_reason = "Generic argument; upstream suitability needs a separate Mathlib API review."
+repo_dependencies = []

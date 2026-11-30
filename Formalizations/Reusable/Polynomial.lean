@@ -10,6 +10,7 @@ public import Formalizations.Analysis.Polynomial.RealRoots.NewtonInequalities
 public import Formalizations.Analysis.Polynomial.RealRoots.Sturm
 public import Formalizations.Analysis.Polynomial.RealRoots.BudanFourier
 public import Formalizations.Analysis.Polynomial.RealRoots.VirtualRoots.Count
+public import Formalizations.Analysis.Polynomial.RealRoots.IsolationCount
 public import Formalizations.RingTheory.Polynomial.Chebyshev.Docagne
 
 /-!
@@ -262,5 +263,45 @@ theorem virtualRoots_count_le_derivative_add_one {lo hi : ℝ} (hab : lo ≤ hi)
       ((VirtualRoots.vroots lo hi (Polynomial.derivative p) : Multiset ℝ).filter
         (fun r => x < r)).card + 1 :=
   VirtualRoots.N_le_N_deriv_succ hab p x
+
+/-- Degree-many disjoint isolating intervals certify all real roots and their simplicity. -/
+theorem isolation_roots_complete {p : Polynomial ℝ} {d : ℕ}
+    (hd : 0 < d) (hdeg : p.natDegree = d) (a b : Fin d → ℝ)
+    (hint : ∀ i, IsolationCount.IsoOK p (a i) (b i))
+    (hord : ∀ i j : Fin d, i < j → b i < a j) :
+    ∃ r : Fin d → ℝ, StrictMono r ∧
+      (∀ i, a i ≤ r i ∧ r i ≤ b i ∧ (a i < b i → a i < r i ∧ r i < b i)) ∧
+      p.roots.toFinset = Finset.univ.image r ∧ p.roots.Nodup :=
+  IsolationCount.isolation_roots hd hdeg a b hint hord
+
+/-- Count distinct roots above a threshold outside every isolating interval. -/
+theorem isolation_count_above {p : Polynomial ℝ} {d : ℕ}
+    (hd : 0 < d) (hdeg : p.natDegree = d) (a b : Fin d → ℝ)
+    (hint : ∀ i, IsolationCount.IsoOK p (a i) (b i))
+    (hord : ∀ i j : Fin d, i < j → b i < a j) (q : ℝ)
+    (hq : ∀ i, q ≤ a i ∨ b i ≤ q) :
+    (p.roots.toFinset.filter (fun x => q < x)).card =
+      (Finset.univ.filter (fun i : Fin d => q < b i)).card :=
+  IsolationCount.isolation_count_above hd hdeg a b hint hord q hq
+
+/-- The same count with multiplicity; degree-many isolating intervals force simple roots. -/
+theorem isolation_count_above_mult {p : Polynomial ℝ} {d : ℕ}
+    (hd : 0 < d) (hdeg : p.natDegree = d) (a b : Fin d → ℝ)
+    (hint : ∀ i, IsolationCount.IsoOK p (a i) (b i))
+    (hord : ∀ i j : Fin d, i < j → b i < a j) (q : ℝ)
+    (hq : ∀ i, q ≤ a i ∨ b i ≤ q) :
+    (p.roots.filter (fun x => q < x)).card =
+      (Finset.univ.filter (fun i : Fin d => q < b i)).card :=
+  IsolationCount.isolation_count_above_mult hd hdeg a b hint hord q hq
+
+/-- Count roots above a threshold from only adjacent-interval separation checks. -/
+theorem isolation_count_above_neighbors {p : Polynomial ℝ} {n : ℕ}
+    (hdeg : p.natDegree = n + 1) (a b : Fin (n + 1) → ℝ)
+    (hint : ∀ i, IsolationCount.IsoOK p (a i) (b i))
+    (hn : ∀ i : Fin n, b i.castSucc < a i.succ) (q : ℝ)
+    (hq : ∀ i, q ≤ a i ∨ b i ≤ q) :
+    (p.roots.toFinset.filter (fun x => q < x)).card =
+      (Finset.univ.filter (fun i : Fin (n + 1) => q < b i)).card :=
+  IsolationCount.isolation_count_above_nb hdeg a b hint hn q hq
 
 end Formalizations.Reusable

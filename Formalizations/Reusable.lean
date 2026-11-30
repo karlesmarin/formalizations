@@ -11,12 +11,13 @@ public import Formalizations.Reusable.Combinatorics
 public import Formalizations.Reusable.Geometry
 public import Formalizations.Reusable.GroupTheory
 public import Formalizations.Reusable.LinearAlgebra
+public import Formalizations.Reusable.Logic
 public import Formalizations.Reusable.MeasureTheory
 public import Formalizations.Reusable.NumberTheory
 public import Formalizations.Reusable.Polynomial
 
 /-!
-# Reusable layer (v0.3.0)
+# Reusable layer (v0.17.0)
 
 A small, deliberately maintained layer on top of the archive: general statements, phrased with
 Mathlib concepts or public archive definitions, under stable names `Formalizations.Reusable.<name>`. Each theorem is proved
