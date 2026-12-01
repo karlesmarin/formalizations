@@ -10,7 +10,7 @@ results.
 - ✅ No `sorry`, no `native_decide`, no new axioms (the only exceptions are the comparator challenges
   `FormalizationsTest/Comparator/Challenge*.lean`: they state the trusted statements with `sorry` by design, are not
   part of any build target, and `lake comparator` checks the solutions against them).
-  All 2771 main results depend only on the standard axioms
+  All 2809 main results depend only on the standard axioms
   (`propext`, `Classical.choice`, `Quot.sound`), checked by `scripts/check_axioms.sh` on every push (CI).
   The choice-free core of `SetTheory.Ordinal.Gentzen` depends on `propext` alone.
 - 🔬 Most files are the machine-checked core of a research note: the identities and finite certificates a paper
@@ -260,6 +260,20 @@ commitment; Lake does not enforce it.
 | | `MaxEnt` 🆕 | Part I, Thm 6.2 (corrected): the MaxEnt distribution under `E[log d] = λ` is the power law, with a unique `γ > 0` iff `0 < λ < log(N!)/N`. |
 | `Combinatorics.Additive` | `AddClosedInterval` 🆕 | An additively closed `S ⊆ ℕ` containing `[a, 2a]` contains `[a, ∞)` |
 | | `DissociatedGreedy` 🆕 | Erdős Problem 963: every set of `n` reals has a dissociated subset of size `Nat.log 3 n` (greedy bound, Erdős 1965; closes `erdos_963.variants.greedy` of formal-conjectures). |
+| `Combinatorics.Caballero` | `AngularPeaks` 🆕 | Exact peaks of the angular ambiguity profile for Dyck words of divisors, a = 2: (b+3)/(3b+4) at slope 2/3 and (3b+1)/(3b+2) at slope 1/3, conditional on the classification of Part I (`CaballeroPeaks.pico_dos_tercios_condicional`, `CaballeroPeaks.pico_un_tercio_condicional`). |
+| | `AngularExact` 🆕 | Part III: algebraic bridge from the three-step law and three representative sections to the finite-`b` profile; `CaballeroExact.control_peak_values`. |
+| | `AngularPhaseFiber` 🆕 | Part III: the phases in `[0,1)` producing a prescribed floor quintuple form an interval whose Lebesgue measure is its width (`CaballeroPhaseFiber.volume_phase_fiber`). |
+| | `AngularListStability` 🆕 | Part III: stability of the classification list under the three-unit translation (`CaballeroListStability.estabilidad`). |
+| | `AngularStepPartition` 🆕 | Part III: the two sections split exactly into consecutive intervals and the four regions translate invertibly (`CaballeroStepPartition.region_translation`). |
+| | `AngularSectionTransport` 🆕 | Part III: transport of words between the old and new sections (`CaballeroSectionTransport.region_word`). |
+| | `AngularGapPatterns` 🆕 | Part III: gap patterns of the phase fibers (`CaballeroGapPatterns.gap_iff`). |
+| | `AngularPhaseTable` 🆕 | Part III: piecewise-affine table of the phase functions and their continuity (`CaballeroPhaseTable.fases_continuas`). |
+| | `AngularPhaseMass` 🆕 | Part III: measure of each gap piece and the phase sum (`CaballeroPhaseMass.gap_length`, `CaballeroPhaseMass.phase_sum`). |
+| | `AngularThreeStep` 🆕 | Part III, Theorem A: the three-step law for the ambiguous section length, conditional on the classification of Part I (`CaballeroExact.three_step`). |
+| | `AngularPhase2` 🆕 | Part III: phase-2 profile; `F2` integrates to `5/18` and the uniform length formula (`CaballeroFase2.integral_F2`, `CaballeroFase2.longitud_uniforme`). |
+| | `AngularPhaseLemma` 🆕 | Part III: the phase functions have exactly the stated breakpoints (`CaballeroPhaseLemma.phases`). |
+| | `AngularPaper3Final` 🆕 | Part III, Theorem B: exact finite-`b` profile, uniform profile and mean, conditional on the classification of Part I (`CaballeroPaper3Final.exact_profile_final`, `CaballeroPaper3Final.perfil_uniforme_final`, `CaballeroPaper3Final.media_perfil_final`). |
+| | `AngularDiagonal` 🆕 | Part III, diagonal theorem: for b >= 3 no cell of the section theta = 1 is ambiguous and the ambiguous length vanishes exactly, conditional on the classification of Part I (`CaballeroDiagonal.diagonal_completa`). |
 | `Combinatorics.Choose` | `Singmaster` 🆕 | Singmaster's bound: `a ≥ 2` occurs at most `2 ⌊log₂ a⌋` times in Pascal's triangle (Singmaster states `2 + 2 ⌊log₂ a⌋`). |
 | | `MiddleBinomialDivisors` 🆕 | Pomerance (Monthly 2015): for `k ≠ 1`, `n + k ∤ C(2n, n)` for infinitely many `n`; `v_p(n + k) ≤ v_p(C(2n, n))` for primes `p ≥ 2k`; `pq ∣ C(2n, n)` for `n = pq + k`, `k < p`, `3p/2 < q < 2p`. |
 | | `MiddleBinomialDensity` 🆕 | Pomerance (Monthly 2015), Theorem 2: for `k ≥ 1`, `n + k ∣ C(2n, n)` for a set of `n` of asymptotic density 1 (counting base-`p` digits `≥ p/2` for the primes `p < 2k`). |
