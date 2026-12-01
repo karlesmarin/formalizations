@@ -25,6 +25,8 @@ covers every b >= 1.
 * `CaballeroDiagonal.diagonal_pequena`: for b = 1, 2, unconditionally: no cell word of the section theta = 1 is Ambig (finite kernel check, decide +kernel)
 * `CaballeroDiagonal.diagonal_completa`: for b >= 3 under the classification of Part I, no cell of the section theta = 1 is ambiguous and secLen Amb b 1 = 0
 * `CaballeroDiagonal.cellWord_diag`: on theta = 1 the cell word of Lambda is Dg b (floor Lambda)
+* `CaballeroDiagonal.ambig_realisable`: control, Ambig b w implies Realisable b w (Ambig is literally A_{2,b} of the paper)
+* `CaballeroDiagonal.oldAmbig_insatisfacible`: control, with the earlier Ambig (w not required realizable) the classification hypothesis is false at b = 3
 
 ## References
 
@@ -96,10 +98,17 @@ def Zw (b : ℤ) (c : Palabra) : Multiset ℤ :=
   (((List.range 3).flatMap fun i : ℕ =>
     (List.range (b.toNat + 1)).map fun j : ℕ => Hv b c (i : ℤ) (j : ℤ)) : List ℤ)
 
-/-- Ambiguity: some realizable cell vector (`Λ' > 0`, `θ' > 0`, the open quadrant of Part I)
-other than `w` has the same Dyck word. -/
+/-- Realisability: `w` is the cell word of some cell of the open quadrant `Λ > 0`, `θ > 0`
+(the set `C_{2,b}` of the paper). -/
+def Realisable (b : ℤ) (w : Palabra) : Prop :=
+  ∃ Λ θ : ℝ, 0 < Λ ∧ 0 < θ ∧ cellWord b Λ θ = w
+
+/-- Ambiguity, literally `A_{2,b} = {c ∈ C_{2,b} : ∃ d ∈ C_{2,b}, d ≠ c, Z(d) = Z(c)}` of the
+paper: `w` itself is realizable (`Λ > 0`, `θ > 0`, the open quadrant of Part I) and some other
+realizable cell vector has the same Dyck word. -/
 def Ambig (b : ℤ) (w : Palabra) : Prop :=
-  ∃ Λ' θ' : ℝ, 0 < Λ' ∧ 0 < θ' ∧ cellWord b Λ' θ' ≠ w ∧ Zw b (cellWord b Λ' θ') = Zw b w
+  Realisable b w ∧
+    ∃ Λ' θ' : ℝ, 0 < Λ' ∧ 0 < θ' ∧ cellWord b Λ' θ' ≠ w ∧ Zw b (cellWord b Λ' θ') = Zw b w
 
 /-- Integer interval `[lo, hi]` as a list. -/
 def rng (lo hi : ℤ) : List ℤ := (List.range (hi - lo + 1).toNat).map fun k : ℕ => lo + (k : ℤ)
@@ -133,7 +142,7 @@ theorem cellWord_mono (b : ℤ) (hb : 0 ≤ b) (Λ θ : ℝ) (hθ : 0 < θ) :
 no cell word of the section `θ = 1` is ambiguous. -/
 theorem diagonal_pequena (b : ℕ) (hb : 1 ≤ b) (hb2 : b ≤ 2) :
     ∀ Λ : ℝ, 0 ≤ Λ → ¬ Ambig (b : ℤ) (cellWord (b : ℤ) Λ 1) := by
-  intro Λ hΛ ⟨Λ', θ', _, hθ, hne, hZ⟩
+  intro Λ hΛ ⟨_, Λ', θ', _, hθ, hne, hZ⟩
   rw [cellWord_diag] at hne hZ
   have hj : 0 ≤ ⌊Λ⌋ := Int.floor_nonneg.mpr hΛ
   obtain ⟨j, hj0, hj1, hD⟩ : ∃ j : ℤ, 0 ≤ j ∧ j ≤ (b : ℤ) + 2 ∧ Dg (b : ℤ) ⌊Λ⌋ = Dg (b : ℤ) j := by
@@ -169,5 +178,31 @@ theorem diagonal (b : ℕ) (hb : 1 ≤ b) (hcl : 3 ≤ b → ∀ w, Ambig (b : �
       exact h1 Λ h0 hA
     unfold secLen
     rw [hvac, measure_empty, ENNReal.toReal_zero]
+
+/-! ### Non-vacuity controls -/
+
+/-- Control: ambiguous words are realizable. -/
+theorem ambig_realisable (b : ℤ) (w : Palabra) (h : Ambig b w) : Realisable b w := h.1
+
+/-- The previous (defective) definition of ambiguity, which did not require `w` realizable. -/
+def OldAmbig (b : ℤ) (w : Palabra) : Prop :=
+  ∃ Λ' θ' : ℝ, 0 < Λ' ∧ 0 < θ' ∧ cellWord b Λ' θ' ≠ w ∧ Zw b (cellWord b Λ' θ') = Zw b w
+
+/-- Control: the previous hypothesis `∀ w, OldAmbig b w ↔ enLista b w` is unsatisfiable at
+`b = 3` (witness `w = (3,3,3,3,2)`, the reversal of `(2,3,3,3,3)`, realizable at `Λ = 9/2`,
+`θ = 1`, but not in the list). -/
+theorem oldAmbig_insatisfacible : ¬ (∀ w, OldAmbig 3 w ↔ enLista 3 w) := by
+  intro h
+  have hf : ⌊(9/2 : ℝ)⌋ = 4 := by rw [Int.floor_eq_iff]; norm_num
+  have hc : cellWord 3 (9/2) 1 = ((2, 3, 3, 3, 3) : Palabra) := by
+    rw [cellWord_diag, hf]; simp [Dg, clip]
+  have hw : OldAmbig 3 ((3, 3, 3, 3, 2) : Palabra) := by
+    refine ⟨9/2, 1, by norm_num, by norm_num, ?_, ?_⟩
+    · rw [hc]; simp
+    · rw [hc]; decide +kernel
+  have := (h _).1 hw
+  simp only [enLista, G, O1, O2, Prod.mk.injEq, ne_eq] at this
+  rcases this with ⟨m1, m2, h⟩ | ⟨s, h⟩ | ⟨k', h⟩ | ⟨v, h⟩ | h | ⟨i, e, h⟩ | ⟨i, h⟩ | ⟨x, h⟩
+  all_goals ((try simp only [clip] at h) ; omega)
 
 end CaballeroDiagonal

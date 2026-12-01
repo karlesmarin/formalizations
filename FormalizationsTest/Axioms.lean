@@ -2816,3 +2816,5 @@ import Formalizations
 #print axioms CaballeroDiagonal.diagonal_pequena
 #print axioms CaballeroDiagonal.diagonal_completa
 #print axioms CaballeroDiagonal.cellWord_diag
+#print axioms CaballeroDiagonal.ambig_realisable
+#print axioms CaballeroDiagonal.oldAmbig_insatisfacible
