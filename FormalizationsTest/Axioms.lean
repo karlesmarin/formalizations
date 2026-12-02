@@ -2861,3 +2861,7 @@ import Formalizations
 #print axioms CaballeroWidths.primaryPhase_third
 #print axioms CaballeroCentralInjective.central_injectivity
 #print axioms CaballeroCentralInjective.eq_of_Z_eq
+#print axioms CaballeroLowerBound.lower_bound
+#print axioms CaballeroLowerBound.le_liminf_ambProportion
+#print axioms CaballeroLowerBound.volume_phaseSet
+#print axioms CaballeroLowerBound.ambiguous_of_mem_phaseSet
