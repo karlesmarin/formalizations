@@ -2872,3 +2872,7 @@ import Formalizations
 #print axioms CaballeroSecondPeak.cellVec_of_mem
 #print axioms CaballeroSecondPeak.le_liminf_of_linear
 #print axioms CaballeroRigid.central_rigidity
+#print axioms CaballeroPrimaryPhase.primary_phase
+#print axioms CaballeroPrimaryPhase.ambLength_le_primaryPhase
+#print axioms CaballeroPrimaryPhase.phase_of_isO1
+#print axioms CaballeroPrimaryPhase.isO1_of_ambiguous_central
