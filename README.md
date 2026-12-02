@@ -10,7 +10,7 @@ results.
 - ✅ No `sorry`, no `native_decide`, no new axioms (the only exceptions are the comparator challenges
   `FormalizationsTest/Comparator/Challenge*.lean`: they state the trusted statements with `sorry` by design, are not
   part of any build target, and `lake comparator` checks the solutions against them).
-  All 2869 main results depend only on the standard axioms
+  All 2885 main results depend only on the standard axioms
   (`propext`, `Classical.choice`, `Quot.sound`), checked by `scripts/check_axioms.sh` on every push (CI).
   The choice-free core of `SetTheory.Ordinal.Gentzen` depends on `propext` alone.
 - 🔬 Most files are the machine-checked core of a research note: the identities and finite certificates a paper
@@ -291,6 +291,11 @@ commitment; Lake does not enforce it.
 | | `AngularSecondPeakLiminf` 🆕 | Part IV, Theorem 3: second-peak lower bounds liminf_b A_{a,b}(2/(a+1)) >= 1/(a+1) (a even) and liminf_b A_{a,b}(2/(a+2)) >= 2/((a+1)(a+2)) (a odd) (`CaballeroSecondPeak.thm_K6`). |
 | | `AngularRigid` 🆕 | Part IV, Proposition 14: for 0 < theta <= 1/a a central cell of the section that is not of the form O_1(s) has a singleton fibre (`CaballeroRigid.central_rigidity`). |
 | | `AngularPrimaryPhase` 🆕 | Part IV, Theorem 1: for a >= 2 and 0 < theta <= 1/a, 0 <= L_b(theta) - b U_a(theta) <= 24a^2+74a+59; the ambiguous proportion tends to U_a(theta) uniformly with rate O_a(1/b), with U_a given by three explicit formulas (`CaballeroPrimaryPhase.primary_phase`). |
+| | `AngularRate` 🆕 | Part IV, Theorem 1 (rate): for a >= 2, 0 < theta <= 1/a and b >= 1, A_{a,b}(theta) - U_a(theta) lies in [-1/b, (12a+11)/b] (`CaballeroRate.ambProportion_sub_primaryPhase_mem`). |
+| | `AngularTent` 🆕 | Part IV, after Theorem 5: the limit profile equals the tent 1 - a(a+1)\|theta - 1/(a+1)\| of Part II on [1/(a+2), 1/a] and exceeds it on (0, 1/(a+2)) (`CaballeroTent.profile_vs_tent`). |
+| | `AngularStripCells` 🆕 | Part IV, Section 4: on the first strip every coordinate of a cell lies in {J-1, J, J+1}, and c_h = J + floor(u + h theta) when J <= b-1 (`CaballeroStripCells.strip_cell`). |
+| | `AngularK6Remark` 🆕 | Part IV, Remark after Theorem 3: where g reaches b (g_a = b iff Delta <= 3a, resp. T <= 4a-1), c = g for a = 2, x = b-2, b-1, and the symmetric semigroup <2, q> behind Theorem 17 (`CaballeroK6Remark.removed_indices`). |
+| | `AngularK6Examples` 🆕 | Part IV, examples: for a = 4, x = 0, b >= 32 the vector g of Theorem 17 satisfies the hypotheses of Theorem 2 with E = 4, and the a = 4 examples of the text (`CaballeroK6Examples.g_centralE`). |
 | `Combinatorics.Choose` | `Singmaster` 🆕 | Singmaster's bound: `a ≥ 2` occurs at most `2 ⌊log₂ a⌋` times in Pascal's triangle (Singmaster states `2 + 2 ⌊log₂ a⌋`). |
 | | `MiddleBinomialDivisors` 🆕 | Pomerance (Monthly 2015): for `k ≠ 1`, `n + k ∤ C(2n, n)` for infinitely many `n`; `v_p(n + k) ≤ v_p(C(2n, n))` for primes `p ≥ 2k`; `pq ∣ C(2n, n)` for `n = pq + k`, `k < p`, `3p/2 < q < 2p`. |
 | | `MiddleBinomialDensity` 🆕 | Pomerance (Monthly 2015), Theorem 2: for `k ≥ 1`, `n + k ∣ C(2n, n)` for a set of `n` of asymptotic density 1 (counting base-`p` digits `≥ p/2` for the primes `p < 2k`). |

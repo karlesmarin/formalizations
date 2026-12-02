@@ -302,7 +302,7 @@ theorem caseA (a b : ℕ) (ha : 2 ≤ a) (Λ θ : ℝ) (hθ0 : 0 < θ) (hθ : θ
     cellVec a b Λ' θ' = cellVec a b Λ θ := by
   have ha1 : 1 ≤ a := by omega
   have haθ : (a : ℝ) * θ ≤ 1 := aθ_le ha1 hθ.le
-  have hCa : Ca a ≥ 54 := by unfold Ca; nlinarith [sq_nonneg (a : ℤ)]
+  have hCa : Ca a ≥ 22 := by unfold Ca; omega
   have hc' := hc
   obtain ⟨hJ1, hJ2⟩ := hc
   have hb1 : 1 ≤ b := by omega
@@ -883,38 +883,6 @@ theorem openingIndex_sub (a b : ℕ) (θ' : ℝ)
   have c3 : ⌈t - (i : ℝ) * θ'⌉ ≤ ⌈t' - (i : ℝ) * θ'⌉ := Int.ceil_mono (by linarith)
   omega
 
-theorem openingIndex_sub_bounds (a b : ℕ) (θ' : ℝ)
-    (hinj : Set.InjOn (opos θ') ↑(range (a + 1) ×ˢ range (b + 1))) (t t' : ℝ) (htt : t ≤ t')
-    (hfree : OFree a b θ' t t') :
-    (rr a b θ' t : ℝ) * (t' - t) - rr a b θ' t
-        ≤ (((openingIndex a b θ' t' : ℤ) - openingIndex a b θ' t : ℤ) : ℝ) ∧
-      (((openingIndex a b θ' t' : ℤ) - openingIndex a b θ' t : ℤ) : ℝ)
-        ≤ (rr a b θ' t : ℝ) * (t' - t) + rr a b θ' t := by
-  rw [openingIndex_sub a b θ' hinj t t' htt hfree]
-  push_cast
-  have hterm : ∀ i : ℕ, (t' - t) - 1 ≤ ((⌈t' - (i : ℝ) * θ'⌉ : ℝ) - ⌈t - (i : ℝ) * θ'⌉) ∧
-      ((⌈t' - (i : ℝ) * θ'⌉ : ℝ) - ⌈t - (i : ℝ) * θ'⌉) ≤ (t' - t) + 1 := by
-    intro i
-    have a1 := Int.le_ceil (t' - (i : ℝ) * θ')
-    have a2 := Int.ceil_lt_add_one (t' - (i : ℝ) * θ')
-    have a3 := Int.le_ceil (t - (i : ℝ) * θ')
-    have a4 := Int.ceil_lt_add_one (t - (i : ℝ) * θ')
-    constructor <;> linarith
-  constructor
-  · calc (rr a b θ' t : ℝ) * (t' - t) - rr a b θ' t
-        = ∑ _i ∈ (range (a + 1)).filter (fun i : ℕ => (i : ℝ) * θ' < t ∧ t < (i : ℝ) * θ' + b),
-            ((t' - t) - 1) := by
-          unfold rr
-          simp only [sum_const, nsmul_eq_mul]
-          ring
-      _ ≤ _ := sum_le_sum fun i _ => (hterm i).1
-  · calc _ ≤ ∑ _i ∈ (range (a + 1)).filter (fun i : ℕ => (i : ℝ) * θ' < t ∧ t < (i : ℝ) * θ' + b),
-            ((t' - t) + 1) := sum_le_sum fun i _ => (hterm i).2
-      _ = (rr a b θ' t : ℝ) * (t' - t) + rr a b θ' t := by
-          unfold rr
-          simp only [sum_const, nsmul_eq_mul]
-          ring
-
 theorem openingIndex_add_one (a b : ℕ) (θ' : ℝ)
     (hinj : Set.InjOn (opos θ') ↑(range (a + 1) ×ˢ range (b + 1))) (t : ℝ)
     (hfree : OFree a b θ' t (t + 1)) :
@@ -1051,13 +1019,14 @@ theorem rr_pos (a b : ℕ) (θ' x : ℝ) (hx : x ∈ openingSet a b θ')
   rw [Nat.one_le_iff_ne_zero, Ne, card_eq_zero, ← Ne, ← nonempty_iff_ne_empty]
   exact ⟨i, mem_filter.2 ⟨hi, h1, h2⟩⟩
 
-/-- Translation by `1` inside a zone without cuts: the opening of rank `k + r` is `x + 1`. -/
-theorem trans_rank (a b : ℕ) (θ' : ℝ)
+/-- Translation by `1` inside a zone without cuts: an opening `t` of rank `rank(x) + r`, where `r`
+opening rows are active at `x` and `[x, t]` contains no cut point, is `x + 1`. -/
+theorem trans_rank_eq (a b : ℕ) (θ' : ℝ)
     (hinj : Set.InjOn (opos θ') ↑(range (a + 1) ×ˢ range (b + 1))) (x t : ℝ)
-    (hx : x ∈ openingSet a b θ') (hxt : x < t) (hfree : OFree a b θ' x t)
-    (hcnt : (openingIndex a b θ' t : ℤ) = openingIndex a b θ' x + rr a b θ' x + 1) :
-    x + 1 ∈ openingSet a b θ' ∧
-      (openingIndex a b θ' (x + 1) : ℤ) = openingIndex a b θ' x + rr a b θ' x := by
+    (hx : x ∈ openingSet a b θ') (ht : t ∈ openingSet a b θ') (hxt : x < t)
+    (hfree : OFree a b θ' x t)
+    (hcnt : (openingIndex a b θ' t : ℤ) = openingIndex a b θ' x + rr a b θ' x) :
+    t = x + 1 := by
   have hne : ∀ i ∈ range (a + 1), x ≠ (i : ℝ) * θ' ∧ x ≠ (i : ℝ) * θ' + b := by
     intro i hi
     obtain ⟨f1, f2⟩ := hfree i hi
@@ -1066,84 +1035,61 @@ theorem trans_rank (a b : ℕ) (θ' : ℝ)
       rcases f1 with p | p <;> linarith
     · intro e
       rcases f2 with p | p <;> linarith
-  obtain ⟨i0, hi0, -, -, hx1⟩ := opening_active a b θ' x hx hne
-  have hlt : x + 1 < t := by
-    by_contra hcon
-    push Not at hcon
-    have hb := openingIndex_sub a b θ' hinj x t hxt.le hfree
-    have hle : ∀ i ∈ (range (a + 1)).filter
-        (fun i : ℕ => (i : ℝ) * θ' < x ∧ x < (i : ℝ) * θ' + b),
-        (⌈t - (i : ℝ) * θ'⌉ - ⌈x - (i : ℝ) * θ'⌉) ≤ 1 := by
-      intro i _
-      have : ⌈t - (i : ℝ) * θ'⌉ ≤ ⌈(x - (i : ℝ) * θ') + 1⌉ := Int.ceil_mono (by linarith)
-      rw [Int.ceil_add_one] at this
-      omega
-    have hs := sum_le_sum hle
-    simp only [sum_const, nsmul_eq_mul, mul_one] at hs
-    unfold rr at hcnt
+  obtain ⟨-, -, -, -, hx1⟩ := opening_active a b θ' x hx hne
+  rcases lt_trichotomy t (x + 1) with hlt | heq | hgt
+  · exfalso
+    have ht' := ht
+    unfold openingSet at ht'
+    obtain ⟨v, hv, hvt⟩ := mem_image.1 ht'
+    simp only [mem_product, mem_range] at hv
+    simp only [opos] at hvt
+    have hv2 : (v.2 : ℝ) ≤ b := by exact_mod_cast (by omega : v.2 ≤ b)
+    have hv0 : (0 : ℝ) ≤ v.2 := by positivity
+    obtain ⟨f1, f2⟩ := hfree v.1 (mem_range.2 hv.1)
+    have g1 : (v.1 : ℝ) * θ' < x := by
+      rcases f1 with p | p
+      · exact p
+      · linarith
+    have g2 : x < (v.1 : ℝ) * θ' + b := by
+      rcases f2 with p | p
+      · linarith
+      · linarith
+    have hsum := openingIndex_sub a b θ' hinj x t hxt.le hfree
+    have hrrF : rr a b θ' x = ((range (a + 1)).filter
+        (fun i : ℕ => (i : ℝ) * θ' < x ∧ x < (i : ℝ) * θ' + b)).card := rfl
+    set F := (range (a + 1)).filter (fun i : ℕ => (i : ℝ) * θ' < x ∧ x < (i : ℝ) * θ' + b)
+      with hF
+    have hmem : v.1 ∈ F := by
+      rw [hF, mem_filter]
+      exact ⟨mem_range.2 hv.1, g1, g2⟩
+    have hsplit := add_sum_erase F (fun i : ℕ => ⌈t - (i : ℝ) * θ'⌉ - ⌈x - (i : ℝ) * θ'⌉) hmem
+    beta_reduce at hsplit
+    have hterm0 : ⌈t - (v.1 : ℝ) * θ'⌉ - ⌈x - (v.1 : ℝ) * θ'⌉ = 0 := by
+      have e1 : t - (v.1 : ℝ) * θ' = ((v.2 : ℤ) : ℝ) := by
+        rw [← hvt]; push_cast; ring
+      have e2 : ⌈x - (v.1 : ℝ) * θ'⌉ = (v.2 : ℤ) := by
+        rw [Int.ceil_eq_iff]
+        constructor <;> push_cast <;> linarith
+      rw [e1, Int.ceil_intCast, e2, sub_self]
+    have hpos : 1 ≤ F.card := card_pos.2 ⟨_, hmem⟩
+    have hrest : ∑ i ∈ F.erase v.1, (⌈t - (i : ℝ) * θ'⌉ - ⌈x - (i : ℝ) * θ'⌉)
+        ≤ (F.card : ℤ) - 1 := by
+      have hc := card_erase_of_mem hmem
+      calc _ ≤ ∑ _i ∈ F.erase v.1, (1 : ℤ) := by
+            apply sum_le_sum
+            intro i _
+            have : ⌈t - (i : ℝ) * θ'⌉ ≤ ⌈(x - (i : ℝ) * θ') + 1⌉ := Int.ceil_mono (by linarith)
+            rw [Int.ceil_add_one] at this
+            omega
+        _ = ((F.erase v.1).card : ℤ) := by rw [sum_const, nsmul_eq_mul, mul_one]
+        _ = (F.card : ℤ) - 1 := by rw [hc]; omega
+    rw [hrrF] at hcnt
     linarith
-  exact ⟨hx1, openingIndex_add_one a b θ' hinj x (hfree.mono le_rfl hlt.le)⟩
-
-/-! ### Openings in a window of bounded length -/
-
-theorem card_open_Icc (a b : ℕ) (θ' : ℝ)
-    (hinj : Set.InjOn (opos θ') ↑(range (a + 1) ×ˢ range (b + 1))) (y0 : ℝ) (L : ℕ) :
-    ((openingSet a b θ').filter fun y => y0 ≤ y ∧ y ≤ y0 + L).card ≤ (a + 1) * (L + 1) := by
-  rw [card_openingSet_filter_of_injOn a b θ' hinj]
-  calc _ ≤ ∑ _i ∈ range (a + 1), (L + 1) := sum_le_sum fun i _ => ?_
-    _ = (a + 1) * (L + 1) := by simp
-  have hsub : (range (b + 1)).filter (fun j : ℕ => y0 ≤ (i : ℝ) * θ' + j ∧ (i : ℝ) * θ' + j ≤ y0 + L)
-      ⊆ Icc (⌈y0 - (i : ℝ) * θ'⌉.toNat) (⌈y0 - (i : ℝ) * θ'⌉.toNat + L) := by
-    intro j hj
-    rw [mem_filter] at hj
-    obtain ⟨-, h1, h2⟩ := hj
-    have c1 : ⌈y0 - (i : ℝ) * θ'⌉ ≤ (j : ℤ) := Int.ceil_le.2 (by push_cast; linarith)
-    have c2 : (j : ℝ) ≤ ⌈y0 - (i : ℝ) * θ'⌉ + L := by
-      have := Int.le_ceil (y0 - (i : ℝ) * θ')
-      linarith
-    have c2' : (j : ℤ) ≤ ⌈y0 - (i : ℝ) * θ'⌉ + L := by exact_mod_cast c2
-    rw [mem_Icc]
-    omega
-  calc _ ≤ _ := card_le_card hsub
-    _ = L + 1 := by simp only [Nat.card_Icc]; omega
-
-/-- Two openings of a zone of non-zero slope are at most `4m - 1` apart. -/
-theorem bad_zone_dist (a b : ℕ) (θ' Λ' : ℝ)
-    (hinj : Set.InjOn (opos θ') ↑(range (a + 1) ×ˢ range (b + 1))) (z : ℤ) (y y' : ℝ)
-    (hyy : y ≤ y') (h1 : OFree a b θ' y y') (h2 : OFree a b θ' (y - Λ') (y' - Λ'))
-    (hD : |((openingIndex a b θ' y : ℤ) - openingIndex a b θ' (y - Λ')) - z| ≤ (a : ℤ) + 1)
-    (hD' : |((openingIndex a b θ' y' : ℤ) - openingIndex a b θ' (y' - Λ')) - z| ≤ (a : ℤ) + 1)
-    (hne : rr a b θ' y ≠ rr a b θ' (y - Λ')) :
-    y' - y ≤ 4 * ((a : ℝ) + 1) - 1 := by
-  obtain ⟨a1, a2⟩ := openingIndex_sub_bounds a b θ' hinj y y' hyy h1
-  obtain ⟨b1, b2⟩ := openingIndex_sub_bounds a b θ' hinj (y - Λ') (y' - Λ') (by linarith) h2
-  have hr1 := rr_le a b θ' y
-  have hr2 := rr_le a b θ' (y - Λ')
-  have hd1 := abs_le.1 hD
-  have hd2 := abs_le.1 hD'
-  have hX : ((openingIndex a b θ' y' : ℤ) - openingIndex a b θ' y)
-      - ((openingIndex a b θ' (y' - Λ') : ℤ) - openingIndex a b θ' (y - Λ'))
-      ≤ 2 * ((a : ℤ) + 1) ∧
-      -(2 * ((a : ℤ) + 1)) ≤ ((openingIndex a b θ' y' : ℤ) - openingIndex a b θ' y)
-      - ((openingIndex a b θ' (y' - Λ') : ℤ) - openingIndex a b θ' (y - Λ')) := by
-    constructor <;> omega
-  obtain ⟨hX1, hX2⟩ := hX
-  have hX1' : ((((openingIndex a b θ' y' : ℤ) - openingIndex a b θ' y : ℤ) : ℝ))
-      - ((((openingIndex a b θ' (y' - Λ') : ℤ) - openingIndex a b θ' (y - Λ') : ℤ) : ℝ))
-      ≤ 2 * ((a : ℝ) + 1) := by exact_mod_cast hX1
-  have hX2' : -(2 * ((a : ℝ) + 1)) ≤ ((((openingIndex a b θ' y' : ℤ) - openingIndex a b θ' y : ℤ) : ℝ))
-      - ((((openingIndex a b θ' (y' - Λ') : ℤ) - openingIndex a b θ' (y - Λ') : ℤ) : ℝ)) := by
-    exact_mod_cast hX2
-  have hr1' : (rr a b θ' y : ℝ) ≤ (a : ℝ) + 1 := by exact_mod_cast hr1
-  have hr2' : (rr a b θ' (y - Λ') : ℝ) ≤ (a : ℝ) + 1 := by exact_mod_cast hr2
-  have hl : 0 ≤ y' - y := by linarith
-  rcases lt_or_gt_of_ne hne with hlt | hlt
-  · have hlt' : (rr a b θ' y : ℝ) + 1 ≤ rr a b θ' (y - Λ') := by exact_mod_cast hlt
-    have : y' - y ≤ ((rr a b θ' (y - Λ') : ℝ) - rr a b θ' y) * (y' - y) := by nlinarith
-    nlinarith
-  · have hlt' : (rr a b θ' (y - Λ') : ℝ) + 1 ≤ rr a b θ' y := by exact_mod_cast hlt
-    have : y' - y ≤ ((rr a b θ' y : ℝ) - rr a b θ' (y - Λ')) * (y' - y) := by nlinarith
-    nlinarith
+  · exact heq
+  · have hfx : OFree a b θ' x (x + 1) := hfree.mono le_rfl hgt.le
+    have h1 := openingIndex_add_one a b θ' hinj x hfx
+    have h2 : openingIndex a b θ' (x + 1) = openingIndex a b θ' t := by omega
+    exact (openingIndex_inj a b θ' hx1 ht h2).symm
 
 /-! ### The cut points and the pigeonhole -/
 
@@ -1248,24 +1194,25 @@ theorem fiber_window (g : ℕ → ℕ) (K q M A : ℕ) (hmono : ∀ k k', k ≤ 
   have e2 := hmono k (F.max' hFne) (by omega) (by omega)
   omega
 
-/-- The core of Case C on the partner's side: in a zone without cut points with at least `4m² + 1`
-consecutive openings, the closing counts between consecutive openings are `r`-periodic
-(`1 ≤ r < m`). -/
-theorem zone_periodic (a b : ℕ) (θ' Λ' : ℝ)
+/-- The core of Case C on the partner's side (linear count): among `(4m+1)(2m-1) + 1` consecutive
+openings from the rank `A` on, `2m - 1` consecutive ones `k1, …, k1 + 2m - 2` lie in one piece
+without cut points. On it `r` opening rows are active, `1 ≤ r ≤ m`; the closing counts between
+consecutive openings are `r`-periodic there, and if `r = m` then the `m` closing counts from `k1` on
+add up to at most `a` (`m = a + 1`). -/
+theorem zone_lin (a b : ℕ) (ha : 1 ≤ a) (θ' Λ' : ℝ)
     (hinj : Set.InjOn (opos θ') ↑(range (a + 1) ×ˢ range (b + 1)))
-    (hx : (b : ℝ) < Λ' + a * θ') (z : ℤ) (A : ℕ)
-    (hband : ∀ y ∈ openingSet a b θ', A ≤ openingIndex a b θ' y →
-      |((openingIndex a b θ' y : ℤ) - openingIndex a b θ' (y - Λ')) - z| ≤ (a : ℤ) + 1)
-    (hA : A + ((4 * (a + 1) + 1) * (4 * (a + 1) ^ 2 + 1) + 1) ≤ (a + 1) * (b + 1)) :
+    (hx : (b : ℝ) < Λ' + a * θ') (A : ℕ)
+    (hA : A + ((4 * (a + 1) + 1) * (2 * a + 1) + 1) ≤ (a + 1) * (b + 1)) :
     ∃ yk : ℕ → ℝ, (∀ k < (a + 1) * (b + 1),
         yk k ∈ openingSet a b θ' ∧ openingIndex a b θ' (yk k) = k) ∧
-      ∃ k1 r : ℕ, A ≤ k1 ∧ 1 ≤ r ∧ r < a + 1 ∧ k1 + 2 * (a + 1) + 1 < (a + 1) * (b + 1) ∧
-        ∀ k, k1 ≤ k → k < k1 + (a + 1) →
+      ∃ k1 r : ℕ, A ≤ k1 ∧ 1 ≤ r ∧ r ≤ a + 1 ∧ k1 + 2 * a + 1 < (a + 1) * (b + 1) ∧
+        (r < a + 1 → ∀ k, k1 ≤ k → k + r + 1 ≤ k1 + 2 * a →
           ((openingIndex a b θ' (yk (k + r + 1) - Λ') : ℤ) - openingIndex a b θ' (yk (k + r) - Λ'))
-            = (openingIndex a b θ' (yk (k + 1) - Λ') : ℤ) - openingIndex a b θ' (yk k - Λ') := by
+            = (openingIndex a b θ' (yk (k + 1) - Λ') : ℤ) - openingIndex a b θ' (yk k - Λ')) ∧
+        (r = a + 1 → ((openingIndex a b θ' (yk (k1 + (a + 1)) - Λ') : ℤ)
+            - openingIndex a b θ' (yk k1 - Λ')) ≤ a) := by
   obtain ⟨yk, hyk⟩ := exists_rank a b θ' hinj
   refine ⟨yk, hyk, ?_⟩
-  have hM : 2 * a + 2 ≤ 4 * (a + 1) ^ 2 := by nlinarith
   set K := (a + 1) * (b + 1) with hK
   have hstrict : ∀ k k', k < k' → k' < K → yk k < yk k' := by
     intro k k' hkk hk'
@@ -1293,8 +1240,8 @@ theorem zone_periodic (a b : ℕ) (θ' Λ' : ℝ)
     show (S.filter fun s => s < yk k).card < _
     omega
   obtain ⟨k1, hk1A, hk1K, hconst⟩ :=
-    fiber_window g K (4 * (a + 1) + 1) (4 * (a + 1) ^ 2 + 1) A hmono_g hq hA
-  set L := k1 + 4 * (a + 1) ^ 2 with hL
+    fiber_window g K (4 * (a + 1) + 1) (2 * a + 1) A hmono_g hq hA
+  set L := k1 + 2 * a with hL
   have hLK : L + 1 < K := by omega
   have hgL : g k1 = g (L + 1) := (hconst (L + 1) (by omega) (by omega)).symm
   have hfreeS : ∀ s ∈ S, s < yk k1 ∨ yk L < s :=
@@ -1309,34 +1256,6 @@ theorem zone_periodic (a b : ℕ) (θ' Λ' : ℝ)
       exact lt_of_lt_of_le p (hmono_y k1 u hu (by omega))
     · right
       exact lt_of_le_of_lt (hmono_y v L hv (by omega)) p
-  have hbandk : ∀ k, k1 ≤ k → k < K →
-      |((openingIndex a b θ' (yk k) : ℤ) - openingIndex a b θ' (yk k - Λ')) - z| ≤ (a : ℤ) + 1 := by
-    intro k hk hkK
-    exact hband (yk k) (hyk k hkK).1 (by rw [(hyk k hkK).2]; omega)
-  have hgood : rr a b θ' (yk k1) = rr a b θ' (yk k1 - Λ') := by
-    by_contra hne
-    have hmem : ∀ k ∈ Icc k1 L, yk k ∈ (openingSet a b θ').filter
-        fun y => yk k1 ≤ y ∧ y ≤ yk k1 + ((4 * a + 3 : ℕ) : ℝ) := by
-      intro k hk
-      rw [mem_Icc] at hk
-      obtain ⟨f1, f2⟩ := hfree k1 k le_rfl hk.1 hk.2
-      have hd := bad_zone_dist a b θ' Λ' hinj z (yk k1) (yk k)
-        (hmono_y k1 k hk.1 (by omega)) f1 f2 (hbandk k1 le_rfl (by omega))
-        (hbandk k hk.1 (by omega)) hne
-      rw [mem_filter]
-      refine ⟨(hyk k (by omega)).1, hmono_y k1 k hk.1 (by omega), ?_⟩
-      push_cast
-      linarith
-    have hc := card_le_card_of_injOn yk (fun k hk => hmem k hk) (fun u hu v hv e => by
-      by_contra hne'
-      rw [mem_coe, mem_Icc] at hu hv
-      rcases lt_or_gt_of_ne hne' with h | h
-      · exact (hstrict u v h (by omega)).ne e
-      · exact (hstrict v u h (by omega)).ne e.symm)
-    have hc2 := card_open_Icc a b θ' hinj (yk k1) (4 * a + 3)
-    rw [Nat.card_Icc] at hc
-    have e4 : (a + 1) * (4 * a + 3 + 1) = 4 * (a + 1) ^ 2 := by ring
-    omega
   have hne0 : ∀ i ∈ range (a + 1), yk k1 ≠ (i : ℝ) * θ' ∧ yk k1 ≠ (i : ℝ) * θ' + b := by
     intro i hi
     obtain ⟨f1, f2⟩ := (hfree k1 k1 le_rfl le_rfl (by omega)).1 i hi
@@ -1346,64 +1265,71 @@ theorem zone_periodic (a b : ℕ) (θ' Λ' : ℝ)
     · intro e
       rcases f2 with p | p <;> linarith
   have hr1 : 1 ≤ rr a b θ' (yk k1) := rr_pos a b θ' _ (hyk k1 (by omega)).1 hne0
-  have hr2 : rr a b θ' (yk k1) < a + 1 := by
-    by_contra hcon
-    push Not at hcon
-    have hle := rr_le a b θ' (yk k1)
-    have heq : rr a b θ' (yk k1) = a + 1 := le_antisymm hle hcon
-    have heq2 : rr a b θ' (yk k1 - Λ') = a + 1 := by rw [← hgood]; exact heq
-    have h1 := (card_filter_eq_iff (s := range (a + 1))
-      (p := fun i : ℕ => (i : ℝ) * θ' < yk k1 ∧ yk k1 < (i : ℝ) * θ' + b)).1
-      (by unfold rr at heq; rw [heq, card_range])
-    have h2 := (card_filter_eq_iff (s := range (a + 1))
-      (p := fun i : ℕ => (i : ℝ) * θ' < yk k1 - Λ' ∧ yk k1 - Λ' < (i : ℝ) * θ' + b)).1
-      (by unfold rr at heq2; rw [heq2, card_range])
-    have a1 : yk k1 < b := by
-      have := (h1 0 (by simp)).2
-      simpa using this
-    have a2 := (h2 a (by simp)).1
-    linarith
   obtain ⟨r, hr⟩ : ∃ r, r = rr a b θ' (yk k1) := ⟨_, rfl⟩
-  rw [← hr] at hr1 hr2
-  refine ⟨k1, r, hk1A, hr1, hr2, by omega, ?_⟩
-  intro k hk hk'
+  rw [← hr] at hr1
+  have hrle : r ≤ a + 1 := by rw [hr]; exact rr_le a b θ' _
   have hrk : ∀ k', k1 ≤ k' → k' ≤ L → rr a b θ' (yk k') = r := by
     intro k' h1 h2
     rw [hr]
     exact (rr_congr a b θ' _ _ (hmono_y k1 k' h1 (by omega)) (hfree k1 k' le_rfl h1 h2).1).symm
-  have htr : ∀ k', k1 ≤ k' → k' + r + 1 ≤ L → yk (k' + r) = yk k' + 1 := by
+  have htr : ∀ k', k1 ≤ k' → k' + r ≤ L → yk (k' + r) = yk k' + 1 := by
     intro k' h1 h2
-    obtain ⟨f1, -⟩ := hfree k' (k' + r + 1) h1 (by omega) h2
-    have hx1 := (hyk k' (by omega)).1
-    have hxt : yk k' < yk (k' + r + 1) := hstrict k' (k' + r + 1) (by omega) (by omega)
-    have hcnt : (openingIndex a b θ' (yk (k' + r + 1)) : ℤ)
-        = openingIndex a b θ' (yk k') + rr a b θ' (yk k') + 1 := by
-      rw [(hyk (k' + r + 1) (by omega)).2, (hyk k' (by omega)).2, hrk k' h1 (by omega)]
+    obtain ⟨f1, -⟩ := hfree k' (k' + r) h1 (by omega) h2
+    have hxt : yk k' < yk (k' + r) := hstrict k' (k' + r) (by omega) (by omega)
+    have hcnt : (openingIndex a b θ' (yk (k' + r)) : ℤ)
+        = openingIndex a b θ' (yk k') + rr a b θ' (yk k') := by
+      rw [(hyk (k' + r) (by omega)).2, (hyk k' (by omega)).2, hrk k' h1 (by omega)]
       push_cast
       ring
-    obtain ⟨hm, hc⟩ := trans_rank a b θ' hinj (yk k') (yk (k' + r + 1)) hx1 hxt f1 hcnt
-    apply openingIndex_inj a b θ' (hyk (k' + r) (by omega)).1 hm
-    rw [(hyk (k' + r) (by omega)).2]
-    rw [(hyk k' (by omega)).2, hrk k' h1 (by omega)] at hc
+    exact trans_rank_eq a b θ' hinj (yk k') (yk (k' + r)) (hyk k' (by omega)).1
+      (hyk (k' + r) (by omega)).1 hxt f1 hcnt
+  refine ⟨k1, r, hk1A, hr1, hrle, by omega, ?_, ?_⟩
+  · intro _ k hk hkL
+    have e1 := htr k hk (by omega)
+    have e2 := htr (k + 1) (by omega) (by omega)
+    have e2' : yk (k + r + 1) = yk (k + 1) + 1 := by
+      rw [show k + r + 1 = k + 1 + r by omega]
+      exact e2
+    have hfr := (hfree k (k + r + 1) hk (by omega) (by omega)).2
+    rw [e2'] at hfr
+    have hα1 : yk k + 1 - Λ' = (yk k - Λ') + 1 := by ring
+    have hβ1 : yk (k + 1) + 1 - Λ' = (yk (k + 1) - Λ') + 1 := by ring
+    rw [hβ1] at hfr
+    have hαβ : yk k - Λ' ≤ yk (k + 1) - Λ' := by
+      have := hstrict k (k + 1) (by omega) (by omega)
+      linarith
+    rw [e1, e2', hα1, hβ1]
+    have hA1 := openingIndex_add_one a b θ' hinj (yk k - Λ') (hfr.mono le_rfl (by linarith))
+    have hB1 := openingIndex_add_one a b θ' hinj (yk (k + 1) - Λ') (hfr.mono hαβ le_rfl)
+    have hrr := rr_congr a b θ' (yk k - Λ') (yk (k + 1) - Λ') hαβ (hfr.mono le_rfl (by linarith))
     omega
-  have e1 := htr k hk (by omega)
-  have e2 := htr (k + 1) (by omega) (by omega)
-  have e2' : yk (k + r + 1) = yk (k + 1) + 1 := by
-    rw [show k + r + 1 = k + 1 + r by omega]
-    exact e2
-  have hfr := (hfree k (k + r + 1) hk (by omega) (by omega)).2
-  rw [e2'] at hfr
-  have hα1 : yk k + 1 - Λ' = (yk k - Λ') + 1 := by ring
-  have hβ1 : yk (k + 1) + 1 - Λ' = (yk (k + 1) - Λ') + 1 := by ring
-  rw [hβ1] at hfr
-  have hαβ : yk k - Λ' ≤ yk (k + 1) - Λ' := by
-    have := hstrict k (k + 1) (by omega) (by omega)
+  · intro hreq
+    have e1 : yk (k1 + (a + 1)) = yk k1 + 1 := by
+      have := htr k1 le_rfl (by omega)
+      rw [hreq] at this
+      exact this
+    have hfr := (hfree k1 (k1 + (a + 1)) le_rfl (by omega) (by omega)).2
+    rw [e1, show yk k1 + 1 - Λ' = (yk k1 - Λ') + 1 by ring] at hfr
+    have hadd := openingIndex_add_one a b θ' hinj (yk k1 - Λ') hfr
+    rw [e1, show yk k1 + 1 - Λ' = (yk k1 - Λ') + 1 by ring, hadd]
+    have hle2 : rr a b θ' (yk k1 - Λ') ≤ a := by
+      by_contra hcon
+      push Not at hcon
+      have heq2 : rr a b θ' (yk k1 - Λ') = a + 1 := le_antisymm (rr_le a b θ' _) (by omega)
+      have heq : rr a b θ' (yk k1) = a + 1 := by rw [← hr]; exact hreq
+      have h1 := (card_filter_eq_iff (s := range (a + 1))
+        (p := fun i : ℕ => (i : ℝ) * θ' < yk k1 ∧ yk k1 < (i : ℝ) * θ' + b)).1
+        (by unfold rr at heq; rw [heq, card_range])
+      have h2 := (card_filter_eq_iff (s := range (a + 1))
+        (p := fun i : ℕ => (i : ℝ) * θ' < yk k1 - Λ' ∧ yk k1 - Λ' < (i : ℝ) * θ' + b)).1
+        (by unfold rr at heq2; rw [heq2, card_range])
+      have a1 : yk k1 < b := by
+        have := (h1 0 (by simp)).2
+        simpa using this
+      have a2 := (h2 a (by simp)).1
+      linarith
+    have : (rr a b θ' (yk k1 - Λ') : ℤ) ≤ a := by exact_mod_cast hle2
     linarith
-  rw [e1, e2', hα1, hβ1]
-  have hA1 := openingIndex_add_one a b θ' hinj (yk k - Λ') (hfr.mono le_rfl (by linarith))
-  have hB1 := openingIndex_add_one a b θ' hinj (yk (k + 1) - Λ') (hfr.mono hαβ le_rfl)
-  have hrr := rr_congr a b θ' (yk k - Λ') (yk (k + 1) - Λ') hαβ (hfr.mono le_rfl (by linarith))
-  omega
 
 theorem zeroCount_upper (a b : ℕ) (Λ θ : ℝ) (hθ : 0 < θ) (haθ : (a : ℝ) * θ < 1)
     (hc : IsCentral a b Λ) : (zeroCount a b θ Λ : ℤ) ≤ ((a : ℤ) + 1) * (⌊Λ⌋ + 1) := by
@@ -1544,87 +1470,117 @@ theorem mod_add_ne (m k r i0 : ℕ) (hr1 : 0 < r) (hr2 : r < m) (h : k % m = i0)
   simp at h5
   omega
 
-/-- Case C of the paper (`x = Λ' + aθ' > b`): in a long zone of the partner without cut points the
-differences `δ` of `c` would be `r`-periodic with `0 < r < m`, against the unique marker of the
-periodic block of `c`. -/
+/-- The period sum of the block: `Z_{k+m} - Z_k = m` in the periodic range `m(J+1) ≤ k`,
+`k + m < K`. -/
+theorem Zk_period (a b : ℕ) (Λ θ : ℝ) (hθ0 : 0 < θ) (haθ : (a : ℝ) * θ < 1)
+    (hoff : OffLines a Λ θ) (hc : IsCentral a b Λ) (k : ℕ)
+    (hk1 : ((a : ℤ) + 1) * (⌊Λ⌋ + 1) ≤ k) (hk2 : k + (a + 1) < (a + 1) * (b + 1)) :
+    CaballeroBlock.Zk a b Λ θ (k + (a + 1)) - CaballeroBlock.Zk a b Λ θ k = (a : ℤ) + 1 := by
+  obtain ⟨j, i, hi, rfl⟩ : ∃ j i, i ≤ a ∧ k = (a + 1) * j + i :=
+    ⟨k / (a + 1), k % (a + 1), by have := Nat.mod_lt k (show 0 < a + 1 by omega); omega,
+      (Nat.div_add_mod k (a + 1)).symm⟩
+  have hj1 : ⌊Λ⌋ + 1 ≤ (j : ℤ) := by
+    by_contra hlt
+    push Not at hlt
+    have h1 : (j : ℤ) + 1 ≤ ⌊Λ⌋ + 1 := by omega
+    have h2 : ((a : ℤ) + 1) * ((j : ℤ) + 1) ≤ ((a : ℤ) + 1) * (⌊Λ⌋ + 1) :=
+      mul_le_mul_of_nonneg_left h1 (by omega)
+    push_cast at hk1
+    have h3 : (i : ℤ) ≤ a := by exact_mod_cast hi
+    nlinarith
+  have hjb : j + 1 ≤ b := by
+    have h1 : (a + 1) * (j + 1) < (a + 1) * (b + 1) := by
+      rw [Nat.mul_add]
+      omega
+    have := Nat.lt_of_mul_lt_mul_left h1
+    omega
+  have e2 : (a + 1) * j + i + (a + 1) = (a + 1) * (j + 1) + i := by ring
+  rw [e2, CaballeroBlock.Zk_eq a b Λ θ hθ0 haθ hoff hc i (j + 1) hi (by push_cast; omega) hjb,
+    CaballeroBlock.Zk_eq a b Λ θ hθ0 haθ hoff hc i j hi hj1 (by omega)]
+  push_cast
+  ring
+
+/-- Case C of the paper (`x = Λ' + aθ' > b`), linear count: some piece of the partner without cut
+points holds `2m - 1` consecutive tail openings. If `r < m` opening rows are active there, the
+differences `δ` of `c` would repeat at distance `r`, giving a second marker in a period; if `r = m`,
+then `m` consecutive values of `δ` would add up to at most `a`, against the period sum `m`. -/
 theorem caseC (a b : ℕ) (ha : 2 ≤ a) (Λ θ : ℝ) (hθ0 : 0 < θ) (hθ : θ < 1 / (a : ℝ))
     (hoff : OffLines a Λ θ) (hc : IsCentral a b Λ) (hO1 : ¬ IsO1 a (cellVec a b Λ θ))
     (Λ' θ' : ℝ) (hΛ' : 0 < Λ') (hθ'0 : 0 < θ') (hirr : Irrational θ') (hoff' : OffLines a Λ' θ')
     (hZ : Z a b (cellVec a b Λ' θ') = Z a b (cellVec a b Λ θ))
     (hx : (b : ℝ) < Λ' + a * θ') : False := by
-  obtain ⟨hband, hZk, hz1, hz2⟩ :=
+  obtain ⟨-, hZk, -, -⟩ :=
     partner_data a b ha Λ θ hθ0 hθ hoff hc Λ' θ' hΛ' hθ'0 hirr hoff' hZ
   have hinj' := opos_injOn_irr a b θ' hirr
+  have ha0 : (0 : ℝ) < a := by exact_mod_cast (by omega : 0 < a)
+  have haθ : (a : ℝ) * θ < 1 := by
+    rw [lt_div_iff₀ ha0] at hθ
+    linarith
   have hc' := hc
   obtain ⟨hJ1, hJ2⟩ := hc
-  have hCa : 0 < Ca a := by unfold Ca; positivity
   obtain ⟨n, hn⟩ : ∃ n : ℕ, (n : ℤ) = ⌊Λ⌋ := ⟨⌊Λ⌋.toNat, by omega⟩
-  have hzA : zeroCount a b θ' Λ' ≤ (a + 1) * (n + 1) := by
-    have : (zeroCount a b θ' Λ' : ℤ) ≤ (((a + 1) * (n + 1) : ℕ) : ℤ) := by
-      push_cast
-      rw [hn]
-      exact hz2
-    exact_mod_cast this
-  have hA : (a + 1) * (n + 1) + ((4 * (a + 1) + 1) * (4 * (a + 1) ^ 2 + 1) + 1)
-      ≤ (a + 1) * (b + 1) := by
-    have ha0 : (0 : ℤ) ≤ a := by positivity
+  have hA : (a + 1) * (n + 1) + ((4 * (a + 1) + 1) * (2 * a + 1) + 1) ≤ (a + 1) * (b + 1) := by
     have h1 : (0 : ℤ) ≤ ((a : ℤ) + 1) * ((b : ℤ) - n - Ca a) :=
       mul_nonneg (by positivity) (by omega)
-    have : (((a + 1) * (n + 1) + ((4 * (a + 1) + 1) * (4 * (a + 1) ^ 2 + 1) + 1) : ℕ) : ℤ)
+    have : (((a + 1) * (n + 1) + ((4 * (a + 1) + 1) * (2 * a + 1) + 1) : ℕ) : ℤ)
         ≤ (((a + 1) * (b + 1) : ℕ) : ℤ) := by
       push_cast
       unfold Ca at h1
-      nlinarith [h1, mul_nonneg ha0 ha0, mul_nonneg (mul_nonneg ha0 ha0) ha0]
+      nlinarith [h1]
     exact_mod_cast this
-  have hband' : ∀ y ∈ openingSet a b θ', (a + 1) * (n + 1) ≤ openingIndex a b θ' y →
-      |((openingIndex a b θ' y : ℤ) - openingIndex a b θ' (y - Λ'))
-        - (zeroCount a b θ' Λ' : ℤ)| ≤ (a : ℤ) + 1 := by
-    intro y hy hAy
-    have h := hband y hy (le_trans hzA hAy)
-    have hw := windowCount_add a b θ' Λ' y hΛ'.le
-    have e2 : closeBefore a b θ' Λ' y = openingIndex a b θ' (y - Λ') := rfl
-    rw [e2] at hw
-    have e3 : (windowCount a b θ' Λ' y : ℤ)
-        = (openingIndex a b θ' y : ℤ) - openingIndex a b θ' (y - Λ') := by omega
-    rw [e3] at h
-    exact h
-  obtain ⟨yk, hyk, k1, r, hk1A, hr1, hr2, hk1K, hper⟩ :=
-    zone_periodic a b θ' Λ' hinj' hx (zeroCount a b θ' Λ' : ℤ) ((a + 1) * (n + 1)) hband' hA
+  obtain ⟨yk, hyk, k1, r, hk1A, hr1, hrle, hk1K, hper, hsum⟩ :=
+    zone_lin a b (by omega) θ' Λ' hinj' hx ((a + 1) * (n + 1)) hA
   have zk : ∀ k, k < (a + 1) * (b + 1) →
       CaballeroBlock.Zk a b Λ θ k = (openingIndex a b θ' (yk k - Λ') : ℤ) := by
     intro k hk
     have := hZk (yk k) (hyk k hk).1
     rw [(hyk k hk).2] at this
     exact this.symm
-  obtain ⟨i0, ⟨hi0, hd0⟩, huniq⟩ := exactly_one_marker a b ha Λ θ hθ0 hθ.le hoff hc' hO1
-  obtain ⟨k, hk1, hk2, hkmod⟩ := exists_mod_eq (a + 1) k1 i0 (by omega) (by omega)
-  have hne := mod_add_ne (a + 1) k r i0 hr1 hr2 hkmod
-  have hblk := (CaballeroBlock.block_structure a b (by omega) Λ θ hθ0 hθ hoff hc').1
-  have hAk : ((a : ℤ) + 1) * (⌊Λ⌋ + 1) ≤ (k : ℤ) := by
+  have hAk : ∀ k, (a + 1) * (n + 1) ≤ k → ((a : ℤ) + 1) * (⌊Λ⌋ + 1) ≤ (k : ℤ) := by
+    intro k hk
     rw [← hn]
-    have : (a + 1) * (n + 1) ≤ k := by omega
-    exact_mod_cast this
-  have hAk2 : ((a : ℤ) + 1) * (⌊Λ⌋ + 1) ≤ ((k + r : ℕ) : ℤ) := by
-    have : (k : ℤ) ≤ ((k + r : ℕ) : ℤ) := by push_cast; omega
+    exact_mod_cast hk
+  rcases Nat.lt_or_ge r (a + 1) with hrlt | hrge
+  · obtain ⟨i0, ⟨hi0, hd0⟩, huniq⟩ := exactly_one_marker a b ha Λ θ hθ0 hθ.le hoff hc' hO1
+    obtain ⟨k, hk1, hk2, hkmod⟩ := exists_mod_eq (a + 1) k1 i0 (by omega) (by omega)
+    obtain ⟨j, hj1, hj2, hjk⟩ : ∃ j, k1 ≤ j ∧ j + r + 1 ≤ k1 + 2 * a ∧ (j = k ∨ j + r = k) := by
+      by_cases hcase : k + r + 1 ≤ k1 + 2 * a
+      · exact ⟨k, hk1, hcase, Or.inl rfl⟩
+      · exact ⟨k - r, by omega, by omega, Or.inr (by omega)⟩
+    have hdelj := hper hrlt j hj1 hj2
+    have hblk := (CaballeroBlock.block_structure a b (by omega) Λ θ hθ0 hθ hoff hc').1
+    have d1 := hblk j (hAk j (by omega)) (by omega)
+    have d2 := hblk (j + r) (hAk (j + r) (by omega)) (by omega)
+    have hdel : CaballeroBlock.deltaK a b Λ θ (j + r) = CaballeroBlock.deltaK a b Λ θ j := by
+      unfold CaballeroBlock.deltaK
+      rw [zk (j + r + 1) (by omega), zk (j + r) (by omega), zk (j + 1) (by omega),
+        zk j (by omega)]
+      exact hdelj
+    have hmj : CaballeroBlock.blockDelta a (cellVec a b Λ θ) (j % (a + 1))
+        = CaballeroBlock.blockDelta a (cellVec a b Λ θ) ((j + r) % (a + 1)) := by
+      rw [← d1, ← d2, hdel]
+    have hneq := mod_add_ne (a + 1) j r (j % (a + 1)) hr1 hrlt rfl
+    have hmod_lt : ∀ t, t % (a + 1) ≤ a := fun t => by
+      have := Nat.mod_lt t (show 0 < a + 1 by omega)
+      omega
+    rcases hjk with hjk | hjk
+    · have hjm : j % (a + 1) = i0 := by rw [hjk]; exact hkmod
+      have h2 : 2 ≤ markerDelta a (cellVec a b Λ θ) ((j + r) % (a + 1)) := by
+        show 2 ≤ CaballeroBlock.blockDelta a (cellVec a b Λ θ) ((j + r) % (a + 1))
+        rw [← hmj, hjm]
+        exact hd0
+      exact hneq ((huniq _ ⟨hmod_lt _, h2⟩).trans hjm.symm)
+    · have hjm : (j + r) % (a + 1) = i0 := by rw [hjk]; exact hkmod
+      have h2 : 2 ≤ markerDelta a (cellVec a b Λ θ) (j % (a + 1)) := by
+        show 2 ≤ CaballeroBlock.blockDelta a (cellVec a b Λ θ) (j % (a + 1))
+        rw [hmj, hjm]
+        exact hd0
+      exact hneq (hjm.trans (huniq _ ⟨hmod_lt _, h2⟩).symm)
+  · have hreq : r = a + 1 := le_antisymm hrle hrge
+    have hs := hsum hreq
+    have hp := Zk_period a b Λ θ hθ0 haθ hoff hc' k1 (hAk k1 hk1A) (by omega)
+    rw [zk (k1 + (a + 1)) (by omega), zk k1 (by omega)] at hp
     omega
-  have d1 := hblk k hAk (by omega)
-  have d2 := hblk (k + r) hAk2 (by omega)
-  have hdel : CaballeroBlock.deltaK a b Λ θ (k + r) = CaballeroBlock.deltaK a b Λ θ k := by
-    unfold CaballeroBlock.deltaK
-    rw [zk (k + r + 1) (by omega), zk (k + r) (by omega), zk (k + 1) (by omega),
-      zk k (by omega)]
-    exact hper k hk1 hk2
-  have hmark : CaballeroBlock.blockDelta a (cellVec a b Λ θ) i0 = markerDelta a (cellVec a b Λ θ) i0 :=
-    rfl
-  have hj : (k + r) % (a + 1) ≤ a := by
-    have := Nat.mod_lt (k + r) (show 0 < a + 1 by omega)
-    omega
-  have h2 : 2 ≤ markerDelta a (cellVec a b Λ θ) ((k + r) % (a + 1)) := by
-    have e : CaballeroBlock.blockDelta a (cellVec a b Λ θ) ((k + r) % (a + 1))
-        = markerDelta a (cellVec a b Λ θ) ((k + r) % (a + 1)) := rfl
-    rw [← e, ← d2, hdel, d1, hkmod, hmark]
-    exact hd0
-  exact hne (huniq _ ⟨hj, h2⟩)
 
 /-- The core of Proposition 14 for `θ < 1/a` and a partner `d` realised at a point `(Λ', θ')` with
 irrational `θ'` (Cases A, B, C of the paper). -/

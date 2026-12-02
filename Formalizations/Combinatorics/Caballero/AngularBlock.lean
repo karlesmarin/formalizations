@@ -274,7 +274,7 @@ theorem coord_floor (a b : ℕ) (Λ θ : ℝ) (hθ0 : 0 < θ) (haθ : (a : ℝ) 
     (hc : IsCentral a b Λ) (h : ℤ) (h1 : -(a : ℤ) ≤ h) (h2 : h ≤ a) :
     coord (cellVec a b Λ θ) h = ⌊Λ + (h : ℝ) * θ⌋ ∧
       ⌊Λ⌋ - 1 ≤ ⌊Λ + (h : ℝ) * θ⌋ ∧ ⌊Λ + (h : ℝ) * θ⌋ ≤ ⌊Λ⌋ + 1 := by
-  have hCa : Ca a ≥ 54 := by unfold Ca; nlinarith [sq_nonneg (a : ℤ)]
+  have hCa : Ca a ≥ 6 := by unfold Ca; omega
   have hJ1 := hc.1
   have hJ2 := hc.2
   have hlo : ((-(a : ℤ) : ℤ) : ℝ) ≤ (h : ℝ) := by exact_mod_cast h1
@@ -307,7 +307,7 @@ theorem R_win (a b : ℕ) (Λ θ : ℝ) (hθ0 : 0 < θ) (haθ : (a : ℝ) * θ <
     (hc : IsCentral a b Λ) (i j : ℕ) (hi : i ≤ a) (hj1 : ⌊Λ⌋ + 1 ≤ j) (hjb : j ≤ b) :
     R a b (cellVec a b Λ θ) i j
       = ((a : ℤ) + 1) * j - win a (coord (cellVec a b Λ θ)) (a - i) := by
-  have hCa : Ca a ≥ 54 := by unfold Ca; nlinarith [sq_nonneg (a : ℤ)]
+  have hCa : Ca a ≥ 6 := by unfold Ca; omega
   have hJ1 := hc.1
   have hJ2 := hc.2
   rw [← win_sub a (coord (cellVec a b Λ θ)) (j : ℤ) (a - i)]
@@ -431,7 +431,7 @@ theorem colPos_ge (a : ℕ) (θ : ℝ) (hθ0 : 0 < θ) (k : ℕ) :
 theorem z0_bounds (a b : ℕ) (Λ θ : ℝ) (hθ0 : 0 < θ) (haθ : (a : ℝ) * θ < 1)
     (hc : IsCentral a b Λ) :
     ((a : ℤ) + 1) * ⌊Λ⌋ ≤ z0 a b Λ θ ∧ (z0 a b Λ θ : ℤ) ≤ ((a : ℤ) + 1) * (⌊Λ⌋ + 1) := by
-  have hCa : Ca a ≥ 54 := by unfold Ca; nlinarith [sq_nonneg (a : ℤ)]
+  have hCa : Ca a ≥ 6 := by unfold Ca; omega
   have hJ1 := hc.1
   have hJ2 := hc.2
   obtain ⟨n, hn⟩ : ∃ n : ℕ, (n : ℤ) = ⌊Λ⌋ := ⟨⌊Λ⌋.toNat, by omega⟩

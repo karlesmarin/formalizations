@@ -92,8 +92,8 @@ def spread {a : ℕ} (c : Vec a) : ℤ :=
 def CentralE (a b : ℕ) (E : ℤ) (c : Vec a) : Prop :=
   (∀ k, -1 ≤ c k ∧ c k ≤ (b : ℤ) - E) ∧ spread c ≤ E
 
-/-- The constant `C_a = 24a² + 70a + 54` of Section 4. -/
-def Ca (a : ℕ) : ℤ := 24 * (a : ℤ) ^ 2 + 70 * a + 54
+/-- The constant `C_a = 8a + 6` of Section 4. -/
+def Ca (a : ℕ) : ℤ := 8 * (a : ℤ) + 6
 
 /-- Section 4: the vector of the point `(Λ, θ)` is central if `4a + 5 ≤ J ≤ b - C_a`, `J = ⌊Λ⌋`. -/
 def IsCentral (a b : ℕ) (Λ : ℝ) : Prop :=

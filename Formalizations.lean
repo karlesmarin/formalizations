@@ -122,6 +122,11 @@ public import Formalizations.Combinatorics.Caballero.AngularFirstPeak
 public import Formalizations.Combinatorics.Caballero.AngularSecondPeakLiminf
 public import Formalizations.Combinatorics.Caballero.AngularRigid
 public import Formalizations.Combinatorics.Caballero.AngularPrimaryPhase
+public import Formalizations.Combinatorics.Caballero.AngularRate
+public import Formalizations.Combinatorics.Caballero.AngularTent
+public import Formalizations.Combinatorics.Caballero.AngularStripCells
+public import Formalizations.Combinatorics.Caballero.AngularK6Remark
+public import Formalizations.Combinatorics.Caballero.AngularK6Examples
 public import Formalizations.FieldTheory.Finite.CartierOperator
 public import Formalizations.FieldTheory.Finite.OddPowerVandermonde
 public import Formalizations.FieldTheory.Finite.PolynomialCoprimality

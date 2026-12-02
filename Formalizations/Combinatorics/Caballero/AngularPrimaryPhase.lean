@@ -14,24 +14,24 @@ public import Mathlib.MeasureTheory.Group.Measure
 # The primary phase of the ambiguity profile (Caballero, Part IV, Theorem 1)
 
 Theorem 1 of Part IV: for a >= 2, 0 < theta <= 1/a and every b >= 1, 0 <= L_b(theta) - b U_a(theta)
-<= 24a^2 + 74a + 59, where L_b is the ambiguous length (CaballeroLowerBound.ambLength) and U_a the
-primary phase function (CaballeroWidths.primaryPhase). The consequences are stated and proved in the
-same theorem: the limit F_a(theta) = lim_b A_{a,b}(theta) exists on (0, 1/a] and equals U_a(theta);
-the convergence is uniform there, |A_{a,b}(theta) - U_a(theta)| <= K/b for a constant K depending on
-a only; and U_a is given by the three formulas 2 theta, a(a+1) theta - a + 1 and a + 1 - a(a+1)
-theta on the three intervals with ends 1/(a+2), 1/(a+1), 1/a. The proof follows the paper. The lower
-bound is Theorem 5 (lower_bound). For the upper bound, the ambiguous points of the section are
-covered by two end intervals of total length 4a + 5 + C_a (the non-central units) and, in the
-central units, by the translates j + (phase set of k^(r)), 0 <= j < b, 0 <= r <= a: by Proposition
-14 (central_rigidity) an ambiguous central cell is of the form O_1, so its fractional part lies in
-the phase set of a primary pattern; the measure of the union is at most b U_a(theta). The constant
-C_a = 24a^2 + 70a + 54 of the base module is the one of the paper, and the central cells are those
-with 4a + 5 <= floor(Lambda) <= b - C_a.
+<= 12a + 11, where L_b is the ambiguous length (CaballeroLowerBound.ambLength) and U_a the primary
+phase function (CaballeroWidths.primaryPhase). The consequences are stated and proved in the same
+theorem: the limit F_a(theta) = lim_b A_{a,b}(theta) exists on (0, 1/a] and equals U_a(theta); the
+convergence is uniform there, |A_{a,b}(theta) - U_a(theta)| <= K/b for a constant K depending on a
+only; and U_a is given by the three formulas 2 theta, a(a+1) theta - a + 1 and a + 1 - a(a+1) theta
+on the three intervals with ends 1/(a+2), 1/(a+1), 1/a. The proof follows the paper. The lower bound
+is Theorem 5 (lower_bound). For the upper bound, the ambiguous points of the section are covered by
+two end intervals of total length 4a + 5 + C_a (the non-central units) and, in the central units, by
+the translates j + (phase set of k^(r)), 0 <= j < b, 0 <= r <= a: by Proposition 14
+(central_rigidity) an ambiguous central cell is of the form O_1, so its fractional part lies in the
+phase set of a primary pattern; the measure of the union is at most b U_a(theta). The constant C_a =
+8a + 6 of the base module is the one of the paper, and the central cells are those with 4a + 5 <=
+floor(Lambda) <= b - C_a.
 
 ## Main results
 
-* `CaballeroPrimaryPhase.primary_phase`: Theorem 1: for a >= 2 and 0 < theta <= 1/a, 0 <= L_b - b U_a <= 24a^2+74a+59 for b >= 1; A_{a,b}(theta) tends to U_a(theta), uniformly with rate K/b; and the three formulas for U_a
-* `CaballeroPrimaryPhase.ambLength_le_primaryPhase`: the upper bound L_b(theta) <= b U_a(theta) + 24a^2+74a+59 for a >= 2 and 0 < theta <= 1/a
+* `CaballeroPrimaryPhase.primary_phase`: Theorem 1: for a >= 2 and 0 < theta <= 1/a, 0 <= L_b - b U_a <= 12a+11 for b >= 1; A_{a,b}(theta) tends to U_a(theta), uniformly with rate K/b; and the three formulas for U_a
+* `CaballeroPrimaryPhase.ambLength_le_primaryPhase`: the upper bound L_b(theta) <= b U_a(theta) + 12a+11 for a >= 2 and 0 < theta <= 1/a
 * `CaballeroPrimaryPhase.phase_of_isO1`: a central cell of the form O_1 has the fractional part of Lambda in the phase set of some primary pattern k^(r)
 * `CaballeroPrimaryPhase.isO1_of_ambiguous_central`: an ambiguous central cell with 0 < theta <= 1/a is of the form O_1 (from Proposition 14)
 
@@ -132,16 +132,16 @@ theorem isO1_of_ambiguous_central (a b : ℕ) (ha : 2 ≤ a) (Λ θ : ℝ) (hΛ 
   obtain ⟨_, d, hd, hne, hZ⟩ := hamb
   exact hne (CaballeroRigid.central_rigidity a b ha Λ θ hΛ hθ0 hθ hoff hc hO d hd hZ)
 
-/-- `C_a = 24a² + 70a + 54`, as a real number. -/
-theorem Ca_cast (a : ℕ) : ((Ca a : ℤ) : ℝ) = 24 * (a : ℝ) ^ 2 + 70 * a + 54 := by
+/-- `C_a = 8a + 6`, as a real number. -/
+theorem Ca_cast (a : ℕ) : ((Ca a : ℤ) : ℝ) = 8 * (a : ℝ) + 6 := by
   unfold Ca
   push_cast
   ring
 
-/-- The upper bound `L_b(θ) ≤ b U_a(θ) + 24a² + 74a + 59` of Theorem 1. -/
+/-- The upper bound `L_b(θ) ≤ b U_a(θ) + 12a + 11` of Theorem 1. -/
 theorem ambLength_le_primaryPhase (a b : ℕ) (ha : 2 ≤ a) (θ : ℝ) (hθ0 : 0 < θ)
     (hθ : θ ≤ 1 / (a : ℝ)) :
-    ambLength a b θ ≤ (b : ℝ) * primaryPhase a θ + (24 * (a : ℝ) ^ 2 + 74 * a + 59) := by
+    ambLength a b θ ≤ (b : ℝ) * primaryPhase a θ + (12 * (a : ℝ) + 11) := by
   have haθ : (a : ℝ) * θ ≤ 1 := CaballeroMarker.aθ_le (by omega) hθ
   let T : Finset (ℕ × ℕ) := range b ×ˢ range (a + 1)
   let blk : ℕ × ℕ → Set ℝ := fun p =>
@@ -237,7 +237,7 @@ theorem primaryPhase_nonneg (a : ℕ) (θ : ℝ) : 0 ≤ primaryPhase a θ :=
 theorem primary_phase (a : ℕ) (ha : 2 ≤ a) :
     (∀ θ : ℝ, 0 < θ → θ ≤ 1 / (a : ℝ) → ∀ b : ℕ, 1 ≤ b →
       0 ≤ ambLength a b θ - (b : ℝ) * primaryPhase a θ ∧
-      ambLength a b θ - (b : ℝ) * primaryPhase a θ ≤ 24 * (a : ℝ) ^ 2 + 74 * a + 59) ∧
+      ambLength a b θ - (b : ℝ) * primaryPhase a θ ≤ 12 * (a : ℝ) + 11) ∧
     (∀ θ : ℝ, 0 < θ → θ ≤ 1 / (a : ℝ) →
       Filter.Tendsto (fun b : ℕ => ambProportion a b θ) Filter.atTop (nhds (primaryPhase a θ))) ∧
     (∃ K : ℝ, ∀ θ : ℝ, 0 < θ → θ ≤ 1 / (a : ℝ) → ∀ b : ℕ, 1 ≤ b →
@@ -250,13 +250,13 @@ theorem primary_phase (a : ℕ) (ha : 2 ≤ a) :
   have ha0 : (0 : ℝ) < a := by exact_mod_cast (by omega : 0 < a)
   have hbound : ∀ θ : ℝ, 0 < θ → θ ≤ 1 / (a : ℝ) → ∀ b : ℕ, 1 ≤ b →
       0 ≤ ambLength a b θ - (b : ℝ) * primaryPhase a θ ∧
-      ambLength a b θ - (b : ℝ) * primaryPhase a θ ≤ 24 * (a : ℝ) ^ 2 + 74 * a + 59 := by
+      ambLength a b θ - (b : ℝ) * primaryPhase a θ ≤ 12 * (a : ℝ) + 11 := by
     intro θ hθ0 hθ b hb
     exact ⟨sub_nonneg.2 (lower_bound a b ha hb θ hθ0),
       sub_le_iff_le_add'.2 (ambLength_le_primaryPhase a b ha θ hθ0 hθ)⟩
   have hunif : ∃ K : ℝ, ∀ θ : ℝ, 0 < θ → θ ≤ 1 / (a : ℝ) → ∀ b : ℕ, 1 ≤ b →
       |ambProportion a b θ - primaryPhase a θ| ≤ K / (b : ℝ) := by
-    refine ⟨24 * (a : ℝ) ^ 2 + 74 * a + 59 + 2, fun θ hθ0 hθ b hb => ?_⟩
+    refine ⟨12 * (a : ℝ) + 11 + 2, fun θ hθ0 hθ b hb => ?_⟩
     have haθ : (a : ℝ) * θ ≤ 1 := CaballeroMarker.aθ_le (by omega) hθ
     have hb0 : (0 : ℝ) < b := by exact_mod_cast hb
     have hD : (b : ℝ) ≤ (b : ℝ) + a * θ := by
@@ -283,10 +283,10 @@ theorem primary_phase (a : ℕ) (ha : 2 ≤ a) :
       ring
     rw [key, abs_div, abs_of_pos hD0]
     have hnum : |ambLength a b θ - (b : ℝ) * primaryPhase a θ - (a : ℝ) * θ * primaryPhase a θ|
-        ≤ 24 * (a : ℝ) ^ 2 + 74 * a + 59 + 2 := by
+        ≤ 12 * (a : ℝ) + 11 + 2 := by
       rw [abs_le]
       constructor <;> nlinarith [sq_nonneg (a : ℝ)]
-    calc _ ≤ (24 * (a : ℝ) ^ 2 + 74 * a + 59 + 2) / ((b : ℝ) + a * θ) := by gcongr
+    calc _ ≤ (12 * (a : ℝ) + 11 + 2) / ((b : ℝ) + a * θ) := by gcongr
       _ ≤ _ := by gcongr
   refine ⟨hbound, ?_, hunif, ?_, ?_, ?_⟩
   · intro θ hθ0 hθ
