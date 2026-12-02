@@ -115,6 +115,8 @@ public import Formalizations.Combinatorics.Caballero.AngularBand
 public import Formalizations.Combinatorics.Caballero.AngularK6Even
 public import Formalizations.Combinatorics.Caballero.AngularSecondPeakOdd
 public import Formalizations.Combinatorics.Caballero.AngularMarker
+public import Formalizations.Combinatorics.Caballero.AngularWidths
+public import Formalizations.Combinatorics.Caballero.AngularCentralInjective
 public import Formalizations.FieldTheory.Finite.CartierOperator
 public import Formalizations.FieldTheory.Finite.OddPowerVandermonde
 public import Formalizations.FieldTheory.Finite.PolynomialCoprimality

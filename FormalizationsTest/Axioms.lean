@@ -2853,3 +2853,11 @@ import Formalizations
 #print axioms CaballeroK6Odd.core
 #print axioms CaballeroMarker.exactly_one_marker
 #print axioms CaballeroMarker.isO1_of_periodic
+#print axioms CaballeroWidths.phaseWidth_pattern_zero
+#print axioms CaballeroWidths.phaseWidth_pattern_last
+#print axioms CaballeroWidths.phaseWidth_pattern_mid
+#print axioms CaballeroWidths.primaryPhase_first
+#print axioms CaballeroWidths.primaryPhase_second
+#print axioms CaballeroWidths.primaryPhase_third
+#print axioms CaballeroCentralInjective.central_injectivity
+#print axioms CaballeroCentralInjective.eq_of_Z_eq
