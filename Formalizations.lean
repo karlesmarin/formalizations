@@ -118,6 +118,8 @@ public import Formalizations.Combinatorics.Caballero.AngularMarker
 public import Formalizations.Combinatorics.Caballero.AngularWidths
 public import Formalizations.Combinatorics.Caballero.AngularCentralInjective
 public import Formalizations.Combinatorics.Caballero.AngularLowerBound
+public import Formalizations.Combinatorics.Caballero.AngularFirstPeak
+public import Formalizations.Combinatorics.Caballero.AngularSecondPeakLiminf
 public import Formalizations.FieldTheory.Finite.CartierOperator
 public import Formalizations.FieldTheory.Finite.OddPowerVandermonde
 public import Formalizations.FieldTheory.Finite.PolynomialCoprimality

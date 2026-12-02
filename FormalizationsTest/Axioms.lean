@@ -2865,3 +2865,9 @@ import Formalizations
 #print axioms CaballeroLowerBound.le_liminf_ambProportion
 #print axioms CaballeroLowerBound.volume_phaseSet
 #print axioms CaballeroLowerBound.ambiguous_of_mem_phaseSet
+#print axioms CaballeroFirstPeak.tendsto_ambProportion_first_peak
+#print axioms CaballeroFirstPeak.primaryPhase_first_peak
+#print axioms CaballeroSecondPeak.thm_K6
+#print axioms CaballeroSecondPeak.le_ambLength
+#print axioms CaballeroSecondPeak.cellVec_of_mem
+#print axioms CaballeroSecondPeak.le_liminf_of_linear

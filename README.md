@@ -10,7 +10,7 @@ results.
 - ✅ No `sorry`, no `native_decide`, no new axioms (the only exceptions are the comparator challenges
   `FormalizationsTest/Comparator/Challenge*.lean`: they state the trusted statements with `sorry` by design, are not
   part of any build target, and `lake comparator` checks the solutions against them).
-  All 2858 main results depend only on the standard axioms
+  All 2864 main results depend only on the standard axioms
   (`propext`, `Classical.choice`, `Quot.sound`), checked by `scripts/check_axioms.sh` on every push (CI).
   The choice-free core of `SetTheory.Ordinal.Gentzen` depends on `propext` alone.
 - 🔬 Most files are the machine-checked core of a research note: the identities and finite certificates a paper
@@ -287,6 +287,8 @@ commitment; Lake does not enforce it.
 | | `AngularWidths` 🆕 | Part IV, Lemma 4: widths of the primary floor patterns and the three-piece formula of the primary phase function U_a on (0, 1/a], for every a >= 2 (`CaballeroWidths.phaseWidth_pattern_mid`). |
 | | `AngularCentralInjective` 🆕 | Part IV, Theorem 2 (central injectivity): a realisable cell with entries in [-1, b-E] and spread at most E is the only such cell of its fibre among realisable cells with entries in [-1, b-1] and spread at most E (`CaballeroCentralInjective.central_injectivity`). |
 | | `AngularLowerBound` 🆕 | Part IV, Theorem 5: the lower bound L_b(theta) >= b U_a(theta) for every theta > 0, a >= 2, b >= 1, and liminf_b A_{a,b}(theta) >= U_a(theta) (`CaballeroLowerBound.lower_bound`). |
+| | `AngularFirstPeak` 🆕 | Part IV, Corollary 6: for a >= 2, the ambiguous proportion at theta = 1/(a+1) tends to 1 as b tends to infinity (`CaballeroFirstPeak.tendsto_ambProportion_first_peak`). |
+| | `AngularSecondPeakLiminf` 🆕 | Part IV, Theorem 3: second-peak lower bounds liminf_b A_{a,b}(2/(a+1)) >= 1/(a+1) (a even) and liminf_b A_{a,b}(2/(a+2)) >= 2/((a+1)(a+2)) (a odd) (`CaballeroSecondPeak.thm_K6`). |
 | `Combinatorics.Choose` | `Singmaster` 🆕 | Singmaster's bound: `a ≥ 2` occurs at most `2 ⌊log₂ a⌋` times in Pascal's triangle (Singmaster states `2 + 2 ⌊log₂ a⌋`). |
 | | `MiddleBinomialDivisors` 🆕 | Pomerance (Monthly 2015): for `k ≠ 1`, `n + k ∤ C(2n, n)` for infinitely many `n`; `v_p(n + k) ≤ v_p(C(2n, n))` for primes `p ≥ 2k`; `pq ∣ C(2n, n)` for `n = pq + k`, `k < p`, `3p/2 < q < 2p`. |
 | | `MiddleBinomialDensity` 🆕 | Pomerance (Monthly 2015), Theorem 2: for `k ≥ 1`, `n + k ∣ C(2n, n)` for a set of `n` of asymptotic density 1 (counting base-`p` digits `≥ p/2` for the primes `p < 2k`). |
