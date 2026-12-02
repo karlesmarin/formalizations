@@ -2871,3 +2871,4 @@ import Formalizations
 #print axioms CaballeroSecondPeak.le_ambLength
 #print axioms CaballeroSecondPeak.cellVec_of_mem
 #print axioms CaballeroSecondPeak.le_liminf_of_linear
+#print axioms CaballeroRigid.central_rigidity
