@@ -10,7 +10,7 @@ results.
 - ✅ No `sorry`, no `native_decide`, no new axioms (the only exceptions are the comparator challenges
   `FormalizationsTest/Comparator/Challenge*.lean`: they state the trusted statements with `sorry` by design, are not
   part of any build target, and `lake comparator` checks the solutions against them).
-  All 2809 main results depend only on the standard axioms
+  All 2824 main results depend only on the standard axioms
   (`propext`, `Classical.choice`, `Quot.sound`), checked by `scripts/check_axioms.sh` on every push (CI).
   The choice-free core of `SetTheory.Ordinal.Gentzen` depends on `propext` alone.
 - 🔬 Most files are the machine-checked core of a research note: the identities and finite certificates a paper
@@ -274,6 +274,10 @@ commitment; Lake does not enforce it.
 | | `AngularPhaseLemma` 🆕 | Part III: the phase functions have exactly the stated breakpoints (`CaballeroPhaseLemma.phases`). |
 | | `AngularPaper3Final` 🆕 | Part III, Theorem B: exact finite-`b` profile, uniform profile and mean, conditional on the classification of Part I (`CaballeroPaper3Final.exact_profile_final`, `CaballeroPaper3Final.perfil_uniforme_final`, `CaballeroPaper3Final.media_perfil_final`). |
 | | `AngularDiagonal` 🆕 | Part III, diagonal theorem: for b >= 3 no cell of the section theta = 1 is ambiguous and the ambiguous length vanishes exactly, conditional on the classification of Part I (`CaballeroDiagonal.diagonal_completa`). |
+| | `AngularGeneralA` 🆕 | Part IV, Lemma 7: for realisable cell vectors the row multiset Z^r and the column multiset Z determine each other, for every a (`CaballeroGeneralA.rows_iff`); base definitions of Part IV. |
+| | `AngularSlopeTwo` 🆕 | Caballero Part IV, Lemma 15: the positive rows of a slope-2/q vector are Phi(T - v), v in Sigma, v <= T. |
+| | `AngularWindows` 🆕 | Part IV, Lemma 9: the window sums S_k, 0 <= k <= a, determine a floor form (`CaballeroWindows.windowSums_determine_floorVec`). |
+| | `AngularTwoStep` 🆕 | Part IV, Lemma 16: row multiset of the two-step vector (x, b-rho, b, ..., b) and its realisation for Delta >= 2 rho - 1 (`CaballeroTwoStep.lem_twostep`). |
 | `Combinatorics.Choose` | `Singmaster` 🆕 | Singmaster's bound: `a ≥ 2` occurs at most `2 ⌊log₂ a⌋` times in Pascal's triangle (Singmaster states `2 + 2 ⌊log₂ a⌋`). |
 | | `MiddleBinomialDivisors` 🆕 | Pomerance (Monthly 2015): for `k ≠ 1`, `n + k ∤ C(2n, n)` for infinitely many `n`; `v_p(n + k) ≤ v_p(C(2n, n))` for primes `p ≥ 2k`; `pq ∣ C(2n, n)` for `n = pq + k`, `k < p`, `3p/2 < q < 2p`. |
 | | `MiddleBinomialDensity` 🆕 | Pomerance (Monthly 2015), Theorem 2: for `k ≥ 1`, `n + k ∣ C(2n, n)` for a set of `n` of asymptotic density 1 (counting base-`p` digits `≥ p/2` for the primes `p < 2k`). |

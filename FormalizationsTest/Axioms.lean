@@ -2818,3 +2818,16 @@ import Formalizations
 #print axioms CaballeroDiagonal.cellWord_diag
 #print axioms CaballeroDiagonal.ambig_realisable
 #print axioms CaballeroDiagonal.oldAmbig_insatisfacible
+#print axioms CaballeroGeneralA.rows_iff
+#print axioms CaballeroGeneralA.H_eq
+#print axioms CaballeroGeneralA.R_eq
+#print axioms CaballeroGeneralA.conj_iff
+#print axioms CaballeroSlopeTwo.rows_slopeTwo
+#print axioms CaballeroSlopeTwo.slope2_repr_unique
+#print axioms CaballeroSlopeTwo.slope2_row_Phi
+#print axioms CaballeroSlopeTwo.slope2_count
+#print axioms CaballeroWindows.windowSums_determine_floorVec
+#print axioms CaballeroWindows.core
+#print axioms CaballeroTwoStep.lem_twostep
+#print axioms CaballeroTwoStep.twoStep_realisable
+#print axioms CaballeroTwoStep.R_twoStep

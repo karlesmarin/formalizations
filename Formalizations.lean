@@ -105,6 +105,10 @@ public import Formalizations.Combinatorics.Caballero.AngularPhase2
 public import Formalizations.Combinatorics.Caballero.AngularPhaseLemma
 public import Formalizations.Combinatorics.Caballero.AngularPaper3Final
 public import Formalizations.Combinatorics.Caballero.AngularDiagonal
+public import Formalizations.Combinatorics.Caballero.AngularGeneralA
+public import Formalizations.Combinatorics.Caballero.AngularSlopeTwo
+public import Formalizations.Combinatorics.Caballero.AngularWindows
+public import Formalizations.Combinatorics.Caballero.AngularTwoStep
 public import Formalizations.FieldTheory.Finite.CartierOperator
 public import Formalizations.FieldTheory.Finite.OddPowerVandermonde
 public import Formalizations.FieldTheory.Finite.PolynomialCoprimality
