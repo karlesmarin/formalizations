@@ -109,6 +109,12 @@ public import Formalizations.Combinatorics.Caballero.AngularGeneralA
 public import Formalizations.Combinatorics.Caballero.AngularSlopeTwo
 public import Formalizations.Combinatorics.Caballero.AngularWindows
 public import Formalizations.Combinatorics.Caballero.AngularTwoStep
+public import Formalizations.Combinatorics.Caballero.AngularUpperTail
+public import Formalizations.Combinatorics.Caballero.AngularBlock
+public import Formalizations.Combinatorics.Caballero.AngularBand
+public import Formalizations.Combinatorics.Caballero.AngularK6Even
+public import Formalizations.Combinatorics.Caballero.AngularSecondPeakOdd
+public import Formalizations.Combinatorics.Caballero.AngularMarker
 public import Formalizations.FieldTheory.Finite.CartierOperator
 public import Formalizations.FieldTheory.Finite.OddPowerVandermonde
 public import Formalizations.FieldTheory.Finite.PolynomialCoprimality
