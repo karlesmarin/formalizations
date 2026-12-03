@@ -14,6 +14,11 @@ public import Formalizations.NumberTheory.Fibonacci.Pisano
 public import Formalizations.NumberTheory.Fibonacci.FibLegendre
 public import Formalizations.NumberTheory.Fibonacci.SumDivisibility
 public import Formalizations.NumberTheory.SymplecticCharacterOrders.Segments
+public import Formalizations.RingTheory.Polynomial.Cyclotomic.Migotti
+public import Formalizations.NumberTheory.Zsqrtd.GaussianMoatLine
+public import Formalizations.NumberTheory.Willans
+public import Formalizations.NumberTheory.LegendreSieve
+public import Formalizations.FieldTheory.Finite.PolynomialCoprimality
 
 /-!
 # Reusable layer: number theory
@@ -42,6 +47,15 @@ Stable names for archive results in number theory. Each theorem re-exposes its a
   family of examples constructed from Fibonacci numbers at twice or four times certain primes.
 * `Formalizations.Reusable.amiot_interval`: a cyclic interval of length between `2` and `n − 2`
   cannot be preserved by multiplication by a unit other than `±1`.
+* `Formalizations.Reusable.coeff_cyclotomic_mul_mem`: Migotti's theorem, the coefficients of `Φ_{pq}` are
+  `-1`, `0` or `1` for distinct primes `p`, `q` (archive: `Migotti.coeff_cyclotomic_mul_mem`).
+* `Formalizations.Reusable.exists_far_from_primes_on_line`: every line through two Gaussian integers has points
+  arbitrarily far from every Gaussian prime (archive: `GaussianMoat.exists_far_from_primes_on_line`).
+* `Formalizations.Reusable.nth_prime_eq`: Willans' formula for the `n`-th prime (archive: `Willans.nth_prime_eq`).
+* `Formalizations.Reusable.primeCounting_sub_add_one`: Legendre's sieve for `π(x) − π(√x) + 1` (archive:
+  `LegendreSieve.primeCounting_sub_add_one`).
+* `Formalizations.Reusable.card_coprime_tuples`: the polynomial coprimality theorem over finite fields (archive:
+  `PolynomialCoprimality.card_coprime_tuples`).
 -/
 
 @[expose] public section
@@ -169,5 +183,79 @@ theorem amiot_interval {n k : ℕ} (hk1 : 1 < k) (hk2 : k < n - 1) (c₀ : ZMod 
     (a : (ZMod n)ˣ) (ha1 : (a : ZMod n) ≠ 1) (ha2 : (a : ZMod n) ≠ -1) :
     ¬ ∀ x : ZMod n, (x - c₀).val < k → ((a : ZMod n) * x - c₀).val < k :=
   Segmentos.amiot_interval hk1 hk2 c₀ a ha1 ha2
+
+/-- **Migotti's theorem (1883).** For distinct primes `p ≠ q`, every coefficient of the cyclotomic
+polynomial `Φ_{pq}` over `ℤ` is `-1`, `0` or `1`.
+
+* Archive: `Migotti.coeff_cyclotomic_mul_mem` (`Formalizations.RingTheory.Polynomial.Cyclotomic.Migotti`);
+  the module cites no paper DOI of ours.
+* Classical reference: A. Migotti, *Zur Theorie der Kreisteilungsgleichung*, Sitzungsber. Akad. Wiss.
+  Wien 87 (1883) 7–14; proof following T. Y. Lam, K. H. Leung, *On the cyclotomic polynomial Φ_pq(X)*,
+  Amer. Math. Monthly 103 (1996) 562–564.
+* Example: every coefficient of `Φ₁₅` is `-1`, `0` or `1`. -/
+theorem coeff_cyclotomic_mul_mem (p q : ℕ) (hp : p.Prime) (hq : q.Prime) (hpq : p ≠ q) (k : ℕ) :
+    (Polynomial.cyclotomic (p * q) ℤ).coeff k ∈ ({-1, 0, 1} : Set ℤ) :=
+  Migotti.coeff_cyclotomic_mul_mem p q hp hq hpq k
+
+/-- **Gethner–Wagon–Wick (1998).** Every straight line through two distinct Gaussian integers `z ≠ w`
+contains Gaussian integers at arbitrarily large distance from every Gaussian prime: for every `R`
+there is `t : ℤ` such that `z + t (w - z)` has squared distance (norm of the difference) greater than
+`R` from every Gaussian prime.
+
+* Archive: `GaussianMoat.exists_far_from_primes_on_line`
+  (`Formalizations.NumberTheory.Zsqrtd.GaussianMoatLine`); the module cites no paper DOI of ours.
+* Classical reference: E. Gethner, S. Wagon, B. Wick, *A stroll through the Gaussian primes*, Amer.
+  Math. Monthly 105 (1998) 327–337.
+* Example: on the real axis there is a point at squared distance greater than `100` from every
+  Gaussian prime. -/
+theorem exists_far_from_primes_on_line (z w : GaussianInt) (hzw : z ≠ w) (R : ℕ) :
+    ∃ t : ℤ, ∀ π : GaussianInt, Prime π → (R : ℤ) < (z + t * (w - z) - π).norm :=
+  GaussianMoat.exists_far_from_primes_on_line z w hzw R
+
+/-- **Willans' formula (1964)** for the `n`-th prime (with `Nat.nth Nat.Prime (n - 1)` the `n`-th prime):
+`p_n = 1 + Σ_{i=1}^{2^n} ⌊(n / Σ_{j=1}^{i} ⌊cos² (π ((j − 1)! + 1) / j)⌋)^{1/n}⌋`, in `ℝ`.
+
+* Archive: `Willans.nth_prime_eq` (`Formalizations.NumberTheory.Willans`); the module cites no
+  paper DOI of ours.
+* Classical reference: C. P. Willans, *On formulae for the nth prime number*, Math. Gazette 48
+  (1964) 413–415.
+* Example: the right-hand side is at least `2` for every `n ≥ 1`. -/
+theorem nth_prime_eq (n : ℕ) (hn : 1 ≤ n) :
+    (Nat.nth Nat.Prime (n - 1) : ℝ) =
+      1 + ∑ i ∈ Finset.Icc (1 : ℕ) (2 ^ n),
+        (⌊((n : ℝ) / ∑ j ∈ Finset.Icc (1 : ℕ) i,
+            (⌊Real.cos (Real.pi * (((j - 1).factorial : ℝ) + 1) / j) ^ 2⌋ : ℝ)) ^ ((1 : ℝ) / n)⌋ : ℝ) :=
+  Willans.nth_prime_eq n hn
+
+/-- **Legendre's sieve.** For `x ≥ 1`,
+`π(x) − π(⌊√x⌋) + 1 = Σ_{d ∣ P(⌊√x⌋)} μ(d) ⌊x/d⌋`, where `P(m)` is the primorial of `m` and `μ` the
+Möbius function.
+
+* Archive: `LegendreSieve.primeCounting_sub_add_one` (`Formalizations.NumberTheory.LegendreSieve`); the
+  module cites no paper DOI of ours.
+* Classical reference: A.-M. Legendre, *Essai sur la théorie des nombres*, Paris (1798; 2nd ed. 1808).
+* Example: for `x = 1` the sum is `1`. -/
+theorem primeCounting_sub_add_one (x : ℕ) (hx : 1 ≤ x) :
+    ((Nat.primeCounting x - Nat.primeCounting (Nat.sqrt x) + 1 : ℕ) : ℤ) =
+      ∑ d ∈ (primorial (Nat.sqrt x)).divisors,
+        ArithmeticFunction.moebius d * ((x / d : ℕ) : ℤ) :=
+  LegendreSieve.primeCounting_sub_add_one x hx
+
+/-- **The polynomial coprimality theorem.** Over a finite field `K` with `q` elements, the number of
+`m`-tuples of monic polynomials of degrees `n₁, …, n_m ≥ 1` with no non-unit common divisor is
+`q^N − q^(N − m + 1)`, where `N = Σ nᵢ`.
+
+* Archive: `PolynomialCoprimality.card_coprime_tuples`
+  (`Formalizations.FieldTheory.Finite.PolynomialCoprimality`); the module cites no paper DOI of ours.
+* Classical reference: S. Corteel, C. D. Savage, H. S. Wilf, D. Zeilberger, *A pentagonal number
+  sieve*, J. Combin. Theory Ser. A 82 (1998); see also A. T. Benjamin, C. D. Bennett, *The probability
+  of relatively prime polynomials*, Math. Mag. 80 (2007).
+* Example: over `𝔽₂`, there are `2` coprime pairs of monic linear polynomials. -/
+theorem card_coprime_tuples (K : Type*) [Field K] [Fintype K] (m : ℕ) (hm : 1 ≤ m) (n : Fin m → ℕ)
+    (hn : ∀ i, 1 ≤ n i) :
+    Nat.card {t : Fin m → Polynomial K // (∀ i, (t i).Monic ∧ (t i).natDegree = n i) ∧
+        ∀ d : Polynomial K, (∀ i, d ∣ t i) → IsUnit d} =
+      Fintype.card K ^ (∑ i, n i) - Fintype.card K ^ (∑ i, n i - m + 1) :=
+  PolynomialCoprimality.card_coprime_tuples K m hm n hn
 
 end Formalizations.Reusable

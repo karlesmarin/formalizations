@@ -1595,3 +1595,156 @@ role = "showcase"
 upstream_candidate = false
 upstream_reason = "Generic argument; upstream suitability needs a separate Mathlib API review."
 repo_dependencies = []
+
+[[entry]]
+id = "R0094"
+lean_name = "Formalizations.Reusable.charpoly_twoLift"
+statement = "Over a commutative ring in which 2 is invertible, the block matrix [[B, C], [C, B]] has characteristic polynomial charpoly(B + C) · charpoly(B − C)."
+area = "Combinatorics"
+msc = "05C50"
+import = "Formalizations.Reusable.Combinatorics"
+archive_module = "Formalizations.Combinatorics.SimpleGraph.MatchingPolynomial.TwoLift"
+archive_decl = "SimpleGraph.MSS.charpoly_twoLift"
+paper = "none cited for this result"
+classical_reference = "Y. Bilu and N. Linial, Lifts, discrepancy and nearly optimal spectral gap, Combinatorica 26 (2006) 495–519"
+status = "reusable"
+role = "API"
+upstream_candidate = true
+upstream_reason = "A statement about Matrix.charpoly and Matrix.fromBlocks over a commutative ring with Invertible 2; no Mathlib result with this conclusion was found in the archive's audit, to be confirmed by a Mathlib API review."
+repo_dependencies = []
+
+[[entry]]
+id = "R0095"
+lean_name = "Formalizations.Reusable.coeff_cyclotomic_mul_mem"
+statement = "For distinct primes p and q, every coefficient of the cyclotomic polynomial Φ_{pq} over the integers is −1, 0 or 1."
+area = "NumberTheory"
+msc = "11C08"
+import = "Formalizations.Reusable.NumberTheory"
+archive_module = "Formalizations.RingTheory.Polynomial.Cyclotomic.Migotti"
+archive_decl = "Migotti.coeff_cyclotomic_mul_mem"
+paper = "none cited for this result"
+classical_reference = "A. Migotti, Zur Theorie der Kreisteilungsgleichung, Sitzungsber. Akad. Wiss. Wien 87 (1883) 7–14; proof following T. Y. Lam and K. H. Leung, On the cyclotomic polynomial Φ_pq(X), Amer. Math. Monthly 103 (1996) 562–564"
+status = "reusable"
+role = "showcase"
+upstream_candidate = true
+upstream_reason = "A statement about Mathlib's Polynomial.cyclotomic; the archive module imports only Mathlib."
+repo_dependencies = []
+
+[[entry]]
+id = "R0096"
+lean_name = "Formalizations.Reusable.exists_far_from_primes_on_line"
+statement = "For two distinct Gaussian integers z and w and every R, some point z + t(w − z) with t an integer has norm distance greater than R from every Gaussian prime."
+area = "NumberTheory"
+msc = "11A41"
+import = "Formalizations.Reusable.NumberTheory"
+archive_module = "Formalizations.NumberTheory.Zsqrtd.GaussianMoatLine"
+archive_decl = "GaussianMoat.exists_far_from_primes_on_line"
+paper = "none cited for this result"
+classical_reference = "E. Gethner, S. Wagon and B. Wick, A stroll through the Gaussian primes, Amer. Math. Monthly 105 (1998) 327–337"
+status = "reusable"
+role = "showcase"
+upstream_candidate = false
+upstream_reason = "A specific result on lines of Gaussian integers; upstream suitability needs a separate Mathlib API review."
+repo_dependencies = []
+
+[[entry]]
+id = "R0097"
+lean_name = "Formalizations.Reusable.nth_prime_eq"
+statement = "Willans' formula: for n ≥ 1, the n-th prime equals 1 plus the sum over i from 1 to 2^n of the floor of (n divided by the sum over j from 1 to i of the floor of cos² of π((j − 1)! + 1)/j) to the power 1/n."
+area = "NumberTheory"
+msc = "11A41"
+import = "Formalizations.Reusable.NumberTheory"
+archive_module = "Formalizations.NumberTheory.Willans"
+archive_decl = "Willans.nth_prime_eq"
+paper = "none cited for this result"
+classical_reference = "C. P. Willans, On formulae for the nth prime number, Math. Gazette 48 (1964) 413–415"
+status = "reusable"
+role = "showcase"
+upstream_candidate = false
+upstream_reason = "A specific closed formula for Nat.nth Nat.Prime; of curiosity value rather than a reusable API."
+repo_dependencies = []
+
+[[entry]]
+id = "R0098"
+lean_name = "Formalizations.Reusable.primeCounting_sub_add_one"
+statement = "Legendre's sieve: for x ≥ 1, π(x) − π(⌊√x⌋) + 1 equals the sum over divisors d of the primorial of ⌊√x⌋ of μ(d)⌊x/d⌋."
+area = "NumberTheory"
+msc = "11N36"
+import = "Formalizations.Reusable.NumberTheory"
+archive_module = "Formalizations.NumberTheory.LegendreSieve"
+archive_decl = "LegendreSieve.primeCounting_sub_add_one"
+paper = "none cited for this result"
+classical_reference = "A.-M. Legendre, Essai sur la théorie des nombres, Paris (1798; 2nd ed. 1808)"
+status = "reusable"
+role = "API"
+upstream_candidate = true
+upstream_reason = "A statement about Nat.primeCounting, primorial and ArithmeticFunction.moebius; the archive module imports only Mathlib."
+repo_dependencies = []
+
+[[entry]]
+id = "R0099"
+lean_name = "Formalizations.Reusable.sum_ceil_le_two_mul_card_edges"
+statement = "If a graph on n vertices contains a copy of every tree on n vertices, then the sum over k from 1 to n of ⌈(n − 1)/k⌉ is at most twice its number of edges."
+area = "Combinatorics"
+msc = "05C05"
+import = "Formalizations.Reusable.Combinatorics"
+archive_module = "Formalizations.Combinatorics.SimpleGraph.Panarboreal"
+archive_decl = "Panarboreal.sum_ceil_le_two_mul_card_edges"
+paper = "none cited for this result"
+classical_reference = "F. R. K. Chung and R. L. Graham, Universal graphs for trees (1979); the archive proves the lower bound ½ n log n"
+status = "reusable"
+role = "showcase"
+upstream_candidate = false
+upstream_reason = "A specific bound for tree-universal graphs; upstream suitability needs a separate Mathlib API review."
+repo_dependencies = []
+
+[[entry]]
+id = "R0100"
+lean_name = "Formalizations.Reusable.card_coprime_tuples"
+statement = "Over a finite field with q elements, the number of m-tuples of monic polynomials of degrees n₁, …, n_m ≥ 1 with no non-unit common divisor is q^N − q^(N − m + 1), where N = n₁ + ⋯ + n_m."
+area = "NumberTheory"
+msc = "11T55"
+import = "Formalizations.Reusable.NumberTheory"
+archive_module = "Formalizations.FieldTheory.Finite.PolynomialCoprimality"
+archive_decl = "PolynomialCoprimality.card_coprime_tuples"
+paper = "none cited for this result"
+classical_reference = "S. Corteel, C. D. Savage, H. S. Wilf and D. Zeilberger, A pentagonal number sieve, J. Combin. Theory Ser. A 82 (1998); A. T. Benjamin and C. D. Bennett, The probability of relatively prime polynomials, Math. Mag. 80 (2007)"
+status = "reusable"
+role = "showcase"
+upstream_candidate = false
+upstream_reason = "A counting theorem over finite fields; upstream suitability needs a separate Mathlib API review."
+repo_dependencies = []
+
+[[entry]]
+id = "R0101"
+lean_name = "Formalizations.Reusable.line_inter_iff"
+statement = "For a real polynomial of degree 4 whose second derivative vanishes at two distinct points a and b, the line through the graph points at a and b meets the graph exactly at a, b, φa − b/φ and φb − a/φ, where φ is the golden ratio."
+area = "Analysis"
+msc = "26C05"
+import = "Formalizations.Reusable.Analysis"
+archive_module = "Formalizations.Analysis.Polynomial.McMullin"
+archive_decl = "McMullin.line_inter_iff"
+paper = "none cited for this result"
+classical_reference = "L. McMullin (2004), as cited in the archive module; see also A. Bogomolny, Fourth Degree Polynomials and the Golden Ratio (cut-the-knot)"
+status = "reusable"
+role = "showcase"
+upstream_candidate = false
+upstream_reason = "A specific property of quartic polynomials and the golden ratio."
+repo_dependencies = []
+
+[[entry]]
+id = "R0102"
+lean_name = "Formalizations.Reusable.mandelstam_tamm_weak"
+statement = "For a probability distribution over real energy levels, if its autocorrelation vanishes at time τ ≥ 0, then √V · τ ≥ 1, where V is the variance of the energy about the reference energy."
+area = "Analysis"
+msc = "81P68"
+import = "Formalizations.Reusable.Analysis"
+archive_module = "Formalizations.Physics.QuantumMechanics.SpeedLimit.MandelstamTamm"
+archive_decl = "QSL.mandelstam_tamm_weak"
+paper = "none cited for this result"
+classical_reference = "L. Mandelstam and I. Tamm, The uncertainty relation between energy and time in non-relativistic quantum mechanics (1945); the archive proves the textbook weak form from an L¹ variant"
+status = "reusable"
+role = "showcase"
+upstream_candidate = false
+upstream_reason = "A quantum speed limit with distribution and autocorrelation hypotheses."
+repo_dependencies = []

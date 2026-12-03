@@ -18,6 +18,7 @@ public import Formalizations.Analysis.InnerProductSpace.Hlawka
 public import Formalizations.Physics.QuantumMechanics.SpeedLimit.ZielinskiZych
 public import Formalizations.Physics.QuantumMechanics.SpeedLimit.GateEigenphases
 public import Formalizations.Physics.QuantumMechanics.SpeedLimit.MargolusLevitin
+public import Formalizations.Analysis.Polynomial.McMullin
 
 /-!
 # Reusable layer: analysis
@@ -186,6 +187,18 @@ theorem mandelstam_tamm_L1 {p E : ℕ → ℝ} {Ebar D1 τ : ℝ}
     1 ≤ D1 * τ :=
   QSL.mandelstam_tamm_L1 hp hτ hsum hdev horth
 
+/-- The textbook weak Mandelstam–Tamm bound (ℏ = 1): if the autocorrelation vanishes at a nonnegative
+time `τ`, then `1 ≤ √V · τ`, where `V` is the variance of the energy about the reference energy
+`Ebar` (so `√V` is the energy uncertainty `ΔE`). Archive: `QSL.mandelstam_tamm_weak`. -/
+theorem mandelstam_tamm_weak {p E : ℕ → ℝ} {Ebar V τ : ℝ}
+    (hp : ∀ n, 0 ≤ p n) (hτ : 0 ≤ τ) (hsum : HasSum p 1)
+    (hdev : Summable fun n => p n * |E n - Ebar|)
+    (hvar : HasSum (fun n => p n * (E n - Ebar) ^ 2) V)
+    (horth : HasSum
+      (fun n => (p n : ℂ) * Complex.exp ((-(E n * τ) : ℝ) * Complex.I)) 0) :
+    1 ≤ Real.sqrt V * τ :=
+  QSL.mandelstam_tamm_weak hp hτ hsum hdev hvar horth
+
 open MeasureTheory ProbabilityTheory in
 /-- The kurtosis of `√V * Z`, for independent nonnegative `V` and standard normal `Z`, is
 `3 E[V²] / E[V]²`. Its excess kurtosis is `3 Var(V) / E[V]²` and is nonnegative.
@@ -271,5 +284,23 @@ theorem gate_time_ge_eigenphase_gap {n : Type*} [Fintype n] [DecidableEq n]
     |φj - φk| ≤ Ω * (steps.map Prod.fst).sum :=
   QSL.Gate.gate_time_ge_eigenphase_gap Ω steps hτ hH hΩ ω G hUG ej ek hj hk hjk
     φj φk hGj hGk hgap
+
+/-- **Lin McMullin's theorem.** Let `p` be a real polynomial of degree `4` whose second derivative
+vanishes at two distinct points `a ≠ b` (its inflection points). The line through `(a, p a)` and
+`(b, p b)` meets the graph of `p` exactly at the abscissae `a`, `b`, `φ a − b / φ` and `φ b − a / φ`,
+where `φ` is the golden ratio.
+
+* Archive: `McMullin.line_inter_iff` (`Formalizations.Analysis.Polynomial.McMullin`); the module cites
+  no paper DOI of ours.
+* Classical reference: L. McMullin (2004), as cited in the archive module; see also A. Bogomolny,
+  *Fourth Degree Polynomials and the Golden Ratio* (cut-the-knot).
+* Example: the point `φ a − b / φ` lies on the line through the two inflection points. -/
+theorem line_inter_iff (p : Polynomial ℝ) (hp : p.natDegree = 4) (a b : ℝ) (hab : a ≠ b)
+    (ha : (Polynomial.derivative (Polynomial.derivative p)).eval a = 0)
+    (hb : (Polynomial.derivative (Polynomial.derivative p)).eval b = 0) (x : ℝ) :
+    p.eval x = p.eval a + (p.eval b - p.eval a) / (b - a) * (x - a) ↔
+      x = a ∨ x = b ∨ x = Real.goldenRatio * a - b / Real.goldenRatio ∨
+        x = Real.goldenRatio * b - a / Real.goldenRatio :=
+  McMullin.line_inter_iff p hp a b hab ha hb x
 
 end Formalizations.Reusable

@@ -2892,3 +2892,13 @@ import Formalizations
 #print axioms CaballeroK6Examples.g_centralE
 #print axioms CaballeroK6Examples.g_example
 #print axioms CaballeroK6Examples.remark_example
+
+#print axioms Formalizations.Reusable.charpoly_twoLift
+#print axioms Formalizations.Reusable.coeff_cyclotomic_mul_mem
+#print axioms Formalizations.Reusable.exists_far_from_primes_on_line
+#print axioms Formalizations.Reusable.nth_prime_eq
+#print axioms Formalizations.Reusable.primeCounting_sub_add_one
+#print axioms Formalizations.Reusable.sum_ceil_le_two_mul_card_edges
+#print axioms Formalizations.Reusable.card_coprime_tuples
+#print axioms Formalizations.Reusable.line_inter_iff
+#print axioms Formalizations.Reusable.mandelstam_tamm_weak

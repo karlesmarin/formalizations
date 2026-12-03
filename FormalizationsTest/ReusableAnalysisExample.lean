@@ -156,3 +156,21 @@ example {n : Type*} [Fintype n] [DecidableEq n]
   simpa only [mul_comm] using
     gate_time_ge_eigenphase_gap Ω steps hτ hH hΩ ω G hUG ej ek hj hk hjk
       φj φk hGj hGk hgap
+
+/-- The point `φ a − b / φ` lies on the line through the two inflection points of a quartic
+(McMullin). -/
+example (p : Polynomial ℝ) (hp : p.natDegree = 4) (a b : ℝ) (hab : a ≠ b)
+    (ha : (Polynomial.derivative (Polynomial.derivative p)).eval a = 0)
+    (hb : (Polynomial.derivative (Polynomial.derivative p)).eval b = 0) :
+    p.eval (Real.goldenRatio * a - b / Real.goldenRatio) =
+      p.eval a + (p.eval b - p.eval a) / (b - a) *
+        (Real.goldenRatio * a - b / Real.goldenRatio - a) :=
+  (line_inter_iff p hp a b hab ha hb _).2 (Or.inr (Or.inr (Or.inl rfl)))
+
+/-- A distribution with energy variance `1` needs at least one unit of time (weak Mandelstam–Tamm). -/
+example {p E : ℕ → ℝ} {Ebar τ : ℝ} (hp : ∀ n, 0 ≤ p n) (hτ : 0 ≤ τ) (hsum : HasSum p 1)
+    (hdev : Summable fun n => p n * |E n - Ebar|)
+    (hvar : HasSum (fun n => p n * (E n - Ebar) ^ 2) 1)
+    (horth : HasSum (fun n => (p n : ℂ) * Complex.exp ((-(E n * τ) : ℝ) * Complex.I)) 0) :
+    1 ≤ τ := by
+  simpa only [Real.sqrt_one, one_mul] using mandelstam_tamm_weak hp hτ hsum hdev hvar horth

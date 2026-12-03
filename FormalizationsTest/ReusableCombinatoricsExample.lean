@@ -160,3 +160,19 @@ example : {p : ℕ × ℕ | p.2 ≤ p.1 ∧ Nat.choose p.1 p.2 = 2}.ncard ≤ 2 
   have hl : Nat.log 2 2 = 1 := Nat.log_eq_of_pow_le_of_lt_pow (by norm_num) (by norm_num)
   rw [hl] at h
   simpa using h
+
+/-- The characteristic polynomial of `[[B, 0], [0, B]]` is the square of that of `B`, from the 2-lift
+factorization with `C = 0`. -/
+example {n : Type*} [Fintype n] [DecidableEq n] (B : Matrix n n ℚ) :
+    (Matrix.fromBlocks B 0 0 B).charpoly = B.charpoly ^ 2 := by
+  rw [charpoly_twoLift B (0 : Matrix n n ℚ), add_zero, sub_zero, sq]
+
+/-- A graph on three vertices containing a copy of every tree on three vertices has at least two
+edges (the panarboreal lower bound for `n = 3`). -/
+example (G : SimpleGraph (Fin 3)) [DecidableRel G.Adj]
+    (hG : ∀ T : SimpleGraph (Fin 3), T.IsTree →
+      ∃ e : Fin 3 ↪ Fin 3, ∀ u v, T.Adj u v → G.Adj (e u) (e v)) :
+    2 ≤ G.edgeFinset.card := by
+  have h := sum_ceil_le_two_mul_card_edges 3 G hG
+  have hs : ∑ k ∈ Finset.Icc 1 3, (3 - 1 + k - 1) / k = 4 := by decide
+  omega

@@ -57,3 +57,40 @@ example : ∃ x : ZMod 5, x.val < 2 ∧ 2 ≤ ((2 : ZMod 5) * x).val := by
   have h := amiot_interval (n := 5) (k := 2) (by decide) (by decide) 0 a (by decide) (by decide)
   push Not at h
   simpa [a] using h
+
+/-- Every coefficient of the cyclotomic polynomial `Φ₁₅` is `-1`, `0` or `1` (Migotti). -/
+example (k : ℕ) : (Polynomial.cyclotomic (3 * 5) ℤ).coeff k ∈ ({-1, 0, 1} : Set ℤ) :=
+  coeff_cyclotomic_mul_mem 3 5 (by norm_num) (by norm_num) (by norm_num) k
+
+/-- On the real axis of the Gaussian integers there is a point at squared distance greater than
+`100` from every Gaussian prime (Gethner–Wagon–Wick). -/
+example : ∃ t : ℤ, ∀ π : GaussianInt, Prime π →
+    ((100 : ℕ) : ℤ) < ((0 : GaussianInt) + t * (1 - 0) - π).norm :=
+  exists_far_from_primes_on_line 0 1 zero_ne_one 100
+
+/-- Willans' formula gives a real number at least `2` for every `n ≥ 1`, since the `n`-th prime is
+at least `2`. -/
+example (n : ℕ) (hn : 1 ≤ n) :
+    (2 : ℝ) ≤ 1 + ∑ i ∈ Finset.Icc (1 : ℕ) (2 ^ n),
+        (⌊((n : ℝ) / ∑ j ∈ Finset.Icc (1 : ℕ) i,
+            (⌊Real.cos (Real.pi * (((j - 1).factorial : ℝ) + 1) / j) ^ 2⌋ : ℝ)) ^ ((1 : ℝ) / n)⌋ : ℝ) := by
+  have h := nth_prime_eq n hn
+  have h2 : (2 : ℝ) ≤ (Nat.nth Nat.Prime (n - 1) : ℝ) := by
+    exact_mod_cast (Nat.prime_nth_prime _).two_le
+  linarith
+
+/-- Legendre's sieve at `x = 1`: the Möbius sum over the divisors of the primorial of `1` is `1`. -/
+example : ∑ d ∈ (primorial (Nat.sqrt 1)).divisors,
+    ArithmeticFunction.moebius d * ((1 / d : ℕ) : ℤ) = 1 := by
+  have h := primeCounting_sub_add_one 1 le_rfl
+  rw [← h]
+  decide +kernel
+
+/-- Over `𝔽₂` there are exactly two coprime pairs of monic linear polynomials. -/
+example : Nat.card {t : Fin 2 → Polynomial (ZMod 2) //
+    (∀ i, (t i).Monic ∧ (t i).natDegree = 1) ∧
+      ∀ d : Polynomial (ZMod 2), (∀ i, d ∣ t i) → IsUnit d} = 2 := by
+  have h := card_coprime_tuples (ZMod 2) 2 (by norm_num) (fun _ => 1) (fun _ => le_rfl)
+  simp only [ZMod.card, Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul,
+    mul_one] at h
+  simpa using h

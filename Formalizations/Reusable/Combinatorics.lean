@@ -21,6 +21,8 @@ public import Formalizations.Combinatorics.SimpleGraph.MatchingPolynomial.Heilma
 public import Formalizations.Combinatorics.SimpleGraph.Ihara.MomentAssembly
 public import Formalizations.Combinatorics.SimpleGraph.Ihara.GodsilMoment
 public import Formalizations.Combinatorics.SimpleGraph.Ihara.GapWindow
+public import Formalizations.Combinatorics.SimpleGraph.MatchingPolynomial.TwoLift
+public import Formalizations.Combinatorics.SimpleGraph.Panarboreal
 
 /-!
 # Reusable layer: combinatorics and number theory
@@ -449,5 +451,36 @@ theorem ihara_Nk_explicit {V : Type*} [Fintype V] [DecidableEq V] [LinearOrder V
         (hashimotoDet * PowerSeries.derivative vertexFactor - edgeFactor * PowerSeries.derivative bassDet -
           bassDet * PowerSeries.derivative edgeFactor) :=
   G.ihara_Nk_explicit R
+
+/-- **The 2-lift charpoly factorization (Bilu–Linial).** Over a commutative ring in which `2` is
+invertible, the block matrix `[[B, C], [C, B]]` has characteristic polynomial
+`charpoly (B + C) * charpoly (B − C)`: the spectrum of a 2-lift is the old spectrum together with
+that of the signed adjacency matrix.
+
+* Archive: `SimpleGraph.MSS.charpoly_twoLift`
+  (`Formalizations.Combinatorics.SimpleGraph.MatchingPolynomial.TwoLift`); the module cites no paper
+  DOI of ours.
+* Classical reference: Y. Bilu, N. Linial, *Lifts, discrepancy and nearly optimal spectral gap*,
+  Combinatorica 26 (2006) 495–519.
+* Example: with `C = 0` the characteristic polynomial of `[[B, 0], [0, B]]` is the square of that of `B`. -/
+theorem charpoly_twoLift {n R : Type*} [Fintype n] [DecidableEq n] [CommRing R] [Invertible (2 : R)]
+    (B C : Matrix n n R) :
+    (Matrix.fromBlocks B C C B).charpoly = (B + C).charpoly * (B - C).charpoly :=
+  SimpleGraph.MSS.charpoly_twoLift B C
+
+/-- **The panarboreal lower bound (Chung–Graham, 1979).** If a graph `G` on `n` vertices contains a
+copy of every tree on `n` vertices (an injective map `Fin n ↪ Fin n` preserving adjacency), then
+`Σ_{k=1}^{n} ⌈(n − 1)/k⌉ ≤ 2 |E(G)|` (with `⌈a/k⌉ = (a + k − 1)/k` in `ℕ`).
+
+* Archive: `Panarboreal.sum_ceil_le_two_mul_card_edges`
+  (`Formalizations.Combinatorics.SimpleGraph.Panarboreal`); the module cites no paper DOI of ours.
+* Classical reference: F. R. K. Chung, R. L. Graham, *Universal graphs for trees* (1979), lower bound
+  `½ n log n`.
+* Example: a graph on three vertices containing every tree on three vertices has at least `2` edges. -/
+theorem sum_ceil_le_two_mul_card_edges (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]
+    (hG : ∀ T : SimpleGraph (Fin n), T.IsTree →
+      ∃ e : Fin n ↪ Fin n, ∀ u v, T.Adj u v → G.Adj (e u) (e v)) :
+    ∑ k ∈ Finset.Icc 1 n, (n - 1 + k - 1) / k ≤ 2 * G.edgeFinset.card :=
+  Panarboreal.sum_ceil_le_two_mul_card_edges n G hG
 
 end Formalizations.Reusable
