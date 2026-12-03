@@ -6,11 +6,11 @@ Lean 4 formalizations by Carles Marín, built on [Mathlib](https://github.com/le
 organized the same way: by mathematical area, one topic per file, every file with a module docstring listing its main
 results.
 
-- 🔧 Lean `v4.35.0`; Mathlib pinned in `lakefile.toml` (commit `f0b4c81`). Package version `0.16.0`.
+- 🔧 Lean `v4.35.0`; Mathlib pinned in `lakefile.toml` (commit `f0b4c81`). Package version `0.18.0`.
 - ✅ No `sorry`, no `native_decide`, no new axioms (the only exceptions are the comparator challenges
   `FormalizationsTest/Comparator/Challenge*.lean`: they state the trusted statements with `sorry` by design, are not
   part of any build target, and `lake comparator` checks the solutions against them).
-  All 2885 main results depend only on the standard axioms
+  All 2894 main results depend only on the standard axioms
   (`propext`, `Classical.choice`, `Quot.sound`), checked by `scripts/check_axioms.sh` on every push (CI).
   The choice-free core of `SetTheory.Ordinal.Gentzen` depends on `propext` alone.
 - 🔬 Most files are the machine-checked core of a research note: the identities and finite certificates a paper
@@ -79,7 +79,7 @@ and Mathlib versions (Lean `v4.35.0`, Mathlib `f0b4c81`):
    [[require]]
    name = "formalizations"
    git = "https://github.com/karlesmarin/formalizations"
-   rev = "v0.16.0"
+   rev = "v0.18.0"
    ```
 
 2. In a file of the project (here `Example.lean`), import the minimal module, the area of the theorem (column
@@ -210,6 +210,15 @@ commitment; Lake does not enforce it.
 | `card_biUnion_submodular` 🆕 | 🔌 `API` | `s ↦ \|s.biUnion t\|` is submodular | 🧩 `Combinatorics` | `Finset.card_biUnion_union_add_card_biUnion_inter_le` |
 | `card_biUnion_union_inter_eq_of_tight` 🆕 | 🔌 `API` | Under Hall's condition, unions and intersections of tight sets are tight | 🧩 `Combinatorics` | `Finset.card_biUnion_union_eq_card_union`, `Finset.card_biUnion_inter_eq_card_inter` |
 | `bondy_exists_erase_injOn` 🆕 | 🏛️ `showcase` | Bondy: from at most `\|X\|` distinct sets some `x ∈ X` can be deleted keeping them distinct | 🧩 `Combinatorics` | `Bondy.exists_erase_injOn` |
+| `charpoly_twoLift` 🆕 | 🔌 `API` | Bilu–Linial 2-lifts: `charpoly [[B, C], [C, B]] = charpoly (B + C) · charpoly (B − C)` when `2` is invertible | 🧩 `Combinatorics` | `SimpleGraph.MSS.charpoly_twoLift` |
+| `coeff_cyclotomic_mul_mem` 🆕 | 🏛️ `showcase` | Migotti: for distinct primes `p, q`, every coefficient of `Φ_{pq}` is `−1`, `0` or `1` | 🔣 `NumberTheory` | `Migotti.coeff_cyclotomic_mul_mem` |
+| `exists_far_from_primes_on_line` 🆕 | 🏛️ `showcase` | Gethner–Wagon–Wick: every line through two Gaussian integers has lattice points arbitrarily far from all Gaussian primes | 🔣 `NumberTheory` | `GaussianMoat.exists_far_from_primes_on_line` |
+| `nth_prime_eq` 🆕 | 🏛️ `showcase` | Willans' formula for the `n`-th prime | 🔣 `NumberTheory` | `Willans.nth_prime_eq` |
+| `primeCounting_sub_add_one` 🆕 | 🔌 `API` | Legendre's sieve: `π(x) − π(⌊√x⌋) + 1 = Σ_{d ∣ P(⌊√x⌋)} μ(d) ⌊x/d⌋` for `x ≥ 1` | 🔣 `NumberTheory` | `LegendreSieve.primeCounting_sub_add_one` |
+| `sum_ceil_le_two_mul_card_edges` 🆕 | 🏛️ `showcase` | Chung–Graham: a graph containing every tree on `n` vertices has `Σ_k ⌈(n − 1)/k⌉ ≤ 2\|E\|` | 🧩 `Combinatorics` | `Panarboreal.sum_ceil_le_two_mul_card_edges` |
+| `card_coprime_tuples` 🆕 | 🏛️ `showcase` | Over `𝔽_q`, coprime `m`-tuples of monic polynomials of degrees `n₁, …, n_m ≥ 1` number `q^N − q^(N − m + 1)` | 🔣 `NumberTheory` | `PolynomialCoprimality.card_coprime_tuples` |
+| `line_inter_iff` 🆕 | 🏛️ `showcase` | McMullin: the line through the inflection points of a real quartic meets it again at `φa − b/φ` and `φb − a/φ` | 📈 `Analysis` | `McMullin.line_inter_iff` |
+| `mandelstam_tamm_weak` 🆕 | 🏛️ `showcase` | Textbook Mandelstam–Tamm (`ℏ = 1`): vanishing autocorrelation at `τ ≥ 0` implies `1 ≤ ΔE · τ` | 📈 `Analysis` | `QSL.mandelstam_tamm_weak` |
 
 ## 🗂️ Contents
 
@@ -495,7 +504,7 @@ commitment; Lake does not enforce it.
 | | `TopEdgeCollapse` 🆕 | At the degree-12 edge the 11- and 12-point contributions coincide; the 12-point one is `246400 α⁴/(1 + α)²` |
 | | `HiggsSelfCouplings` 🆕 | Tree-level matching of the Higgs self-couplings: `O_φ = (vh + h²/2)³`; `c_φ` pieces with `δκ₄ = 6 δκ₃`; `δκ₄ − 6 δκ₃ = −(4/3)(v²/Λ²) C_{H,kin}`, so the ratio is `6` iff `C_{H,kin} = 0`; leading order `δκ₅ − 15 δκ₃ = δκ₆ − 15 δκ₃ = −5 (v²/Λ²) C_{H,kin}` |
 | `Physics.QuantumMechanics.SpeedLimit` | `MargolusLevitin` 🆕 | `1 − (2/π)(x + sin x) ≤ cos x`; Margolus–Levitin: orthogonality at time `τ` forces `π ≤ 2⟨E⟩τ` (`ℏ = 1`) |
-| | `MandelstamTamm` 🆕 | `L¹` Mandelstam–Tamm bound `1 ≤ D₁ τ` with `D₁` the mean absolute energy deviation |
+| | `MandelstamTamm` 🆕 | `L¹` Mandelstam–Tamm bound `1 ≤ D₁ τ` with `D₁` the mean absolute energy deviation; textbook form `1 ≤ ΔE · τ` via `D₁ ≤ ΔE` |
 | | `FixedAxisSaturation` 🆕 | The Mandelstam–Tamm integral bound `arccos ‖⟨ψ₀, ψ_T⟩‖ ≤ ∫₀ᵀ ΔE` is an EQUALITY for every fixed-axis two-level pulse `H = f σₓ/2`, `f ≥ 0`, `∫f ≤ π`; a π pulse reaches an orthogonal state with `∫ΔE = π/2` whatever the shape `f`; strict for `π < ∫f < 3π`; for continuous `f` the trajectory solves `ψ′ = −iHψ` |
 | | `AntipodeFloor` 🆕 | `‖∑ wⱼxⱼ/(1 − xⱼz)‖ ≥ ∑ wⱼxⱼ/(1 + xⱼ)` on the unit circle for `wⱼ ≥ 0`, `xⱼ ∈ [0, 1)` |
 | | `DominantPopulation` 🆕 | A population larger than 1/2 forbids orthogonality: 2 p j − 1 ≤ \|∑ p k e^{−i E_k t}\|; 🦉 also in Isabelle (`Isabelle/AFP/Polylog_Antipodal_Floor`, submitted to the AFP) |
