@@ -20,13 +20,17 @@ public import Formalizations.LinearAlgebra.Matrix.BiquadraticOrthogonal
 public import Formalizations.LinearAlgebra.Matrix.IntOrthonormal
 public import Formalizations.LinearAlgebra.Matrix.SchurCommuting
 public import Formalizations.RingTheory.DGH.Absorb
+public import Formalizations.Probability.Kemeny
+public import Formalizations.Combinatorics.SimpleGraph.MatchingPolynomial.HeilmannLiebBound
 
 /-!
 # Reusable layer: linear algebra
 
 Stable names for matrix results of the archive: rank bounds, the Cauchy–Binet formula and
 Jacobi's formula. Each theorem is proved by the archive theorem it re-exposes (no proof is
-copied). The modules imported here are general linear algebra; none is a paper of the archive.
+copied). The modules imported here are general linear algebra (Kemeny's theorem is the linear algebra of a
+stochastic matrix; the Collatz–Wielandt bound is step (1) of the archive's Heilmann–Lieb proof); none is a paper of
+the archive.
 
 ## Main results
 
@@ -58,6 +62,10 @@ copied). The modules imported here are general linear algebra; none is a paper o
   (archive: `Matrix.rank_kronecker`).
 * `Formalizations.Reusable.adjugate_apply_self_eq_det_principal_submatrix`: `adjugate A i i` is the
   principal minor without `i` (archive: `Matrix.adjugate_apply_self_eq_det_submatrix`).
+* `Formalizations.Reusable.kemeny_exists_const`: Kemeny's constant, the expected hitting time of a
+  stationary random target does not depend on the start (archive: `Kemeny.exists_const`).
+* `Formalizations.Reusable.collatz_wielandt_abs_le`: a nonnegative matrix with a positive vector `w`,
+  `A w ≤ B w`, has every real eigenvalue in `[−B, B]` (archive: `SimpleGraph.collatzWielandt`).
 -/
 
 @[expose] public section
@@ -350,5 +358,47 @@ theorem resolventSeries_diag_mul_coe_charpolyRev {n R : Type*} [Fintype n] [Deci
       ((M.submatrix (Subtype.val : {j // j ≠ i} → n) (Subtype.val : {j // j ≠ i} → n)).charpolyRev :
         R⟦X⟧) := by
   simpa only [Matrix.resolventSeries_apply] using Matrix.resolventSeries_diag_mul_coe_charpolyRev M i
+
+/-- **Kemeny's constant.** Let `P` be a stochastic matrix on a finite set (`P s k ≥ 0`, rows summing
+to `1`), `π` a stationary distribution (`Σ_s π s · P s k = π k`, `Σ_s π s = 1`) and `m s t` real numbers
+solving the first-step equations of the expected hitting times (`m t t = 0`, and
+`m s t = 1 + Σ_k P s k · m k t` for `s ≠ t`). Then the expected time `Σ_t π t · m s t` to reach a
+`π`-random target does not depend on the start `s`. No irreducibility is assumed: the hypothesis is that
+such hitting times exist. The proof goes through Kac's formula `π t · (1 + Σ_k P t k · m k t) = 1`
+(archive: `Kemeny.kac`), which makes `s ↦ Σ_t π t · m s t` harmonic, and a maximum principle.
+
+* Archive: `Kemeny.exists_const` (`Formalizations.Probability.Kemeny`); the module cites no paper DOI
+  of ours.
+* Classical reference: J. G. Kemeny, J. L. Snell, *Finite Markov Chains*, Van Nostrand (1960);
+  R. Whitty, Theorem of the Day, «Kemeny's Constant».
+* Example: for the chain on two states that always switches (`P = [[0, 1], [1, 0]]`,
+  `π = (1/2, 1/2)`, `m 0 1 = m 1 0 = 1`) the constant is `1/2` from both states. -/
+theorem kemeny_exists_const {ι : Type*} [Fintype ι] [DecidableEq ι] (P : Matrix ι ι ℝ)
+    (hP0 : ∀ s k, 0 ≤ P s k) (hP1 : ∀ s, ∑ k, P s k = 1) (π : ι → ℝ)
+    (hπ : ∀ k, ∑ s, π s * P s k = π k) (hπ1 : ∑ s, π s = 1)
+    (m : ι → ι → ℝ) (hmt : ∀ t, m t t = 0)
+    (hm : ∀ s t, s ≠ t → m s t = 1 + ∑ k, P s k * m k t) :
+    ∃ K : ℝ, ∀ s, ∑ t, π t * m s t = K :=
+  Kemeny.exists_const P hP0 hP1 π hπ hπ1 m hmt hm
+
+/-- **The Collatz–Wielandt bound (weighted Gershgorin).** If a real square matrix `A` has
+nonnegative entries and there is a vector `w` with positive entries such that
+`Σ_j A i j · w j ≤ B · w i` for every row `i`, then every real eigenvalue `μ` of `A` (a root of
+`A.charpoly`) satisfies `|μ| ≤ B`. With `w = 1` it is the row-sum bound.
+
+* Archive: `SimpleGraph.collatzWielandt`
+  (`Formalizations.Combinatorics.SimpleGraph.MatchingPolynomial.HeilmannLiebBound`, step (1) of the
+  Heilmann–Lieb root bound); the module cites no paper DOI of ours.
+* Classical reference: L. Collatz, *Einschließungssatz für die charakteristischen Zahlen von
+  Matrizen*, Math. Z. 48 (1942) 221–226; H. Wielandt, *Unzerlegbare, nicht negative Matrizen*,
+  Math. Z. 52 (1950) 642–648.
+* Example: for `A = [[0, 1], [1, 0]]`, `w = (1, 1)` and `B = 1`, every real eigenvalue `μ` of `A`
+  satisfies `|μ| ≤ 1` (the eigenvalues are `1` and `−1`). -/
+theorem collatz_wielandt_abs_le {W : Type*} [Fintype W] [DecidableEq W]
+    (A : Matrix W W ℝ) (w : W → ℝ) (B : ℝ)
+    (hw : ∀ i, 0 < w i) (hA : ∀ i j, 0 ≤ A i j)
+    (hrow : ∀ i, ∑ j, A i j * w j ≤ B * w i)
+    (μ : ℝ) (hμ : A.charpoly.IsRoot μ) : |μ| ≤ B :=
+  SimpleGraph.collatzWielandt A w B hw hA hrow μ hμ
 
 end Formalizations.Reusable

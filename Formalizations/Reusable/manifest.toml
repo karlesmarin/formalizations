@@ -1,4 +1,4 @@
-# Manifest of the reusable layer of karlesmarin/formalizations (package version 0.18.0).
+# Manifest of the reusable layer of karlesmarin/formalizations (package version 0.19.0).
 # One entry per theorem `Formalizations.Reusable.<name>`. Each is proved by the archive theorem in `archive_decl`
 # (no proof is copied). Usage examples, one file per area with that area's minimal import:
 # FormalizationsTest/Reusable<Area>Example.lean (all of them together: FormalizationsTest/ReusableExamples.lean).
@@ -10,7 +10,7 @@
 
 [layer]
 package = "formalizations"
-version = "0.18.0"
+version = "0.19.0"
 lean = "leanprover/lean4:v4.35.0"
 mathlib = "f0b4c8150aa0dbc758aff1291410c5ae335aff3a"
 import_all = "Formalizations.Reusable"
@@ -1480,7 +1480,7 @@ repo_dependencies = []
 [[entry]]
 id = "R0087"
 lean_name = "Formalizations.Reusable.isolation_count_above"
-statement = "For a threshold outside each isolating interval, the number of distinct roots above it equals the number of intervals whose right endpoint lies above it."
+statement = "For a threshold not in the interior of any isolating interval (endpoints allowed), the number of distinct roots above it equals the number of intervals whose right endpoint lies above it."
 area = "Polynomial"
 msc = "12D10"
 import = "Formalizations.Reusable.Polynomial"
@@ -1514,7 +1514,7 @@ repo_dependencies = []
 [[entry]]
 id = "R0089"
 lean_name = "Formalizations.Reusable.isolation_count_above_neighbors"
-statement = "Root count above a threshold from adjacent-interval separation checks, without supplying pairwise separation for every interval pair."
+statement = "Count of distinct roots above a threshold not in the interior of any isolating interval (endpoints allowed), from adjacent-interval separation checks, without supplying pairwise separation for every interval pair."
 area = "Polynomial"
 msc = "12D10"
 import = "Formalizations.Reusable.Polynomial"
@@ -1747,4 +1747,293 @@ status = "reusable"
 role = "showcase"
 upstream_candidate = false
 upstream_reason = "A quantum speed limit with distribution and autocorrelation hypotheses."
+repo_dependencies = []
+
+[[entry]]
+id = "R0103"
+lean_name = "Formalizations.Reusable.kemeny_exists_const"
+statement = "For a stochastic matrix P on a finite set with stationary distribution π and real hitting times m solving the first-step equations (m t t = 0, m s t = 1 + Σ_k P s k m k t for s ≠ t), the expected time Σ_t π t m s t to reach a π-random target is the same for every start s (Kemeny's constant)."
+area = "LinearAlgebra"
+msc = "60J10"
+import = "Formalizations.Reusable.LinearAlgebra"
+archive_module = "Formalizations.Probability.Kemeny"
+archive_decl = "Kemeny.exists_const"
+paper = "none (Theorem of the Day)"
+classical_reference = "J. G. Kemeny and J. L. Snell, Finite Markov Chains, Van Nostrand (1960); R. Whitty, Theorem of the Day, «Kemeny's Constant»; the archive proves it through Kac's formula (Kemeny.kac)"
+status = "reusable"
+role = "showcase"
+upstream_candidate = false
+upstream_reason = "Mathlib has no theory of finite Markov chains and hitting times; the statement takes the first-step equations as hypotheses."
+repo_dependencies = []
+
+[[entry]]
+id = "R0104"
+lean_name = "Formalizations.Reusable.lame_fib_euclidSteps_le"
+statement = "Lamé's theorem: if Euclid's algorithm on (x, y), y > 0, takes n division steps, then F_{n+1} ≤ y, and n is at most five times the number of decimal digits of y."
+area = "NumberTheory"
+msc = "11A05"
+import = "Formalizations.Reusable.NumberTheory"
+archive_module = "Formalizations.NumberTheory.Euclid.Lame"
+archive_decl = "Lame.fib_euclidSteps_le"
+paper = "none cited for this result"
+classical_reference = "G. Lamé, Note sur la limite du nombre des divisions dans la recherche du plus grand commun diviseur entre deux nombres entiers, C. R. Acad. Sci. Paris 19 (1844) 867–870"
+status = "reusable"
+role = "showcase"
+upstream_candidate = false
+upstream_reason = "Uses the archive's step counter Lame.euclidSteps; Mathlib has no notion of the number of steps of Euclid's algorithm."
+repo_dependencies = []
+
+[[entry]]
+id = "R0105"
+lean_name = "Formalizations.Reusable.pappus_guldin_volume_revolution"
+statement = "Pappus–Guldin: revolving a measurable plane region R (coordinates (r, z)) about the z-axis gives a solid of Lebesgue volume 2π ∫_R r, where points with r ≤ 0 contribute nothing."
+area = "MeasureTheory"
+msc = "28A75"
+import = "Formalizations.Reusable.MeasureTheory"
+archive_module = "Formalizations.MeasureTheory.PappusGuldin"
+archive_decl = "PappusGuldin.volume_revolution"
+paper = "none cited for this result"
+classical_reference = "P. Guldin, Centrobaryca, Vienna (1635–1641); Pappus of Alexandria, Collection, Book VII"
+status = "reusable"
+role = "showcase"
+upstream_candidate = true
+upstream_reason = "Stated with Mathlib's volume and lintegral only; the archive module imports only Mathlib (polar coordinates and Tonelli)."
+repo_dependencies = []
+
+[[entry]]
+id = "R0106"
+lean_name = "Formalizations.Reusable.fejer_jackson_sum_pos"
+statement = "Fejér–Jackson: for every M ≥ 1 and 0 < θ < π, the partial sum Σ_{k=1}^{M} sin(kθ)/k is strictly positive."
+area = "Analysis"
+msc = "42A05"
+import = "Formalizations.Reusable.Analysis"
+archive_module = "Formalizations.Analysis.SpecialFunctions.Trigonometric.FejerJackson"
+archive_decl = "Dilog.fejerSum_pos"
+paper = "none cited for this result"
+classical_reference = "D. Jackson, Über eine trigonometrische Summe, Rend. Circ. Mat. Palermo 32 (1911) 257–262 (conjectured by L. Fejér, 1910)"
+status = "reusable"
+role = "showcase"
+upstream_candidate = true
+upstream_reason = "The archive's Dilog.fejerSum is a one-line Finset.sum of sin((k + 1)θ)/(k + 1); the module imports only Mathlib."
+repo_dependencies = []
+
+[[entry]]
+id = "R0107"
+lean_name = "Formalizations.Reusable.tripartite_exists_triangle_of_mul_add"
+statement = "Tripartite Turán (Bondy–Shen–Thomassé–Thomassen): if three nonempty vertex sets A, B, C have edge densities α = d(A, B), β = d(B, C), γ = d(A, C) with αβ + γ > 1, βγ + α > 1 and γα + β > 1, the graph has a triangle with one vertex in each set; in particular densities above 1/φ suffice."
+area = "Combinatorics"
+msc = "05C35"
+import = "Formalizations.Reusable.Combinatorics"
+archive_module = "Formalizations.Combinatorics.SimpleGraph.TripartiteTuran"
+archive_decl = "TripartiteTuran.exists_triangle_of_mul_add"
+paper = "none cited for this result"
+classical_reference = "J. A. Bondy, J. Shen, S. Thomassé and C. Thomassen, Density conditions for triangles in multipartite graphs, Combinatorica 26 (2006) 121–131, Theorem 3"
+status = "reusable"
+role = "showcase"
+upstream_candidate = false
+upstream_reason = "Uses the archive's edge density TripartiteTuran.dens; a specific extremal result, upstream suitability needs a separate Mathlib API review."
+repo_dependencies = []
+
+[[entry]]
+id = "R0108"
+lean_name = "Formalizations.Reusable.ibis_tfae"
+statement = "Cameron–Fon-Der-Flaass IBIS theorem: for a permutation group on a finite set, all irredundant bases have the same length iff irredundant bases are invariant under re-ordering iff their underlying sets are the bases of a matroid."
+area = "GroupTheory"
+msc = "20B05"
+import = "Formalizations.Reusable.GroupTheory"
+archive_module = "Formalizations.GroupTheory.GroupAction.IBIS"
+archive_decl = "IBIS.tfae"
+paper = "none (Theorem of the Day)"
+classical_reference = "P. J. Cameron and D. G. Fon-Der-Flaass, Bases for permutation groups and matroids, European J. Combin. 16 (1995) 537–544; R. Whitty, Theorem of the Day, «The Cameron–Fon-Der-Flaass IBIS Theorem»"
+status = "reusable"
+role = "showcase"
+upstream_candidate = false
+upstream_reason = "Uses the archive's IBIS.IsIrredundantBase; upstream suitability needs a separate Mathlib API review."
+repo_dependencies = []
+
+[[entry]]
+id = "R0109"
+lean_name = "Formalizations.Reusable.chan_exists_blue"
+statement = "Melody Chan: for a field F, infinite or finite with |F| > n + 1, the vectors of Fⁿ can be coloured in two colours so that every invertible n × n matrix other than the identity sends some vector of the first colour to one of the second."
+area = "GroupTheory"
+msc = "05E18"
+import = "Formalizations.Reusable.GroupTheory"
+archive_module = "Formalizations.GroupTheory.GroupAction.ChanGL"
+archive_decl = "Chan.exists_blue"
+paper = "none (Theorem of the Day)"
+classical_reference = "M. Chan, The maximum distinguishing number of a group, Electron. J. Combin. 13 (2006) R70; R. Whitty, Theorem of the Day, «A Theorem of Melody Chan on Group Actions»"
+status = "reusable"
+role = "showcase"
+upstream_candidate = false
+upstream_reason = "A specific result on distinguishing colourings; upstream suitability needs a separate Mathlib API review."
+repo_dependencies = []
+
+[[entry]]
+id = "R0110"
+lean_name = "Formalizations.Reusable.neumann_separation_lemma"
+statement = "P. M. Neumann's separation lemma: if a group G acts on Ω and A, B are finite subsets with every point of A having an infinite orbit, some g ∈ G satisfies (g • A) ∩ B = ∅."
+area = "GroupTheory"
+msc = "20B07"
+import = "Formalizations.Reusable.GroupTheory"
+archive_module = "Formalizations.GroupTheory.GroupAction.Separation"
+archive_decl = "TotD.neumann_separation_lemma"
+paper = "none"
+classical_reference = "P. M. Neumann's lemma, as cited in P. J. Cameron, Synchronization, LTCC lecture notes (2010), Lecture 3, and J. Araújo, P. J. Cameron and B. Steinberg, Between primitive and 2-transitive: synchronization and its friends, EMS Surv. Math. Sci. 4 (2017) 101–184"
+status = "reusable"
+role = "API"
+upstream_candidate = true
+upstream_reason = "Mathlib has Neumann's coset-cover lemma (Subgroup.exists_index_le_card_of_leftCoset_cover) but not this consequence for group actions; the statement uses Mathlib concepts only."
+repo_dependencies = []
+
+[[entry]]
+id = "R0111"
+lean_name = "Formalizations.Reusable.hexachord_icv_compl"
+statement = "Generalised hexachord theorem: for S ⊆ ℤ_n, the interval class vectors of the complement and of S differ by n − 2|S| in every entry i with 1 ≤ i and 2i < n, and by i − |S| at the tritone 2i = n."
+area = "Combinatorics"
+msc = "00A65"
+import = "Formalizations.Reusable.Combinatorics"
+archive_module = "Formalizations.MusicTheory.GeneralisedHexachord"
+archive_decl = "Hexachord.icv_compl"
+paper = "none (Theorem of the Day)"
+classical_reference = "M. Babbitt and D. Lewin (1950s); R. Whitty, Theorem of the Day, «The Generalised Hexachord Theorem»; E. Amiot, A Fourier-proof of the hexachord theorem (2006)"
+status = "reusable"
+role = "showcase"
+upstream_candidate = false
+upstream_reason = "Uses the archive's interval class vector Hexachord.icv; music theory has no Mathlib home."
+repo_dependencies = []
+
+[[entry]]
+id = "R0112"
+lean_name = "Formalizations.Reusable.wielandt_centralizing_fixedPoint_eq_one"
+statement = "Wielandt, regular case: if G acts pretransitively on α, a permutation of α commuting with every element of the image of G and fixing one point is the identity (the centralizer of a transitive group is semiregular)."
+area = "GroupTheory"
+msc = "20B05"
+import = "Formalizations.Reusable.GroupTheory"
+archive_module = "Formalizations.MusicTheory.NeoRiemannian"
+archive_decl = "MusicTheory.Duality.centralizing_fixedPoint_eq_one"
+paper = "none for this lemma; the archive module is the formal core of C. Marín, A tritone-centered self-duality: the set class 6-30 and its order-12 neo-Riemannian dual, Zenodo (2026), doi:10.5281/zenodo.20820961"
+classical_reference = "H. Wielandt, Finite Permutation Groups, Academic Press (1964) (the centralizer of a transitive group is semiregular); A. S. Crans, T. M. Fiore and R. Satyendra, Musical actions of dihedral groups, Amer. Math. Monthly 116 (2009) 479–495"
+status = "reusable"
+role = "API"
+upstream_candidate = true
+upstream_reason = "A short lemma on MulAction.toPerm and Equiv.Perm stated with Mathlib concepts only; no Mathlib result with this conclusion was found by grep, to be confirmed by a Mathlib API review."
+repo_dependencies = []
+
+[[entry]]
+id = "R0113"
+lean_name = "Formalizations.Reusable.collatz_wielandt_abs_le"
+statement = "Collatz–Wielandt (weighted Gershgorin): if a real square matrix A has nonnegative entries and a positive vector w with Σ_j A i j w j ≤ B w i for every row i, then every real eigenvalue μ of A satisfies |μ| ≤ B."
+area = "LinearAlgebra"
+msc = "15B48"
+import = "Formalizations.Reusable.LinearAlgebra"
+archive_module = "Formalizations.Combinatorics.SimpleGraph.MatchingPolynomial.HeilmannLiebBound"
+archive_decl = "SimpleGraph.collatzWielandt"
+paper = "none cited in the module (tool for the Heilmann–Lieb formalization)"
+classical_reference = "L. Collatz, Einschließungssatz für die charakteristischen Zahlen von Matrizen, Math. Z. 48 (1942) 221–226; H. Wielandt, Unzerlegbare, nicht negative Matrizen, Math. Z. 52 (1950) 642–648"
+status = "reusable"
+role = "API"
+upstream_candidate = true
+upstream_reason = "Mathlib has Gershgorin's circle theorem (Mathlib.LinearAlgebra.Matrix.Gershgorin) but not this weighted form; the statement uses Matrix.charpoly only."
+repo_dependencies = []
+
+[[entry]]
+id = "R0114"
+lean_name = "Formalizations.Reusable.catalan_prime_zmod"
+statement = "For every prime p, Catalan(p) ≡ 2 (mod p)."
+area = "NumberTheory"
+msc = "11A07"
+import = "Formalizations.Reusable.NumberTheory"
+archive_module = "Formalizations.Combinatorics.Enumerative.PrimeCongruences"
+archive_decl = "PrimeCongruences.catalan_prime"
+paper = "none cited for this result"
+classical_reference = "classical congruence, from (p + 1) Catalan(p) = C(2p, p) and C(2p, p) ≡ 2 (mod p); the archive module records that it was not found in Mathlib"
+status = "reusable"
+role = "API"
+upstream_candidate = true
+upstream_reason = "A statement about Mathlib's catalan and ZMod p; the archive module imports only Mathlib."
+repo_dependencies = []
+
+[[entry]]
+id = "R0115"
+lean_name = "Formalizations.Reusable.numDerangements_prime_zmod"
+statement = "For every prime p, the number of derangements D(p) satisfies D(p) ≡ −1 (mod p)."
+area = "NumberTheory"
+msc = "11A07"
+import = "Formalizations.Reusable.NumberTheory"
+archive_module = "Formalizations.Combinatorics.Enumerative.PrimeCongruences"
+archive_decl = "PrimeCongruences.numDerangements_prime"
+paper = "none cited for this result"
+classical_reference = "classical congruence, from the recurrence D(n + 1) = (n + 1) D(n) + (−1)^(n + 1); the archive module records that it was not found in Mathlib"
+status = "reusable"
+role = "API"
+upstream_candidate = true
+upstream_reason = "A statement about Mathlib's numDerangements and ZMod p; the archive module imports only Mathlib."
+repo_dependencies = []
+
+[[entry]]
+id = "R0116"
+lean_name = "Formalizations.Reusable.gap_le_two_mul_genus_sub_one"
+statement = "If the additive submonoid of ℕ generated by A has finitely many gaps, every gap is at most 2g − 1, where g is the number of gaps (the genus); in particular the Frobenius number is at most 2g − 1."
+area = "NumberTheory"
+msc = "20M14"
+import = "Formalizations.Reusable.NumberTheory"
+archive_module = "Formalizations.NumberTheory.NumericalSemigroup.GapBound"
+archive_decl = "P3b.gap_le_two_mul_genus_sub_one"
+paper = "C. Marín, The order generated by a column of the SU(n)_k S-matrix is locally a numerical semigroup ring (Part II), Zenodo (2026), doi:10.5281/zenodo.22864267, §6"
+classical_reference = "classical (F(S) + 1 ≤ 2 g(S), with equality exactly for symmetric numerical semigroups); see J. C. Rosales and P. A. García-Sánchez, Numerical Semigroups, Springer (2009)"
+status = "reusable"
+role = "API"
+upstream_candidate = false
+upstream_reason = "Uses the archive's P3a.gaps and P3a.genus; Mathlib has Nat.frobeniusNumber but no genus of a numerical semigroup."
+repo_dependencies = ["Formalizations.NumberTheory.NumericalSemigroup.GenusBound"]
+
+[[entry]]
+id = "R0117"
+lean_name = "Formalizations.Reusable.bailey_quasiComplete_iff"
+statement = "Bailey: for a finite group G and orderings a, b of G, the Cayley table a_i b_j is a quasi-complete Latin square iff the orderings (a_i)⁻¹ and b are terraces."
+area = "Combinatorics"
+msc = "05B15"
+import = "Formalizations.Reusable.Combinatorics"
+archive_module = "Formalizations.Combinatorics.LatinSquare.Terrace"
+archive_decl = "Bailey.quasiComplete_iff"
+paper = "none (Theorem of the Day)"
+classical_reference = "R. A. Bailey, Quasi-complete Latin squares: construction and randomization, J. Roy. Statist. Soc. Ser. B 46 (1984) 323–334; R. Whitty, Theorem of the Day, «Bailey's Theorem on Latin Squares»"
+status = "reusable"
+role = "showcase"
+upstream_candidate = false
+upstream_reason = "Uses the archive's Bailey.IsQuasiComplete and Bailey.IsTerrace; Mathlib has no Latin squares."
+repo_dependencies = []
+
+[[entry]]
+id = "R0118"
+lean_name = "Formalizations.Reusable.local_maxima_sum_card_windowMax"
+statement = "For 1 ≤ k ≤ n, (k + 1) times the total number of k-local maxima (distinct maxima of the windows of length k) over all n! permutations of n equals n! (2n − k + 1): the mean is (2n − k + 1)/(k + 1)."
+area = "Combinatorics"
+msc = "05A05"
+import = "Formalizations.Reusable.Combinatorics"
+archive_module = "Formalizations.Combinatorics.Enumerative.LocalMaxima"
+archive_decl = "LocalMaxima.sum_card_windowMax"
+paper = "none (Theorem of the Day)"
+classical_reference = "T. L. Austin, R. E. Fagen, T. A. Lehrer and W. F. Penney, The distribution of the number of locally maximal elements in a random sample, Ann. Math. Statist. 28 (1957); R. Whitty, Theorem of the Day, «Distribution of local maxima in random samples»"
+status = "reusable"
+role = "showcase"
+upstream_candidate = false
+upstream_reason = "Uses the archive's LocalMaxima.windowMax; a specific counting result."
+repo_dependencies = []
+
+[[entry]]
+id = "R0119"
+lean_name = "Formalizations.Reusable.esymm_geometric_eq_gaussBinom"
+statement = "In ℤ[X], the k-th elementary symmetric function of 1, X, …, X^{n−1} equals X^{k(k−1)/2} times the Gaussian binomial coefficient [n k]_X."
+area = "Combinatorics"
+msc = "05A30"
+import = "Formalizations.Reusable.Combinatorics"
+archive_module = "Formalizations.RingTheory.Polynomial.GaussianBinomial"
+archive_decl = "GaussBinom.esymm_geometric"
+paper = "C. Marín, The ring of character values depends only on the segment: SU(n), Sp(2m) and GL(n) at a torsion element, Zenodo (2026), doi:10.5281/zenodo.22847477, Lemma 2.1"
+classical_reference = "the q-binomial theorem; see G. E. Andrews, The Theory of Partitions, Addison-Wesley (1976), Chapter 3"
+status = "reusable"
+role = "API"
+upstream_candidate = false
+upstream_reason = "Uses the archive's GaussBinom.gaussBinom; Mathlib has no Gaussian binomial coefficients."
 repo_dependencies = []

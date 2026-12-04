@@ -17,7 +17,7 @@ public import Formalizations.Reusable.NumberTheory
 public import Formalizations.Reusable.Polynomial
 
 /-!
-# Reusable layer (v0.18.0)
+# Reusable layer (v0.19.0)
 
 A small, deliberately maintained layer on top of the archive: general statements, phrased with
 Mathlib concepts or public archive definitions, under stable names `Formalizations.Reusable.<name>`. Each theorem is proved

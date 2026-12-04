@@ -9,13 +9,18 @@ public import Formalizations.GroupTheory.GroupAction.FanoOrder
 public import Formalizations.GroupTheory.GroupAction.PolyaRedfield
 public import Formalizations.GroupTheory.GroupAction.Separation
 public import Formalizations.GroupTheory.GroupAction.BoundedMovement
+public import Formalizations.GroupTheory.GroupAction.IBIS
+public import Formalizations.GroupTheory.GroupAction.ChanGL
+public import Formalizations.MusicTheory.NeoRiemannian
 
 /-!
 # Reusable layer: group actions
 
-Stable names for counting results on finite group actions. Each theorem is proved by the archive
-theorem it re-exposes (no proof is copied). The module imported here is general group theory, not a
-paper of the archive, and imports only Mathlib.
+Stable names for results on group actions. Each theorem is proved by the archive theorem it
+re-exposes (no proof is copied). The modules imported here import only Mathlib. All are general group
+theory except `Formalizations.MusicTheory.NeoRiemannian`, the formal core of a note of ours on the
+neo-Riemannian `PLR` group, from which only the abstract centralizer lemma (Wielandt's theorem in the
+regular case) is re-exposed.
 
 ## Main results
 
@@ -26,6 +31,16 @@ paper of the archive, and imports only Mathlib.
 * `Formalizations.Reusable.polya_redfield_card_mul_sum_orbit_weight`: the weighted Pólya–Redfield
   enumeration theorem for colourings `α → C` under Mathlib's `arrowAction` (archive:
   `PolyaRedfield.card_mul_sum_orbit_weight`).
+* `Formalizations.Reusable.ibis_tfae`: the Cameron–Fon-Der-Flaass IBIS theorem, equal lengths of
+  irredundant bases, invariance under re-ordering and matroid bases are equivalent (archive: `IBIS.tfae`).
+* `Formalizations.Reusable.chan_exists_blue`: Melody Chan's theorem, a two-colouring of `Fⁿ` that
+  no invertible matrix other than the identity preserves (archive: `Chan.exists_blue`).
+* `Formalizations.Reusable.neumann_separation_lemma`: P. M. Neumann's separation lemma, finite sets
+  of points with infinite orbits can be moved off any finite set (archive:
+  `TotD.neumann_separation_lemma`).
+* `Formalizations.Reusable.wielandt_centralizing_fixedPoint_eq_one`: a permutation commuting with a
+  transitive action and fixing a point is the identity (archive:
+  `MusicTheory.Duality.centralizing_fixedPoint_eq_one`).
 -/
 
 @[expose] public section
@@ -100,5 +115,87 @@ theorem fanoGroup_card :
       ({{0, 1, 2}, {0, 3, 4}, {0, 5, 6}, {1, 3, 5}, {1, 4, 6}, {2, 3, 6}, {2, 4, 5}} :
         Finset (Finset (Fin 7)))) = 168 :=
   TotD.fanoGroup_card
+
+/-- **The Cameron–Fon-Der-Flaass IBIS theorem.** For a permutation group `G` on a finite set `Ω`,
+the following are equivalent: (1) all irredundant bases of `G` have the same length; (2) every
+re-ordering of an irredundant base is an irredundant base; (3) the underlying sets of the irredundant
+bases are exactly the bases of a matroid on `Ω`. An irredundant base (`IBIS.IsIrredundantBase G l`)
+is a list of points whose successive pointwise stabilizers strictly decrease down to the trivial
+subgroup.
+
+* Archive: `IBIS.tfae` (`Formalizations.GroupTheory.GroupAction.IBIS`); the module cites no paper
+  DOI of ours.
+* Classical reference: P. J. Cameron, D. G. Fon-Der-Flaass, *Bases for permutation groups and
+  matroids*, European J. Combin. 16 (1995) 537–544; R. Whitty, Theorem of the Day, «The
+  Cameron–Fon-Der-Flaass IBIS Theorem».
+* Example: for every subgroup `G` of `Equiv.Perm (Fin 3)`, if all irredundant bases have the same
+  length, then every re-ordering of an irredundant base is again one ((1) ⟹ (2)). -/
+theorem ibis_tfae {Ω : Type*} [Fintype Ω] [DecidableEq Ω] (G : Subgroup (Equiv.Perm Ω)) :
+    List.TFAE
+      [∀ l l', IBIS.IsIrredundantBase G l → IBIS.IsIrredundantBase G l' → l.length = l'.length,
+       ∀ l l', IBIS.IsIrredundantBase G l → l.Perm l' → IBIS.IsIrredundantBase G l',
+       ∃ M : Matroid Ω, M.E = Set.univ ∧
+         ∀ B, M.IsBase B ↔ ∃ l, IBIS.IsIrredundantBase G l ∧ {x | x ∈ l} = B] :=
+  IBIS.tfae G
+
+open Matrix in
+/-- **Melody Chan's theorem on `GL_n(F)`.** Let `F` be a field, infinite or finite with
+`|F| > n + 1`. Then the vectors of `Fⁿ` can be coloured Blue (a set `Blue`) and Green (its
+complement) so that every invertible `n × n` matrix `B ≠ 1` sends some Green vector to a Blue one:
+the identity is the only invertible matrix preserving the colouring, i.e. the distinguishing number
+of `GL_n(F)` acting on `Fⁿ` is `2`.
+
+* Archive: `Chan.exists_blue` (`Formalizations.GroupTheory.GroupAction.ChanGL`; Blue is
+  `{α^i e_j : j : Fin n, 0 ≤ i ≤ j}` for an `α ≠ 0` with `α^r ≠ 1` for `1 ≤ r ≤ n`); the module cites no paper
+  DOI of ours.
+* Classical reference: M. Chan, *The maximum distinguishing number of a group*, Electron. J. Combin.
+  13 (2006) R70; R. Whitty, Theorem of the Day, «A Theorem of Melody Chan on Group Actions».
+* Example: over `ZMod 5` (`5 > 3 + 1`) there is such a colouring of `(ZMod 5)³`. -/
+theorem chan_exists_blue (F : Type*) [Field F] (n : ℕ)
+    (hF : Infinite F ∨ ∃ _ : Fintype F, n + 1 < Fintype.card F) :
+    ∃ Blue : Set (Fin n → F), ∀ B : GL (Fin n) F, B ≠ 1 →
+      ∃ v : Fin n → F, v ∉ Blue ∧ (B : Matrix (Fin n) (Fin n) F) *ᵥ v ∈ Blue :=
+  Chan.exists_blue F n hF
+
+open scoped Pointwise in
+/-- **P. M. Neumann's separation lemma.** Let a group `G` act on `Ω` and let `A`, `B` be finite
+subsets of `Ω`. If the orbit of every point of `A` is infinite, some `g : G` moves `A` off `B`:
+`(g • A) ∩ B = ∅`. Proof: otherwise `G` is covered by finitely many cosets of point stabilizers of
+`A`, so by B. H. Neumann's covering lemma one of them has finite index, i.e. a finite orbit.
+
+* Archive: `TotD.neumann_separation_lemma` (`Formalizations.GroupTheory.GroupAction.Separation`, via
+  Mathlib's `Subgroup.exists_index_le_card_of_leftCoset_cover`); the module cites no paper DOI of
+  ours.
+* Classical reference: P. M. Neumann's lemma, as cited in P. J. Cameron, *Synchronization*, LTCC
+  lecture notes (2010), Lecture 3, and J. Araújo, P. J. Cameron, B. Steinberg, *Between primitive
+  and 2-transitive: synchronization and its friends*, EMS Surv. Math. Sci. 4 (2017) 101–184.
+* Example: some permutation of `ℕ` maps `{0, 1}` off `{0, 1, 2}`. -/
+theorem neumann_separation_lemma (G : Type*) {Ω : Type*} [Group G] [MulAction G Ω] {A B : Set Ω}
+    (hA : A.Finite) (hB : B.Finite) (horb : ∀ a ∈ A, (MulAction.orbit G a).Infinite) :
+    ∃ g : G, (g • A) ∩ B = ∅ :=
+  TotD.neumann_separation_lemma G hA hB horb
+
+/-- **Wielandt's theorem, regular case: the centralizer of a transitive group is semiregular.** If a
+group `G` acts pretransitively on `α`, a permutation `σ` of `α` that commutes with every
+`MulAction.toPerm g` and fixes one point is the identity. Hence evaluation at a point embeds the
+centralizer of a transitive group into `α`.
+
+* Archive: `MusicTheory.Duality.centralizing_fixedPoint_eq_one`
+  (`Formalizations.MusicTheory.NeoRiemannian`, where it identifies the neo-Riemannian `PLR` group
+  with the centralizer of the `T/I` group).
+* Paper: none for this lemma; the archive module is the formal core of C. Marín, *A tritone-centered
+  self-duality: the set class 6-30 and its order-12 neo-Riemannian dual*, Zenodo (2026),
+  doi:10.5281/zenodo.20820961.
+* Classical reference: H. Wielandt, *Finite Permutation Groups*, Academic Press (1964) (the
+  centralizer of a transitive group is semiregular); A. S. Crans, T. M. Fiore, R. Satyendra,
+  *Musical actions of dihedral groups*, Amer. Math. Monthly 116 (2009) 479–495.
+* Example: a permutation of `ℤ/4` (as `Multiplicative (ZMod 4)` acting on itself by translation)
+  that commutes with every translation and fixes `0` (the element `1` of `Multiplicative (ZMod 4)`)
+  is the identity. -/
+theorem wielandt_centralizing_fixedPoint_eq_one {G α : Type*} [Group G] [MulAction G α]
+    [MulAction.IsPretransitive G α] (σ : Equiv.Perm α)
+    (hcomm : ∀ g : G, σ * MulAction.toPerm g = MulAction.toPerm g * σ)
+    (a : α) (hfix : σ a = a) : σ = 1 :=
+  MusicTheory.Duality.centralizing_fixedPoint_eq_one σ hcomm a hfix
 
 end Formalizations.Reusable

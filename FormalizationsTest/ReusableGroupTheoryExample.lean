@@ -51,3 +51,31 @@ example :
       ({{0, 1, 2}, {0, 3, 4}, {0, 5, 6}, {1, 3, 5}, {1, 4, 6}, {2, 3, 6}, {2, 4, 5}} :
         Finset (Finset (Fin 7)))) = 168 :=
   fanoGroup_card
+
+/-- IBIS, (1) ⟹ (2): for a subgroup of `Equiv.Perm (Fin 3)` whose irredundant bases all have the same
+length, every re-ordering of an irredundant base is again one. -/
+example (G : Subgroup (Equiv.Perm (Fin 3)))
+    (h : ∀ l l', IBIS.IsIrredundantBase G l → IBIS.IsIrredundantBase G l' → l.length = l'.length) :
+    ∀ l l', IBIS.IsIrredundantBase G l → l.Perm l' → IBIS.IsIrredundantBase G l' :=
+  ((ibis_tfae G).out 1 2).1 h
+
+/-- Chan over `ZMod 5` with `n = 3` (`3 + 1 < 5`): a colouring of `(ZMod 5)³` that only the identity
+of `GL₃(ZMod 5)` preserves. -/
+example : ∃ Blue : Set (Fin 3 → ZMod 5), ∀ B : GL (Fin 3) (ZMod 5), B ≠ 1 →
+    ∃ v : Fin 3 → ZMod 5, v ∉ Blue ∧ Matrix.mulVec (B : Matrix (Fin 3) (Fin 3) (ZMod 5)) v ∈ Blue := by
+  have : Fact (Nat.Prime 5) := ⟨by decide⟩
+  exact chan_exists_blue (ZMod 5) 3 (Or.inr ⟨inferInstance, by rw [ZMod.card]; norm_num⟩)
+
+open scoped Pointwise in
+/-- Neumann's separation lemma for `Equiv.Perm ℕ` (every orbit is `ℕ`, infinite): some permutation
+maps `{0, 1}` off `{0, 1, 2}`. -/
+example : ∃ g : Equiv.Perm ℕ, (g • ({0, 1} : Set ℕ)) ∩ {0, 1, 2} = ∅ :=
+  neumann_separation_lemma (Equiv.Perm ℕ) (Set.toFinite _) (Set.toFinite _)
+    (fun a _ => by rw [MulAction.orbit_eq_univ]; exact Set.infinite_univ)
+
+/-- Wielandt, regular case: a permutation of `ℤ/4` commuting with every translation and fixing `0`
+(the element `1` of `Multiplicative (ZMod 4)`) is the identity. -/
+example (σ : Equiv.Perm (Multiplicative (ZMod 4)))
+    (h : ∀ g : Multiplicative (ZMod 4), σ * MulAction.toPerm g = MulAction.toPerm g * σ)
+    (h1 : σ 1 = 1) : σ = 1 :=
+  wielandt_centralizing_fixedPoint_eq_one σ h 1 h1

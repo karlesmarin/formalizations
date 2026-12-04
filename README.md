@@ -6,11 +6,11 @@ Lean 4 formalizations by Carles Marín, built on [Mathlib](https://github.com/le
 organized the same way: by mathematical area, one topic per file, every file with a module docstring listing its main
 results.
 
-- 🔧 Lean `v4.35.0`; Mathlib pinned in `lakefile.toml` (commit `f0b4c81`). Package version `0.18.0`.
+- 🔧 Lean `v4.35.0`; Mathlib pinned in `lakefile.toml` (commit `f0b4c81`). Package version `0.19.0`.
 - ✅ No `sorry`, no `native_decide`, no new axioms (the only exceptions are the comparator challenges
   `FormalizationsTest/Comparator/Challenge*.lean`: they state the trusted statements with `sorry` by design, are not
   part of any build target, and `lake comparator` checks the solutions against them).
-  All 2894 main results depend only on the standard axioms
+  All 2911 main results depend only on the standard axioms
   (`propext`, `Classical.choice`, `Quot.sound`), checked by `scripts/check_axioms.sh` on every push (CI).
   The choice-free core of `SetTheory.Ordinal.Gentzen` depends on `propext` alone.
 - 🔬 Most files are the machine-checked core of a research note: the identities and finite certificates a paper
@@ -79,7 +79,7 @@ and Mathlib versions (Lean `v4.35.0`, Mathlib `f0b4c81`):
    [[require]]
    name = "formalizations"
    git = "https://github.com/karlesmarin/formalizations"
-   rev = "v0.18.0"
+   rev = "v0.19.0"
    ```
 
 2. In a file of the project (here `Example.lean`), import the minimal module, the area of the theorem (column
@@ -219,6 +219,23 @@ commitment; Lake does not enforce it.
 | `card_coprime_tuples` 🆕 | 🏛️ `showcase` | Over `𝔽_q`, coprime `m`-tuples of monic polynomials of degrees `n₁, …, n_m ≥ 1` number `q^N − q^(N − m + 1)` | 🔣 `NumberTheory` | `PolynomialCoprimality.card_coprime_tuples` |
 | `line_inter_iff` 🆕 | 🏛️ `showcase` | McMullin: the line through the inflection points of a real quartic meets it again at `φa − b/φ` and `φb − a/φ` | 📈 `Analysis` | `McMullin.line_inter_iff` |
 | `mandelstam_tamm_weak` 🆕 | 🏛️ `showcase` | Textbook Mandelstam–Tamm (`ℏ = 1`): vanishing autocorrelation at `τ ≥ 0` implies `1 ≤ ΔE · τ` | 📈 `Analysis` | `QSL.mandelstam_tamm_weak` |
+| `kemeny_exists_const` 🆕 | 🏛️ `showcase` | Kemeny's constant: `Σ_t π_t m_st` does not depend on the start `s` (proof via Kac's formula) | 🔢 `LinearAlgebra` | `Kemeny.exists_const` |
+| `lame_fib_euclidSteps_le` 🆕 | 🏛️ `showcase` | Lamé: `n` steps of Euclid's algorithm on `(x, y)` give `F_{n+1} ≤ y`, so `n ≤ 5 ·` (digits of `y`) | 🔣 `NumberTheory` | `Lame.fib_euclidSteps_le` |
+| `pappus_guldin_volume_revolution` 🆕 | 🏛️ `showcase` | Pappus–Guldin: revolving a measurable region `R` gives volume `2π ∫_R r` | 📏 `MeasureTheory` | `PappusGuldin.volume_revolution` |
+| `fejer_jackson_sum_pos` 🆕 | 🏛️ `showcase` | Fejér–Jackson: `Σ_{k=1}^{M} sin(kθ)/k > 0` on `(0, π)` | 📈 `Analysis` | `Dilog.fejerSum_pos` |
+| `tripartite_exists_triangle_of_mul_add` 🆕 | 🏛️ `showcase` | Bondy–Shen–Thomassé–Thomassen: densities with `αβ + γ > 1` (and cyclically) force a triangle across `A, B, C` | 🧩 `Combinatorics` | `TripartiteTuran.exists_triangle_of_mul_add` |
+| `ibis_tfae` 🆕 | 🏛️ `showcase` | Cameron–Fon-Der-Flaass IBIS: equal base lengths ⟺ re-ordering invariance ⟺ matroid bases | 🔄 `GroupTheory` | `IBIS.tfae` |
+| `chan_exists_blue` 🆕 | 🏛️ `showcase` | Melody Chan: a two-colouring of `Fⁿ` preserved by no invertible matrix but the identity (`\|F\| > n + 1` or `F` infinite) | 🔄 `GroupTheory` | `Chan.exists_blue` |
+| `neumann_separation_lemma` 🆕 | 🔌 `API` | P. M. Neumann: if the points of a finite `A` have infinite orbits, some `g` gives `(g • A) ∩ B = ∅` for finite `B` | 🔄 `GroupTheory` | `TotD.neumann_separation_lemma` |
+| `hexachord_icv_compl` 🆕 | 🏛️ `showcase` | Generalised hexachord theorem over `ℤ_n`, with signs and for every `n` | 🧩 `Combinatorics` | `Hexachord.icv_compl` |
+| `wielandt_centralizing_fixedPoint_eq_one` 🆕 | 🔌 `API` | Wielandt: a permutation commuting with a transitive action and fixing a point is the identity | 🔄 `GroupTheory` | `MusicTheory.Duality.centralizing_fixedPoint_eq_one` |
+| `collatz_wielandt_abs_le` 🆕 | 🔌 `API` | Collatz–Wielandt: `A ≥ 0`, `w > 0`, `A w ≤ B w` give `\|μ\| ≤ B` for every real eigenvalue | 🔢 `LinearAlgebra` | `SimpleGraph.collatzWielandt` |
+| `catalan_prime_zmod` 🆕 | 🔌 `API` | `Catalan(p) ≡ 2 (mod p)` for every prime `p` | 🔣 `NumberTheory` | `PrimeCongruences.catalan_prime` |
+| `numDerangements_prime_zmod` 🆕 | 🔌 `API` | `D(p) ≡ −1 (mod p)` for every prime `p` | 🔣 `NumberTheory` | `PrimeCongruences.numDerangements_prime` |
+| `gap_le_two_mul_genus_sub_one` 🆕 | 🔌 `API` | Every gap of a numerical semigroup is at most `2g − 1` (`g` the genus) | 🔣 `NumberTheory` | `P3b.gap_le_two_mul_genus_sub_one` |
+| `bailey_quasiComplete_iff` 🆕 | 🏛️ `showcase` | Bailey: a Cayley table is quasi-complete iff the two orderings are terraces | 🧩 `Combinatorics` | `Bailey.quasiComplete_iff` |
+| `local_maxima_sum_card_windowMax` 🆕 | 🏛️ `showcase` | Austin–Fagen–Lehrer–Penney: a random permutation has on average `(2n − k + 1)/(k + 1)` `k`-local maxima | 🧩 `Combinatorics` | `LocalMaxima.sum_card_windowMax` |
+| `esymm_geometric_eq_gaussBinom` 🆕 | 🔌 `API` | `e_k(1, X, …, X^{n−1}) = X^{k(k−1)/2} [n k]_X` | 🧩 `Combinatorics` | `GaussBinom.esymm_geometric` |
 
 ## 🗂️ Contents
 
@@ -522,7 +539,7 @@ commitment; Lake does not enforce it.
 | `Probability` | `Kemeny` 🆕 | Kemeny's constant: for a finite Markov chain with stationary `π` and finite hitting times, `Σ_t π_t m_st` does not depend on the start `s`. |
 | `Probability.Distributions.Superstatistics` | `LaplaceMixture` 🆕 | A centered Gaussian with exponentially distributed variance (rate `λ`) has a Laplace marginal with rate `√(2λ)`; the Glasser integral `∫ v^{−1/2} e^{−a/v − bv} dv = √(π/b) e^{−2√(ab)}` |
 | | `StudentMixture` 🆕 | The Gaussian–Gamma precision mixture is the Student-t density (with the `b^a` normalization); `E[Z²] = 1`, `E[Z⁴] = 3`; variance mixtures `√V · Z` have excess kurtosis `3 Var(V)/E[V]² ≥ 0` |
-| `Reusable` | `Geometry`, `MeasureTheory`, `Analysis`, `Polynomial`, `Combinatorics`, `LinearAlgebra`, `AlgebraicGeometry`, `NumberTheory`, `GroupTheory`, `Logic` 🆕 | The reusable layer: ninety-three general results of the archive under stable names `Formalizations.Reusable.*` (see [Reusable layer](#-reusable-layer) and `Reusable/manifest.toml`) |
+| `Reusable` | `Geometry`, `MeasureTheory`, `Analysis`, `Polynomial`, `Combinatorics`, `LinearAlgebra`, `AlgebraicGeometry`, `NumberTheory`, `GroupTheory`, `Logic` 🆕 | The reusable layer: one hundred and nineteen general results of the archive under stable names `Formalizations.Reusable.*` (see [Reusable layer](#-reusable-layer) and `Reusable/manifest.toml`) |
 | `RepresentationTheory` | `G2Counts` 🆕 | Divisibility counts of the six G2 positive-root values at q = 2, 3 (the arithmetic half of a character-vanishing corollary). |
 | `RepresentationTheory` | `SpinRhoLine` 🆕 | Product of sines `∏_{k=1}^{n-1} 2 sin(kπ/n) = n`; the spin values on the ρ-line, `∏_{j=1}^{m} 2 sin(jπ/(2m+1)) = √(2m+1)` (type B, also in cosine form) and `∏_{j=1}^{m-1} 2 sin(jπ/2m) = √m` (type D), each an integer iff `2m+1` (resp. `m`) is a square; the Dirichlet kernel and the index shift `sin((hq+r)π/q) = (−1)^h sin(rπ/q)`. The identification with the spin characters is not formalized. |
 | `RepresentationTheory.Symplectic` | `ResidueCapacity` 🆕 | The type-C residue identity `2R + 2m = P(x)² + P(2x)` in `ℤ[G]`; `N_q(x) ≥ N_q(ρ)` with equality iff the capacities hold, and then `R x = R ρ` |

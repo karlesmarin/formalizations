@@ -6,18 +6,21 @@ Authors: Carles Marín, Claude (AI assistant)
 module
 
 public import Formalizations.MeasureTheory.Torricelli
+public import Formalizations.MeasureTheory.PappusGuldin
 
 /-!
 # Reusable layer: measure theory
 
-A stable name for Torricelli's trumpet (Gabriel's horn). The theorem is proved by the two archive
-theorems it re-exposes (no proof is copied).
+Stable names for Torricelli's trumpet (Gabriel's horn) and the Pappus–Guldin volume formula. Each
+theorem is proved by the archive theorems it re-exposes (no proof is copied).
 
 ## Main results
 
 * `Formalizations.Reusable.torricelli_trumpet`: the solid of revolution of `y = 1/x`, `x ≥ 1`, has
   Lebesgue volume `π`, while its plane section has infinite area (archive:
   `Torricelli.volume_trumpet`, `Torricelli.volume_section_eq_top`).
+* `Formalizations.Reusable.pappus_guldin_volume_revolution`: revolving a measurable plane region `R`
+  about an axis gives a solid of volume `2π ∫_R r` (archive: `PappusGuldin.volume_revolution`).
 -/
 
 @[expose] public section
@@ -42,5 +45,22 @@ theorem torricelli_trumpet :
         = ENNReal.ofReal Real.pi ∧
       volume {p : ℝ × ℝ | 1 ≤ p.1 ∧ |p.2| ≤ 1 / p.1} = ⊤ :=
   ⟨Torricelli.volume_trumpet, Torricelli.volume_section_eq_top⟩
+
+/-- **Pappus–Guldin theorem (volume).** Revolving a measurable plane region `R` (coordinates
+`(r, z)`) about the `z`-axis gives the solid `{(u, v, z) : (√(u² + v²), z) ∈ R}` of `ℝ³`, whose
+Lebesgue volume is `2π ∫_R r`, i.e. the area of `R` times the length of the circle described by its
+centroid. Points of `R` with `r ≤ 0` contribute nothing to either side (`ENNReal.ofReal r = 0`), so
+no sign condition on `R` is needed.
+
+* Archive: `PappusGuldin.volume_revolution` (`Formalizations.MeasureTheory.PappusGuldin`, built on
+  Mathlib's polar coordinates and Tonelli); the module cites no paper DOI of ours.
+* Classical reference: P. Guldin, *Centrobaryca*, Vienna (1635–1641); Pappus of Alexandria,
+  *Collection*, Book VII.
+* Example: a region contained in the half-plane `r ≤ 0` gives a solid of volume `0` (it meets only
+  the axis `u = v = 0`). -/
+theorem pappus_guldin_volume_revolution (R : Set (ℝ × ℝ)) (hR : MeasurableSet R) :
+    volume {q : (ℝ × ℝ) × ℝ | (Real.sqrt (q.1.1 ^ 2 + q.1.2 ^ 2), q.2) ∈ R}
+      = ENNReal.ofReal (2 * Real.pi) * ∫⁻ p in R, ENNReal.ofReal p.1 :=
+  PappusGuldin.volume_revolution R hR
 
 end Formalizations.Reusable

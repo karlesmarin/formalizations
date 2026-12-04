@@ -19,6 +19,7 @@ public import Formalizations.Physics.QuantumMechanics.SpeedLimit.ZielinskiZych
 public import Formalizations.Physics.QuantumMechanics.SpeedLimit.GateEigenphases
 public import Formalizations.Physics.QuantumMechanics.SpeedLimit.MargolusLevitin
 public import Formalizations.Analysis.Polynomial.McMullin
+public import Formalizations.Analysis.SpecialFunctions.Trigonometric.FejerJackson
 
 /-!
 # Reusable layer: analysis
@@ -51,6 +52,8 @@ under the same name.
   `Formalizations.Reusable.Li₂_sq`: reflection, Landen and duplication for the real dilogarithm.
 * `Formalizations.Reusable.rogersL_fiveterm`: the five-term relation for the Rogers dilogarithm.
 * `Formalizations.Reusable.Li₂c_I`: the complex dilogarithm at the imaginary unit.
+* `Formalizations.Reusable.fejer_jackson_sum_pos`: the Fejér–Jackson inequality,
+  `Σ_{k=1}^{M} sin(kθ)/k > 0` on `(0, π)` (archive: `Dilog.fejerSum_pos`).
 -/
 
 @[expose] public section
@@ -302,5 +305,20 @@ theorem line_inter_iff (p : Polynomial ℝ) (hp : p.natDegree = 4) (a b : ℝ) (
       x = a ∨ x = b ∨ x = Real.goldenRatio * a - b / Real.goldenRatio ∨
         x = Real.goldenRatio * b - a / Real.goldenRatio :=
   McMullin.line_inter_iff p hp a b hab ha hb x
+
+/-- **The Fejér–Jackson inequality.** For every `M ≥ 1` and every `θ` with `0 < θ < π`, the partial
+sum `Σ_{k=1}^{M} sin(kθ)/k` (the archive's `Dilog.fejerSum M θ`, written
+`Σ_{k < M} sin((k + 1)θ)/(k + 1)`) is strictly positive.
+
+* Archive: `Dilog.fejerSum_pos`
+  (`Formalizations.Analysis.SpecialFunctions.Trigonometric.FejerJackson`, the classical
+  interior-minimum argument with the telescoped Dirichlet kernel); the module cites no paper DOI of
+  ours.
+* Classical reference: D. Jackson, *Über eine trigonometrische Summe*, Rend. Circ. Mat. Palermo 32
+  (1911) 257–262 (conjectured by L. Fejér, 1910).
+* Example: `sin 1 + sin 2 / 2 + sin 3 / 3 > 0` (`M = 3`, `θ = 1 < π`). -/
+theorem fejer_jackson_sum_pos :
+    ∀ M : ℕ, 1 ≤ M → ∀ {θ : ℝ}, 0 < θ → θ < Real.pi → 0 < Dilog.fejerSum M θ :=
+  Dilog.fejerSum_pos
 
 end Formalizations.Reusable

@@ -94,3 +94,26 @@ example : Nat.card {t : Fin 2 → Polynomial (ZMod 2) //
   simp only [ZMod.card, Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul,
     mul_one] at h
   simpa using h
+
+/-- Lamé: Euclid's algorithm on `(x, 8)` takes at most `5` steps for every `x` (`8` has one decimal
+digit). -/
+example (x : ℕ) : Lame.euclidSteps x 8 ≤ 5 := by
+  have h := (lame_fib_euclidSteps_le x 8 (by norm_num)).2
+  have hd : (Nat.digits 10 8).length = 1 := by norm_num
+  omega
+
+/-- `Catalan(5) = 42 ≡ 2 (mod 5)`. -/
+example : (catalan 5 : ZMod 5) = 2 := by
+  have : Fact (Nat.Prime 5) := ⟨by norm_num⟩
+  exact catalan_prime_zmod 5
+
+/-- `D(5) = 44 ≡ −1 (mod 5)`. -/
+example : ((numDerangements 5 : ℤ) : ZMod 5) = -1 := by
+  have : Fact (Nat.Prime 5) := ⟨by norm_num⟩
+  exact numDerangements_prime_zmod 5
+
+/-- If `7` is a gap of `⟨A⟩` and there are finitely many gaps, the genus is at least `4`. -/
+example (A : Set ℕ) (hfin : (P3a.gaps A).Finite) (h7 : 7 ∉ AddSubmonoid.closure A) :
+    4 ≤ P3a.genus A := by
+  have h := gap_le_two_mul_genus_sub_one A hfin h7
+  omega

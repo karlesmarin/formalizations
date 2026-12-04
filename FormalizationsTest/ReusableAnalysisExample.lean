@@ -174,3 +174,10 @@ example {p E : ℕ → ℝ} {Ebar τ : ℝ} (hp : ∀ n, 0 ≤ p n) (hτ : 0 ≤
     (horth : HasSum (fun n => (p n : ℂ) * Complex.exp ((-(E n * τ) : ℝ) * Complex.I)) 0) :
     1 ≤ τ := by
   simpa only [Real.sqrt_one, one_mul] using mandelstam_tamm_weak hp hτ hsum hdev hvar horth
+
+/-- The Fejér–Jackson inequality for `M = 3` at `θ = 1`: `sin 1 + sin 2 / 2 + sin 3 / 3 > 0`. -/
+example : 0 < Real.sin 1 + Real.sin 2 / 2 + Real.sin 3 / 3 := by
+  have h := fejer_jackson_sum_pos 3 (by norm_num) (θ := 1) one_pos (by linarith [Real.pi_gt_three])
+  simp only [Dilog.fejerSum, Finset.sum_range_succ, Finset.sum_range_zero] at h
+  norm_num at h
+  linarith

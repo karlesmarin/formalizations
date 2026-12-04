@@ -236,7 +236,7 @@ theorem chebyshev_S_docagne (R : Type*) [CommRing R] (p q : ℤ) :
       - Polynomial.Chebyshev.S R (p - q - 1) :=
   Orbit.S_docagne R p q
 
-/-- **Virtual-root count, derivative lower bound.** On a bracketing interval `lo ≤ hi`,
+/-- **Virtual-root count, derivative lower bound.** For `lo ≤ hi` and every real polynomial `p`,
 the number of virtual roots of `p'` strictly above `x` is at most the number for `p`.
 Together with `virtualRoots_count_le_derivative_add_one`, this makes one recursive
 root-counting step change the count by either zero or one.
@@ -274,7 +274,8 @@ theorem isolation_roots_complete {p : Polynomial ℝ} {d : ℕ}
       p.roots.toFinset = Finset.univ.image r ∧ p.roots.Nodup :=
   IsolationCount.isolation_roots hd hdeg a b hint hord
 
-/-- Count distinct roots above a threshold outside every isolating interval. -/
+/-- Count the distinct roots above a threshold `q` that is not in the interior of any isolating
+interval (`q ≤ a i ∨ b i ≤ q`; endpoints allowed). -/
 theorem isolation_count_above {p : Polynomial ℝ} {d : ℕ}
     (hd : 0 < d) (hdeg : p.natDegree = d) (a b : Fin d → ℝ)
     (hint : ∀ i, IsolationCount.IsoOK p (a i) (b i))
@@ -294,7 +295,8 @@ theorem isolation_count_above_mult {p : Polynomial ℝ} {d : ℕ}
       (Finset.univ.filter (fun i : Fin d => q < b i)).card :=
   IsolationCount.isolation_count_above_mult hd hdeg a b hint hord q hq
 
-/-- Count roots above a threshold from only adjacent-interval separation checks. -/
+/-- Count the distinct roots above a threshold `q` that is not in the interior of any isolating
+interval (endpoints allowed), from only adjacent-interval separation checks. -/
 theorem isolation_count_above_neighbors {p : Polynomial ℝ} {n : ℕ}
     (hdeg : p.natDegree = n + 1) (a b : Fin (n + 1) → ℝ)
     (hint : ∀ i, IsolationCount.IsoOK p (a i) (b i))

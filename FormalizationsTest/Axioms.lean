@@ -2902,3 +2902,21 @@ import Formalizations
 #print axioms Formalizations.Reusable.card_coprime_tuples
 #print axioms Formalizations.Reusable.line_inter_iff
 #print axioms Formalizations.Reusable.mandelstam_tamm_weak
+
+#print axioms Formalizations.Reusable.kemeny_exists_const
+#print axioms Formalizations.Reusable.lame_fib_euclidSteps_le
+#print axioms Formalizations.Reusable.pappus_guldin_volume_revolution
+#print axioms Formalizations.Reusable.fejer_jackson_sum_pos
+#print axioms Formalizations.Reusable.tripartite_exists_triangle_of_mul_add
+#print axioms Formalizations.Reusable.ibis_tfae
+#print axioms Formalizations.Reusable.chan_exists_blue
+#print axioms Formalizations.Reusable.neumann_separation_lemma
+#print axioms Formalizations.Reusable.hexachord_icv_compl
+#print axioms Formalizations.Reusable.wielandt_centralizing_fixedPoint_eq_one
+#print axioms Formalizations.Reusable.collatz_wielandt_abs_le
+#print axioms Formalizations.Reusable.catalan_prime_zmod
+#print axioms Formalizations.Reusable.numDerangements_prime_zmod
+#print axioms Formalizations.Reusable.gap_le_two_mul_genus_sub_one
+#print axioms Formalizations.Reusable.bailey_quasiComplete_iff
+#print axioms Formalizations.Reusable.local_maxima_sum_card_windowMax
+#print axioms Formalizations.Reusable.esymm_geometric_eq_gaussBinom

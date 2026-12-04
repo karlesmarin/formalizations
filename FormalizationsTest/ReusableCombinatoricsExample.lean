@@ -176,3 +176,40 @@ example (G : SimpleGraph (Fin 3)) [DecidableRel G.Adj]
   have h := sum_ceil_le_two_mul_card_edges 3 G hG
   have hs : ∑ k ∈ Finset.Icc 1 3, (3 - 1 + k - 1) / k = 4 := by decide
   omega
+
+/-- Tripartite Turán: three edge densities above `2/3` force a triangle, since
+`(2/3)² + 2/3 = 10/9 > 1`. -/
+example {V : Type*} (G : SimpleGraph V) [DecidableRel G.Adj] [DecidableEq V] (A B C : Finset V)
+    (hA : A.Nonempty) (hB : B.Nonempty) (hC : C.Nonempty)
+    (dAB : 2 / 3 < TripartiteTuran.dens G A B) (dBC : 2 / 3 < TripartiteTuran.dens G B C)
+    (dAC : 2 / 3 < TripartiteTuran.dens G A C) :
+    ∃ a ∈ A, ∃ b ∈ B, ∃ c ∈ C, G.Adj a b ∧ G.Adj b c ∧ G.Adj a c :=
+  tripartite_exists_triangle_of_mul_add G A B C hA hB hC (by nlinarith) (by nlinarith) (by nlinarith)
+
+/-- The hexachord theorem: complementary hexachords of `ℤ₁₂` have the same interval class vector. -/
+example (S : Finset (ZMod 12)) (hS : S.card = 6) (i : ℕ) (h1 : 1 ≤ i) (h2 : 2 * i < 12) :
+    Hexachord.icv Sᶜ i = Hexachord.icv S i := by
+  have h := (hexachord_icv_compl S).1 i h1 h2
+  rw [hS] at h
+  push_cast at h
+  omega
+
+/-- Bailey: if the Cayley table of the orderings `a` and `b` is quasi-complete, then `b` is a
+terrace. -/
+example {G : Type*} [Group G] [Fintype G] (a b : Fin (Fintype.card G) ≃ G)
+    (h : Bailey.IsQuasiComplete (fun i j => a i * b j)) : Bailey.IsTerrace b :=
+  ((bailey_quasiComplete_iff a b).1 h).2
+
+/-- For `n = 3` and `k = 2` the six permutations of `Fin 3` have `10` local maxima in total. -/
+example : ∑ σ : Equiv.Perm (Fin 3),
+    ((Finset.range (3 - 2 + 1)).image (LocalMaxima.windowMax σ 2)).card = 10 := by
+  have h := local_maxima_sum_card_windowMax 3 2 (by norm_num) (by norm_num)
+  have hf : Nat.factorial 3 = 6 := rfl
+  rw [hf] at h
+  omega
+
+/-- `e₂(1, X, X²) = X · (1 + X + X²)`: the Gaussian binomial `[3 2]_X` is `1 + X + X²`. -/
+example : ((Multiset.range 3).map fun i => (Polynomial.X : Polynomial ℤ) ^ i).esymm 2 =
+    Polynomial.X * (1 + Polynomial.X + Polynomial.X ^ 2) := by
+  rw [esymm_geometric_eq_gaussBinom]
+  simp [GaussBinom.gaussBinom]

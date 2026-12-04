@@ -121,3 +121,24 @@ example (M : Matrix (Fin 2) (Fin 2) ℤ) :
       ((M.submatrix (Subtype.val : {j // j ≠ (0 : Fin 2)} → Fin 2)
         (Subtype.val : {j // j ≠ (0 : Fin 2)} → Fin 2)).charpolyRev : ℤ⟦X⟧) :=
   Formalizations.Reusable.resolventSeries_diag_mul_coe_charpolyRev M 0
+
+/-- Kemeny's constant for the two-state chain that always switches (`P = [[0, 1], [1, 0]]`,
+`π = (1/2, 1/2)`, hitting times `m 0 1 = m 1 0 = 1`): `Σ_t π t · m s t` does not depend on `s`. -/
+example : ∃ K : ℝ, ∀ s : Fin 2,
+    ∑ t, ![(1 : ℝ) / 2, 1 / 2] t * (!![0, 1; 1, 0] : Matrix (Fin 2) (Fin 2) ℝ) s t = K :=
+  kemeny_exists_const !![0, 1; 1, 0]
+    (by intro s k; fin_cases s <;> fin_cases k <;> simp)
+    (by intro s; fin_cases s <;> simp [Fin.sum_univ_two])
+    ![1 / 2, 1 / 2]
+    (by intro k; fin_cases k <;> simp [Fin.sum_univ_two])
+    (by norm_num [Fin.sum_univ_two])
+    !![0, 1; 1, 0]
+    (by intro t; fin_cases t <;> simp)
+    (by intro s t hst; fin_cases s <;> fin_cases t <;> simp [Fin.sum_univ_two] at hst ⊢)
+
+/-- Every real eigenvalue of `[[0, 1], [1, 0]]` has absolute value at most `1` (Collatz–Wielandt
+with `w = (1, 1)` and `B = 1`). -/
+example (μ : ℝ) (hμ : (!![0, 1; 1, 0] : Matrix (Fin 2) (Fin 2) ℝ).charpoly.IsRoot μ) : |μ| ≤ 1 :=
+  collatz_wielandt_abs_le _ (fun _ => 1) 1 (fun _ => one_pos)
+    (by intro i j; fin_cases i <;> fin_cases j <;> simp)
+    (by intro i; fin_cases i <;> simp [Fin.sum_univ_two]) μ hμ

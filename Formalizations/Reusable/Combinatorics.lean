@@ -23,6 +23,11 @@ public import Formalizations.Combinatorics.SimpleGraph.Ihara.GodsilMoment
 public import Formalizations.Combinatorics.SimpleGraph.Ihara.GapWindow
 public import Formalizations.Combinatorics.SimpleGraph.MatchingPolynomial.TwoLift
 public import Formalizations.Combinatorics.SimpleGraph.Panarboreal
+public import Formalizations.Combinatorics.SimpleGraph.TripartiteTuran
+public import Formalizations.MusicTheory.GeneralisedHexachord
+public import Formalizations.Combinatorics.LatinSquare.Terrace
+public import Formalizations.Combinatorics.Enumerative.LocalMaxima
+public import Formalizations.RingTheory.Polynomial.GaussianBinomial
 
 /-!
 # Reusable layer: combinatorics and number theory
@@ -73,6 +78,17 @@ for Kirchhoff's matrix-tree theorem. Each theorem is proved by the archive theor
   `Finset.card_biUnion_inter_eq_card_inter`).
 * `Formalizations.Reusable.bondy_exists_erase_injOn`: Bondy's theorem on induced subsets (archive:
   `Bondy.exists_erase_injOn`).
+* `Formalizations.Reusable.tripartite_exists_triangle_of_mul_add`: the tripartite Turán theorem of
+  Bondy–Shen–Thomassé–Thomassen, densities with `αβ + γ > 1` (and cyclically) force a triangle
+  (archive: `TripartiteTuran.exists_triangle_of_mul_add`).
+* `Formalizations.Reusable.hexachord_icv_compl`: the generalised hexachord theorem over `ℤ_n`, with
+  signs and for every `n` (archive: `Hexachord.icv_compl`).
+* `Formalizations.Reusable.bailey_quasiComplete_iff`: Bailey's theorem, a Cayley table is a
+  quasi-complete Latin square iff the two orderings are terraces (archive: `Bailey.quasiComplete_iff`).
+* `Formalizations.Reusable.local_maxima_sum_card_windowMax`: the number of `k`-local maxima of a random
+  permutation of `n` has mean `(2n − k + 1)/(k + 1)` (archive: `LocalMaxima.sum_card_windowMax`).
+* `Formalizations.Reusable.esymm_geometric_eq_gaussBinom`: `e_k(1, X, …, X^{n−1}) = X^{k(k−1)/2} [n k]_X`
+  (archive: `GaussBinom.esymm_geometric`).
 -/
 
 @[expose] public section
@@ -185,7 +201,9 @@ bridge of the Marcus–Spielman–Srivastava interlacing-families method.
   paper DOI of ours.
 * Classical reference: C. D. Godsil, I. Gutman, *On the matching polynomial of a graph*, Algebraic
   Methods in Graph Theory (1981) 241–249.
-* Example: for one edge the two signings give `X² − 1` twice, and `μ(K₂) = X² − 1`. -/
+* Example: for one edge (`V = Fin 2`, `G = ⊤`) the signings are all maps `Sym2 V → Bool`, loops
+  included: `Sym2 (Fin 2)` has three elements, so there are `8` signings; each gives the
+  characteristic polynomial `X² − 1`, the sum is `8 • (X² − 1)`, and `μ(K₂) = X² − 1`. -/
 theorem godsil_gutman {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V)
     [DecidableRel G.Adj] :
     (∑ cfg : Sym2 V → Bool, (G.signingMatrix cfg).charpoly)
@@ -482,5 +500,97 @@ theorem sum_ceil_le_two_mul_card_edges (n : ℕ) (G : SimpleGraph (Fin n)) [Deci
       ∃ e : Fin n ↪ Fin n, ∀ u v, T.Adj u v → G.Adj (e u) (e v)) :
     ∑ k ∈ Finset.Icc 1 n, (n - 1 + k - 1) / k ≤ 2 * G.edgeFinset.card :=
   Panarboreal.sum_ceil_le_two_mul_card_edges n G hG
+
+/-- **A tripartite Turán theorem (Bondy–Shen–Thomassé–Thomassen), strong form.** Let `A`, `B`, `C`
+be nonempty finite vertex sets of a graph `G` (not necessarily disjoint) with edge densities
+`α = d(A, B)`, `β = d(B, C)`, `γ = d(A, C)`, where `d(X, Y) = #{(x, y) ∈ X × Y : x ~ y}/(|X| |Y|)`
+(`TripartiteTuran.dens`). If `αβ + γ > 1`, `βγ + α > 1` and `γα + β > 1`, there is a triangle with one
+vertex in each set. In particular three densities above `1/φ` suffice, since `(1/φ)² + 1/φ = 1`, and
+`1/φ` is optimal (archive: `TripartiteTuran.exists_triangle`).
+
+* Archive: `TripartiteTuran.exists_triangle_of_mul_add`
+  (`Formalizations.Combinatorics.SimpleGraph.TripartiteTuran`); the module cites no paper DOI of
+  ours.
+* Classical reference: J. A. Bondy, J. Shen, S. Thomassé, C. Thomassen, *Density conditions for
+  triangles in multipartite graphs*, Combinatorica 26 (2006) 121–131, Theorem 3.
+* Example: three densities above `2/3` force a triangle, since `(2/3)² + 2/3 = 10/9 > 1`. -/
+theorem tripartite_exists_triangle_of_mul_add {V : Type*} (G : SimpleGraph V) [DecidableRel G.Adj]
+    [DecidableEq V] (A B C : Finset V) (hA : A.Nonempty) (hB : B.Nonempty) (hC : C.Nonempty)
+    (h1 : 1 < TripartiteTuran.dens G A B * TripartiteTuran.dens G B C + TripartiteTuran.dens G A C)
+    (h2 : 1 < TripartiteTuran.dens G B C * TripartiteTuran.dens G A C + TripartiteTuran.dens G A B)
+    (h3 : 1 < TripartiteTuran.dens G A C * TripartiteTuran.dens G A B + TripartiteTuran.dens G B C) :
+    ∃ a ∈ A, ∃ b ∈ B, ∃ c ∈ C, G.Adj a b ∧ G.Adj b c ∧ G.Adj a c :=
+  TripartiteTuran.exists_triangle_of_mul_add A B C hA hB hC h1 h2 h3
+
+/-- **The generalised hexachord theorem (Babbitt, Lewin), with signs and for every `n`.** For
+`S ⊆ ℤ_n` with complement `Sᶜ`, let `icv S i` be the `i`-th entry of the interval class vector (the
+number of pairs `a < b` in `S`, by value in `{0, …, n − 1}`, at cyclic distance `i`). Then for
+`1 ≤ i` with `2i < n`, `icv Sᶜ i = icv S i + (n − 2|S|)`, and at the tritone `2i = n`,
+`icv Sᶜ i = icv S i + (i − |S|)` (in `ℤ`). For `n = 12` and `|S| = 6` this is the hexachord theorem:
+complementary hexachords have the same interval content.
+
+* Archive: `Hexachord.icv_compl` (`Formalizations.MusicTheory.GeneralisedHexachord`; the companion
+  `Hexachord.card_inter_image_add` is Babbitt's common-tone theorem); the module cites no paper DOI
+  of ours.
+* Classical reference: M. Babbitt and D. Lewin (1950s); R. Whitty, Theorem of the Day, «The
+  Generalised Hexachord Theorem»; E. Amiot, *A Fourier-proof of the hexachord theorem* (2006).
+* Example: for `n = 12` and `|S| = 6`, `icv Sᶜ i = icv S i` for `1 ≤ i ≤ 5`. -/
+theorem hexachord_icv_compl {n : ℕ} [NeZero n] (S : Finset (ZMod n)) :
+    (∀ i : ℕ, 1 ≤ i → 2 * i < n →
+      (Hexachord.icv Sᶜ i : ℤ) = Hexachord.icv S i + (n - 2 * S.card)) ∧
+    (∀ i : ℕ, 1 ≤ i → 2 * i = n →
+      (Hexachord.icv Sᶜ i : ℤ) = Hexachord.icv S i + (i - S.card)) :=
+  Hexachord.icv_compl S
+
+/-- **Bailey's theorem on quasi-complete Latin squares.** Let `G` be a finite group and
+`a b : Fin |G| ≃ G` two orderings of it. The Cayley table `L i j = a i * b j` is quasi-complete
+(every unordered pair of distinct symbols is adjacent exactly twice horizontally and exactly twice
+vertically, `Bailey.IsQuasiComplete`) if and only if `i ↦ (a i)⁻¹` and `b` are terraces: for every
+`g ≠ 1`, `g` and `g⁻¹` together occur exactly twice among the successive quotients `s_k⁻¹ s_{k+1}`
+(`Bailey.IsTerrace`).
+
+* Archive: `Bailey.quasiComplete_iff` (`Formalizations.Combinatorics.LatinSquare.Terrace`); the module
+  cites no paper DOI of ours.
+* Classical reference: R. A. Bailey, *Quasi-complete Latin squares: construction and randomization*,
+  J. Roy. Statist. Soc. Ser. B 46 (1984) 323–334; R. Whitty, Theorem of the Day, «Bailey's Theorem on
+  Latin Squares».
+* Example: if the Cayley table of `a` and `b` is quasi-complete, then `b` is a terrace. -/
+theorem bailey_quasiComplete_iff {G : Type*} [Group G] [Fintype G] (a b : Fin (Fintype.card G) ≃ G) :
+    Bailey.IsQuasiComplete (fun i j => a i * b j) ↔
+      Bailey.IsTerrace (a.trans (Equiv.inv G)) ∧ Bailey.IsTerrace b :=
+  Bailey.quasiComplete_iff a b
+
+/-- **The mean number of `k`-local maxima of a random permutation (Austin–Fagen–Lehrer–Penney).**
+For `1 ≤ k ≤ n` and a permutation `σ` of `Fin n`, the `k`-local maxima are the distinct values among
+the maxima `LocalMaxima.windowMax σ k i` of the windows `[i, i + k)`, `0 ≤ i ≤ n − k`. Summed over the
+`n!` permutations, `(k + 1) · Σ_σ #(k-local maxima) = n! (2n − k + 1)`: the mean is
+`(2n − k + 1)/(k + 1)`.
+
+* Archive: `LocalMaxima.sum_card_windowMax` (`Formalizations.Combinatorics.Enumerative.LocalMaxima`);
+  the module cites no paper DOI of ours.
+* Classical reference: T. L. Austin, R. E. Fagen, T. A. Lehrer, W. F. Penney, *The distribution of
+  the number of locally maximal elements in a random sample*, Ann. Math. Statist. 28 (1957);
+  R. Whitty, Theorem of the Day, «Distribution of local maxima in random samples».
+* Example: for `n = 3` and `k = 2` the six permutations have `10` local maxima in total (mean `5/3`). -/
+theorem local_maxima_sum_card_windowMax (n k : ℕ) (hk : 1 ≤ k) (hkn : k ≤ n) :
+    (k + 1) * ∑ σ : Equiv.Perm (Fin n),
+        ((Finset.range (n - k + 1)).image (LocalMaxima.windowMax σ k)).card =
+      n.factorial * (2 * n - k + 1) :=
+  LocalMaxima.sum_card_windowMax n k hk hkn
+
+/-- **Elementary symmetric functions of a geometric progression.** In `ℤ[X]`,
+`e_k(1, X, …, X^{n−1}) = X^{k(k−1)/2} [n k]_X`, where `[n k]_X` is the Gaussian binomial coefficient
+(`GaussBinom.gaussBinom`, defined by the `q`-Pascal rule `[n+1, k+1] = [n, k] + X^{k+1} [n, k+1]`).
+
+* Archive: `GaussBinom.esymm_geometric` (`Formalizations.RingTheory.Polynomial.GaussianBinomial`).
+* Paper: C. Marín, *The ring of character values depends only on the segment: SU(n), Sp(2m) and GL(n)
+  at a torsion element*, Zenodo (2026), doi:10.5281/zenodo.22847477, Lemma 2.1.
+* Classical reference: the `q`-binomial theorem; see G. E. Andrews, *The Theory of Partitions*,
+  Addison-Wesley (1976), Chapter 3.
+* Example: `e₂(1, X, X²) = X + X² + X³ = X · (1 + X + X²)`, with `[3 2]_X = 1 + X + X²`. -/
+theorem esymm_geometric_eq_gaussBinom (n k : ℕ) :
+    ((Multiset.range n).map fun i => (Polynomial.X : Polynomial ℤ) ^ i).esymm k =
+      Polynomial.X ^ (k * (k - 1) / 2) * GaussBinom.gaussBinom n k :=
+  GaussBinom.esymm_geometric n k
 
 end Formalizations.Reusable
