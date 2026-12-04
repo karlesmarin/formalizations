@@ -13,7 +13,9 @@ public import Mathlib.Tactic.Ring
 # The elementary symmetric functions of a geometric progression
 
 The Gaussian binomial coefficient `[n k]_X` (by the `q`-Pascal rule) and the identity
-`e_k(1, X, …, X^{n−1}) = X^{k(k−1)/2} [n k]_X` (Lemma 2.1 of «A segment of the character ring»): induction on `n`,
+`e_k(1, X, …, X^{n−1}) = X^{k(k−1)/2} [n k]_X` (Lemma 2.1 of C. Marín, *The ring of character
+values depends only on the segment: SU(n), Sp(2m) and GL(n) at a torsion element*,
+doi:10.5281/zenodo.22847477): induction on `n`,
 splitting `{1, X, …, X^n} = {1} ∪ X·{1, …, X^{n−1}}` and using `e_{k+1}(a, s) = e_{k+1}(s) + a e_k(s)` and
 `e_k(c·s) = c^k e_k(s)`.
 
@@ -29,7 +31,7 @@ splitting `{1, X, …, X^n} = {1} ∪ X·{1, …, X^{n−1}}` and using `e_{k+1}
 ## References
 
 * C. Marín, *The ring of character values depends only on the segment: SU(n), Sp(2m) and GL(n)
-  at a torsion element*, Zenodo (2026), doi:10.5281/zenodo.22847477, Lemma `lem:gauss`.
+  at a torsion element*, Zenodo (2026), doi:10.5281/zenodo.22847477, Lemma 2.1.
 -/
 
 @[expose] public section
@@ -78,8 +80,9 @@ theorem esymm_range_zero (k : ℕ) :
     ((Multiset.range 0).map fun i => (X : ℤ[X]) ^ i).esymm k = X ^ (k * (k - 1) / 2) * gaussBinom 0 k := by
   cases k <;> simp [Multiset.esymm, gaussBinom, Multiset.powersetCard_zero_right]
 
-/-- Lemma 2.1 of character-ring-segment: the `k`-th elementary symmetric function of `1, X, …, X^{n−1}` is
-`X^{k(k−1)/2} [n k]_X`. -/
+/-- Lemma 2.1 of C. Marín, *The ring of character values depends only on the segment: SU(n),
+Sp(2m) and GL(n) at a torsion element*, doi:10.5281/zenodo.22847477: the `k`-th elementary
+symmetric function of `1, X, …, X^{n−1}` is `X^{k(k−1)/2} [n k]_X`. -/
 theorem esymm_geometric (n k : ℕ) :
     ((Multiset.range n).map fun i => (X : ℤ[X]) ^ i).esymm k = X ^ (k * (k - 1) / 2) * gaussBinom n k := by
   induction n generalizing k with

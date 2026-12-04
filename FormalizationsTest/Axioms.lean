@@ -2915,7 +2915,6 @@ import Formalizations
 #print axioms Formalizations.Reusable.wielandt_centralizing_fixedPoint_eq_one
 #print axioms Formalizations.Reusable.collatz_wielandt_abs_le
 #print axioms Formalizations.Reusable.catalan_prime_zmod
-#print axioms Formalizations.Reusable.numDerangements_prime_zmod
 #print axioms Formalizations.Reusable.gap_le_two_mul_genus_sub_one
 #print axioms Formalizations.Reusable.bailey_quasiComplete_iff
 #print axioms Formalizations.Reusable.local_maxima_sum_card_windowMax

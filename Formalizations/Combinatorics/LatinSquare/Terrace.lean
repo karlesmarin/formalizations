@@ -41,18 +41,18 @@ namespace Bailey
 
 variable {G : Type*} [Group G] [Fintype G]
 
-/-- Número de posiciones `k` (con `k + 1 < |G|`) cuya diferencia sucesiva `s k⁻¹ * s (k+1)` es `g`. -/
+/-- Number of positions `k` (with `k + 1 < |G|`) whose successive quotient `s k⁻¹ * s (k+1)` is `g`. -/
 noncomputable def diffCount (s : Fin (Fintype.card G) ≃ G) (g : G) : ℕ :=
   (Finset.univ.filter fun k : Fin (Fintype.card G) =>
     ∃ h : (k : ℕ) + 1 < Fintype.card G, (s k)⁻¹ * s ⟨k + 1, h⟩ = g).card
 
-/-- Terraza: para todo `g ≠ 1`, `g` y `g⁻¹` aparecen, juntos, exactamente dos veces entre las diferencias
-sucesivas (una involución aparece, pues, una sola vez). -/
+/-- Terrace: for every `g ≠ 1`, `g` and `g⁻¹` together occur exactly twice among the successive
+quotients (so an involution occurs once). -/
 def IsTerrace (s : Fin (Fintype.card G) ≃ G) : Prop :=
   ∀ g : G, g ≠ 1 → diffCount s g + diffCount s g⁻¹ = 2
 
-/-- Cuadrado casi completo: cada par no ordenado `{x, y}` de símbolos distintos aparece exactamente dos veces
-como vecinos horizontales y exactamente dos veces como vecinos verticales. -/
+/-- Quasi-complete square: every unordered pair `{x, y}` of distinct symbols occurs exactly twice as
+horizontal neighbours and exactly twice as vertical neighbours. -/
 def IsQuasiComplete (L : Fin (Fintype.card G) → Fin (Fintype.card G) → G) : Prop :=
   ∀ x y : G, x ≠ y →
     (Finset.univ.filter fun p : Fin (Fintype.card G) × Fin (Fintype.card G) =>

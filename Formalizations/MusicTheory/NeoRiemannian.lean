@@ -183,7 +183,7 @@ end PLR
 
 The headline. Two layers:
 
-* **Abstract.** For *any* faithful transitive `MulAction G α`, the
+* **Abstract.** For *any* transitive `MulAction G α` (faithful or not), the
   centralizer of the image of `G` in `Equiv.Perm α` is **semiregular**: a centralizing permutation
   with a fixed point is the identity (`centralizing_fixedPoint_eq_one`). Consequently, evaluation at
   any base point embeds the centralizer into `α`, so `|centralizer| ≤ |α|` (`card_Cgrp_le` for the
@@ -206,7 +206,7 @@ namespace Duality
 
 open MulAction
 
-/-- **Wielandt, regular case (abstract, reusable).** In a faithful *transitive* `G`-action, any
+/-- **Wielandt, regular case (abstract, reusable).** In a *transitive* `G`-action (faithful or not), any
 permutation `σ` commuting with the whole image of `G` and fixing one point is the identity — the
 centralizer of a transitive group is semiregular. -/
 theorem centralizing_fixedPoint_eq_one

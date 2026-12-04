@@ -107,11 +107,6 @@ example : (catalan 5 : ZMod 5) = 2 := by
   have : Fact (Nat.Prime 5) := ⟨by norm_num⟩
   exact catalan_prime_zmod 5
 
-/-- `D(5) = 44 ≡ −1 (mod 5)`. -/
-example : ((numDerangements 5 : ℤ) : ZMod 5) = -1 := by
-  have : Fact (Nat.Prime 5) := ⟨by norm_num⟩
-  exact numDerangements_prime_zmod 5
-
 /-- If `7` is a gap of `⟨A⟩` and there are finitely many gaps, the genus is at least `4`. -/
 example (A : Set ℕ) (hfin : (P3a.gaps A).Finite) (h7 : 7 ∉ AddSubmonoid.closure A) :
     4 ≤ P3a.genus A := by

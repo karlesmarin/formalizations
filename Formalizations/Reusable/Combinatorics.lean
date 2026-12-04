@@ -505,8 +505,9 @@ theorem sum_ceil_le_two_mul_card_edges (n : ℕ) (G : SimpleGraph (Fin n)) [Deci
 be nonempty finite vertex sets of a graph `G` (not necessarily disjoint) with edge densities
 `α = d(A, B)`, `β = d(B, C)`, `γ = d(A, C)`, where `d(X, Y) = #{(x, y) ∈ X × Y : x ~ y}/(|X| |Y|)`
 (`TripartiteTuran.dens`). If `αβ + γ > 1`, `βγ + α > 1` and `γα + β > 1`, there is a triangle with one
-vertex in each set. In particular three densities above `1/φ` suffice, since `(1/φ)² + 1/φ = 1`, and
-`1/φ` is optimal (archive: `TripartiteTuran.exists_triangle`).
+vertex in each set. In particular three densities above `1/φ` suffice (archive:
+`TripartiteTuran.exists_triangle`), since `(1/φ)² + 1/φ = 1`; that `1/φ` cannot be lowered is the
+Bondy–Shen–Thomassé–Thomassen construction, not formalized here.
 
 * Archive: `TripartiteTuran.exists_triangle_of_mul_add`
   (`Formalizations.Combinatorics.SimpleGraph.TripartiteTuran`); the module cites no paper DOI of
@@ -534,7 +535,7 @@ complementary hexachords have the same interval content.
   of ours.
 * Classical reference: M. Babbitt and D. Lewin (1950s); R. Whitty, Theorem of the Day, «The
   Generalised Hexachord Theorem»; E. Amiot, *A Fourier-proof of the hexachord theorem* (2006).
-* Example: for `n = 12` and `|S| = 6`, `icv Sᶜ i = icv S i` for `1 ≤ i ≤ 5`. -/
+* Example: for `n = 12` and `|S| = 6`, `icv Sᶜ i = icv S i` for `1 ≤ i ≤ 6`. -/
 theorem hexachord_icv_compl {n : ℕ} [NeZero n] (S : Finset (ZMod n)) :
     (∀ i : ℕ, 1 ≤ i → 2 * i < n →
       (Hexachord.icv Sᶜ i : ℤ) = Hexachord.icv S i + (n - 2 * S.card)) ∧
