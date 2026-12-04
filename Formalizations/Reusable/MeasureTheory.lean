@@ -32,7 +32,8 @@ namespace Formalizations.Reusable
 /-- **Torricelli's trumpet** (Gabriel's horn). The solid `{(u, v, t) : t ≥ 1, √(u² + v²) ≤ 1/t}`
 in `ℝ³` (the revolution of `y = 1/x`, `x ≥ 1`, about the axis) has Lebesgue volume `π`, while its
 plane section `{(x, y) : x ≥ 1, |y| ≤ 1/x}` has infinite area. (The archive also proves that the
-surface integrand is not integrable, i.e. the infinite surface area.)
+surface-area integrand `(1/x) √(1 + 1/x⁴)` (up to the factor `2π`) is not integrable on
+`[1, ∞)`; the surface itself is not treated as a measure.)
 
 * Archive: `Torricelli.volume_trumpet` and `Torricelli.volume_section_eq_top`
   (`Formalizations.MeasureTheory.Torricelli`, on the archive's Pappus–Guldin

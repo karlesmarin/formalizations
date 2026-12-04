@@ -127,7 +127,7 @@ distinct real roots of `p` in `(a, b]`. Sign variations are Mathlib's `List.sign
   properties of the chain; this is the theorem it is defined for.
 * Classical reference: C. Sturm (1829); S. Basu, R. Pollack, M.-F. Roy, *Algorithms in Real
   Algebraic Geometry*, ch. 2.
-* Example: for `p = X² − 2` on `[0, 2]`, the theorem counts the single root `√2`. -/
+* Example: for `p = X² − 2` on `(0, 2]`, the theorem counts the single root `√2`. -/
 theorem sturm_signVariations_sub_eq_card_roots (p : Polynomial ℝ) (hp : Squarefree p) {a b : ℝ}
     (hab : a < b) (ha : p.eval a ≠ 0) (hb : p.eval b ≠ 0) :
     ((Polynomial.sturmSeq p (derivative p)).map (fun q => q.eval a)).signVariations -

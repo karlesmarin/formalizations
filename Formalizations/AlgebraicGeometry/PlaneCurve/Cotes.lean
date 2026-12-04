@@ -19,7 +19,8 @@ public import Mathlib.Tactic.Ring
 Let `f(x, y) = 0` be a plane algebraic curve, `p` a point not on it, and `L = {p + t v}` a line
 through `p` meeting the curve in `d` real points `p + tᵢ v`, i.e. `g(t) = f(p + t v)` splits with
 roots `tᵢ`. The harmonic-mean point `p + t* v`, `d / t* = Σ 1/tᵢ`, lies on the line
-`∇f(p) · (x - p) = -d f(p)` (the polar of `p`), which does not depend on `L` (Cotes, 1722). The
+`∇f(p) · (x - p) = -d f(p)`; when the direction of `L` is not asymptotic (`deg g = deg f`) this is
+the polar of `p`, which does not depend on `L` (Cotes, 1722). The
 proof computes `g(0) = f(p)` and `g'(0) = ∇f(p) · v` by induction on `f`, and `Σ 1/tᵢ = -g'(0)/g(0)`
 from Mathlib's logarithmic-derivative formula for split polynomials
 (`Splits.eval_derivative_div_eval_of_ne_zero`).

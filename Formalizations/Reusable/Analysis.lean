@@ -272,7 +272,8 @@ includes a possible global phase `ω`.
   (`Formalizations.Physics.QuantumMechanics.SpeedLimit.GateEigenphases`).
 * Classical reference: Mandelstam–Tamm type bound; the archive cites
   Nelson–Barnes, arXiv:2604.23031, equation (3), for this gate setting.
-* Example: apply the bound to an explicit two-eigenvector certificate. -/
+* Example: `H = diag(0, 2)` (width `2`, `c = 1`) run for time `π/2` gives `Z = diag(1, −1)`,
+  eigenphases `0, π`: the bound `π ≤ 2 · π/2` holds with equality. -/
 theorem gate_time_ge_eigenphase_gap {n : Type*} [Fintype n] [DecidableEq n]
     (Ω : ℝ) (steps : List (ℝ × ℝ × Matrix n n ℂ))
     (hτ : ∀ s ∈ steps, 0 ≤ s.1) (hH : ∀ s ∈ steps, s.2.2.IsHermitian)
