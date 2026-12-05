@@ -1,0 +1,13 @@
+chapter Formalizations
+
+session Z2M_Skeletons = HOL +
+  options [timeout = 1800]
+  theories
+    Z2M64_Combinatorics
+    Z2M_Skeletons
+
+(* Negative control (must FAIL): build with SESION=Z2M_Skeletons_Control *)
+session Z2M_Skeletons_Control in "control" = Z2M_Skeletons +
+  options [timeout = 600]
+  theories
+    Control

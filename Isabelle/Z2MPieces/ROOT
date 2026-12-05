@@ -1,0 +1,10 @@
+chapter Formalizations
+
+session Z2M54_Pieces = "HOL-Analysis" +
+  options [timeout = 900]
+  theories
+    Extreme_Not_Minimal
+    Three_By_Two_Four_Squares
+    Star_Forest_Orientation
+    Pencil_Rank_Drop
+    Pencil_Kernel_Form

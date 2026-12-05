@@ -1,0 +1,6 @@
+chapter Formalizations
+
+session Z2M54_Certificates = "HOL" +
+  options [timeout = 1800]
+  theories
+    Z2M54_Gram_Certificates

@@ -1,0 +1,13 @@
+chapter Formalizations
+
+session Z2M64_Corollary = "HOL-Analysis" +
+  options [timeout = 1800]
+  theories
+    Z2M64_Combinatorics
+    Z2M64_Corollary
+
+(* Negative control (must FAIL): build with SESION=Z2M64_Corollary_Control *)
+session Z2M64_Corollary_Control in "control" = Z2M64_Corollary +
+  options [timeout = 600]
+  theories
+    Control

@@ -1,0 +1,15 @@
+chapter Formalizations
+
+session Z2M54_Relations = "HOL-Analysis" +
+  options [timeout = 1800]
+  theories
+    SOS_Product_Relation
+    Relation_Bridge
+    Z2M54_Relations_Cert
+
+(* Negative control (must FAIL): build with SESION=Z2M54_Relations_Control; control/Control.thy is generated with
+   python generar_relaciones.py 1 control/Control.thy --tweak --control-session *)
+session Z2M54_Relations_Control in "control" = Z2M54_Relations +
+  options [timeout = 600]
+  theories
+    Control

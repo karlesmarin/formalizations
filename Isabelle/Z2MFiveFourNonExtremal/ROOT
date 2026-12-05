@@ -1,0 +1,23 @@
+chapter Formalizations
+
+session No_Extremal = "HOL-Analysis" +
+  options [timeout = 3000]
+  theories
+    Pencil_Rank_Drop
+    Pencil_Kernel_Form
+    SOS_Product_Relation
+    Pencil_Square_Reduction
+    Pencil_Square_Nat
+    Pencil_Square_Rat
+    No_Extremal_01
+    No_Extremal_02
+    No_Extremal_03
+    No_Extremal_04
+    No_Extremal_05
+    No_Extremal_06
+    No_Extremal_07
+    No_Extremal_08
+    No_Extremal_09
+    No_Extremal_10
+    No_Extremal_11
+    No_Extremal_12

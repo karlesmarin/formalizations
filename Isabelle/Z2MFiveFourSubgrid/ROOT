@@ -1,0 +1,7 @@
+chapter Formalizations
+
+session Subgrid_Reducible = "HOL" +
+  options [timeout = 1800]
+  theories
+    Subgrid_Reducible
+    Subgrid_Instances
