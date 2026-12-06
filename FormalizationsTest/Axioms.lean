@@ -2949,3 +2949,7 @@ import Formalizations
 #print axioms WeightedIsolatedPair.isolated_pair
 #print axioms Formalizations.Reusable.biquadratic_sos_iff_psd_gram
 #print axioms Formalizations.Reusable.posSemidef_rank_iff_of_proportional_columns
+#print axioms Z2MIdentities.M75_eight_squares
+#print axioms Z2MIdentities.M86_eight_squares
+#print axioms Z2MIdentities.weighted_star_two_by_two
+#print axioms Z2MIdentities.weights_three_to_two

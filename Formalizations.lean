@@ -97,6 +97,7 @@ public import Formalizations.Combinatorics.Zarankiewicz.Weighted.WeightedFixedPa
 public import Formalizations.Combinatorics.Zarankiewicz.Weighted.WeightedDescent
 public import Formalizations.Combinatorics.Zarankiewicz.Weighted.WeightedGramEntries
 public import Formalizations.Combinatorics.Zarankiewicz.Weighted.WeightedIsolatedPair
+public import Formalizations.Combinatorics.Zarankiewicz.Weighted.Z2MIdentities
 public import Formalizations.Combinatorics.Caballero.AngularPeaks
 public import Formalizations.Combinatorics.Caballero.AngularExact
 public import Formalizations.Combinatorics.Caballero.AngularPhaseFiber

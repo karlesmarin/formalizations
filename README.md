@@ -10,7 +10,7 @@ results.
 - ✅ No `sorry`, no `native_decide`, no new axioms (the only exceptions are the comparator challenges
   `FormalizationsTest/Comparator/Challenge*.lean`: they state the trusted statements with `sorry` by design, are not
   part of any build target, and `lake comparator` checks the solutions against them).
-  All 2940 main results depend only on the standard axioms
+  All 2944 main results depend only on the standard axioms
   (`propext`, `Classical.choice`, `Quot.sound`), checked by `scripts/check_axioms.sh` on every push (CI).
   The choice-free core of `SetTheory.Ordinal.Gentzen` depends on `propext` alone.
 - 🔬 Most files are the machine-checked core of a research note: the identities and finite certificates a paper
@@ -381,6 +381,7 @@ commitment; Lake does not enforce it.
 | | `WeightedDescent` 🆕 | Descent step: deleting complete squares from an irreducible (minimal-length) sum leaves an irreducible sum, in an abstract additive setting, for the note on weighted displays in the 5×4 second-order Zarankiewicz problem ([doi:10.5281/zenodo.24889243](https://doi.org/10.5281/zenodo.24889243)) |
 | | `WeightedGramEntries` 🆕 | Gram fibre of a biquadratic form: kernel = matrices with vanishing rectangle sums; fixed diagonal, row and column entries and rectangle sums; rows of unoccupied cells vanish in PSD Gram matrices; entries fixed by a missing corner, for the note on weighted displays in the 5×4 second-order Zarankiewicz problem ([doi:10.5281/zenodo.24889243](https://doi.org/10.5281/zenodo.24889243)) |
 | | `WeightedIsolatedPair` 🆕 | Fixed-pair lemma from the displayed form: for an isolated two-cell square `c (u + l v)²` not opposite corners of an occupied rectangle, every PSD Gram matrix has proportional columns and deleting `v` keeps PSD and rank, for the note on weighted displays in the 5×4 second-order Zarankiewicz problem ([doi:10.5281/zenodo.24889243](https://doi.org/10.5281/zenodo.24889243)) |
+| | `Z2MIdentities` 🆕 | Four polynomial reduction identities for biquadratic displays (eight-square forms of the motifs `M75`, `M86`; weighted star on a 2×2 rectangle; three weighted squares equal two), context: [doi:10.5281/zenodo.24889243](https://doi.org/10.5281/zenodo.24889243) |
 | `FieldTheory.Finite` | `CartierOperator` 🆕 | Over `ZMod p`, `(X d/dX)^[p−1]` kills the monomials with exponent divisible by `p` and fixes the others |
 | | `OddPowerVandermonde` 🆕 | `k^(p−1)` as an indicator; residue classes in `[−m, m]` biject onto `ZMod p`; Vandermonde weights isolating a monomial; `det [l^e]_{l ≤ (p−1)/2, e odd} ≠ 0` |
 | | `PolynomialCoprimality` 🆕 | The polynomial coprimality theorem: over `𝔽_q`, coprime `m`-tuples of monic polynomials of degrees `nᵢ ≥ 1` number `q^N − q^(N−m+1)`. |
