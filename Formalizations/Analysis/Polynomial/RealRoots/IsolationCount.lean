@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 Carles Marín. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Carles Marín
+Authors: Carles Marín, Claude (AI assistant)
 -/
 module
 
@@ -117,7 +117,7 @@ theorem isolation_count_above {p : ℝ[X]} {d : ℕ} (hd : 0 < d) (hdeg : p.natD
       exact ⟨⟨i, rfl⟩, (key i).mpr h⟩
   rw [this, Finset.card_image_of_injective _ hmono.injective]
 
-/-- Same count, with multiplicity (roots are simple): `p.roots` filtered, not `p.roots.toFinset`. -/
+/-- Same count, with multiplicity (roots are simple), in the `MultiplicityCount` form. -/
 theorem isolation_count_above_mult {p : ℝ[X]} {d : ℕ} (hd : 0 < d) (hdeg : p.natDegree = d)
     (a b : Fin d → ℝ) (hint : ∀ i, IsoOK p (a i) (b i))
     (hord : ∀ i j : Fin d, i < j → b i < a j) (q : ℝ)

@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 Carles Marín. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Carles Marín
+Authors: Carles Marín, Claude (AI assistant)
 -/
 module
 
@@ -27,7 +27,7 @@ with the author's implementation on all 680 combinations of 1 to 4 obligations.
 
 ## References
 
-* C. Marín, *SYNAPSE v2: Evidence Receipts and Verification Limits for AI Agents in Mathematical Research*, working draft (29 November 2026).
+* C. Marín, *SYNAPSE v2: Receiver-Computed Evidence Profiles in Three Locally Prespecified Diagnostic Studies*, Zenodo (2026), doi:10.5281/zenodo.24860296.
 -/
 
 @[expose] public section
