@@ -2947,3 +2947,5 @@ import Formalizations
 #print axioms WeightedIsolatedPair.displayedGram_represents
 #print axioms WeightedIsolatedPair.displayed_entries
 #print axioms WeightedIsolatedPair.isolated_pair
+#print axioms Formalizations.Reusable.biquadratic_sos_iff_psd_gram
+#print axioms Formalizations.Reusable.posSemidef_rank_iff_of_proportional_columns

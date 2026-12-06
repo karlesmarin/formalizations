@@ -142,3 +142,18 @@ example (μ : ℝ) (hμ : (!![0, 1; 1, 0] : Matrix (Fin 2) (Fin 2) ℝ).charpoly
   collatz_wielandt_abs_le _ (fun _ => 1) 1 (fun _ => one_pos)
     (by intro i j; fin_cases i <;> fin_cases j <;> simp)
     (by intro i; fin_cases i <;> simp [Fin.sum_univ_two]) μ hμ
+
+/-- The form `(x₀ y₀)²` is a sum of at most one square of bilinear forms, so it has a PSD Gram matrix of
+rank at most one. -/
+example : ∃ G : Matrix (Fin 1 × Fin 1) (Fin 1 × Fin 1) ℝ,
+    G.PosSemidef ∧ G.rank ≤ 1 ∧
+      WeightedGramSOS.Represents (fun (x : Fin 1 → ℝ) (y : Fin 1 → ℝ) => (x 0 * y 0) ^ 2) G :=
+  (biquadratic_sos_iff_psd_gram (r := 1)).1
+    ⟨1, le_rfl, ![fun _ => 1], fun x y => by simp [WeightedGramSOS.bilinear, WeightedGramSOS.cells, dotProduct, Fintype.sum_prod_type]⟩
+
+/-- The all-ones matrix on `Option (Fin 1)` has column `none` equal to column `some 0`: it is PSD iff its
+`1 × 1` corner is, with the same rank. -/
+example :
+    let G : Matrix (Option (Fin 1)) (Option (Fin 1)) ℝ := Matrix.of fun _ _ => 1
+    (G.PosSemidef ↔ (G.submatrix some some).PosSemidef) ∧ G.rank = (G.submatrix some some).rank :=
+  posSemidef_rank_iff_of_proportional_columns _ (by ext i j; simp) 0 1 (by intro j; simp)

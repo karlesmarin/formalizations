@@ -22,6 +22,8 @@ public import Formalizations.LinearAlgebra.Matrix.SchurCommuting
 public import Formalizations.RingTheory.DGH.Absorb
 public import Formalizations.Probability.Kemeny
 public import Formalizations.Combinatorics.SimpleGraph.MatchingPolynomial.HeilmannLiebBound
+public import Formalizations.Combinatorics.Zarankiewicz.Weighted.WeightedGramSOS
+public import Formalizations.Combinatorics.Zarankiewicz.Weighted.WeightedFixedPair
 
 /-!
 # Reusable layer: linear algebra
@@ -400,5 +402,42 @@ theorem collatz_wielandt_abs_le {W : Type*} [Fintype W] [DecidableEq W]
     (hrow : ∀ i, ∑ j, A i j * w j ≤ B * w i)
     (μ : ℝ) (hμ : A.charpoly.IsRoot μ) : |μ| ≤ B :=
   SimpleGraph.collatzWielandt A w B hw hA hrow μ hμ
+
+/-- **Gram–SOS equivalence for biquadratic forms.** A real biquadratic form `P(x, y)` is a sum of at most
+`r` squares of bilinear forms if and only if it has a positive semidefinite Gram matrix, indexed by the
+products `x_i y_j`, of rank at most `r`. It extends `psd_quadForm_eq_sum_rank_sq`, which gives the
+quadratic-form direction for one PSD matrix.
+
+* Archive: `WeightedGramSOS.lengthAtMost_iff_gram`, built from `WeightedGramSOS.gram_to_sos` and
+  `WeightedGramSOS.sos_to_gram`
+  (`Formalizations.Combinatorics.Zarankiewicz.Weighted.WeightedGramSOS`).
+* Paper: C. Marín, *Weighted displays in the 5×4 second-order Zarankiewicz problem*, Zenodo (2026),
+  doi:10.5281/zenodo.24889243.
+* Classical reference: textbook (Gram matrix of a sum of squares).
+* Example: the form `(x₀ y₀)²` on `Fin 1 × Fin 1` has length at most `1` (see the example file). -/
+theorem biquadratic_sos_iff_psd_gram {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq ι]
+    [DecidableEq κ] {P : (ι → ℝ) → (κ → ℝ) → ℝ} {r : ℕ} :
+    WeightedGramSOS.LengthAtMost P r ↔ ∃ G : Matrix (ι × κ) (ι × κ) ℝ,
+      G.PosSemidef ∧ G.rank ≤ r ∧ WeightedGramSOS.Represents P G :=
+  WeightedGramSOS.lengthAtMost_iff_gram
+
+/-- **Deleting a proportional column.** If a Hermitian real matrix `G` indexed by `Option ι` has column
+`none` equal to `l` times column `some u`, then `G` is positive semidefinite if and only if the matrix
+without row and column `none` is, and the two matrices have the same rank. The reverse implication is
+the proportional extension of a PSD matrix.
+
+* Archive: `WeightedFixedPair.deletion_preserves`
+  (`Formalizations.Combinatorics.Zarankiewicz.Weighted.WeightedFixedPair`).
+* Paper: C. Marín, *Weighted displays in the 5×4 second-order Zarankiewicz problem*, Zenodo (2026),
+  doi:10.5281/zenodo.24889243.
+* Classical reference: textbook (`G = Pᵀ G' P`, with `P` duplicating coordinate `u` scaled by `l`).
+* Example: for the all-ones matrix on `Option (Fin 1)` (column `none` equals column `some 0`), it is PSD
+  iff its `1 × 1` corner is, with the same rank. -/
+theorem posSemidef_rank_iff_of_proportional_columns {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (G : Matrix (Option ι) (Option ι) ℝ) (hG : G.IsHermitian) (u : ι) (l : ℝ)
+    (hc : ∀ j, G j none = l * G j (some u)) :
+    (G.PosSemidef ↔ (G.submatrix some some).PosSemidef) ∧
+      G.rank = (G.submatrix some some).rank :=
+  WeightedFixedPair.deletion_preserves G hG u l hc
 
 end Formalizations.Reusable

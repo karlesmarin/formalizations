@@ -6,7 +6,7 @@ Lean 4 formalizations by Carles Marín, built on [Mathlib](https://github.com/le
 organized the same way: by mathematical area, one topic per file, every file with a module docstring listing its main
 results.
 
-- 🔧 Lean `v4.35.0`; Mathlib pinned in `lakefile.toml` (commit `f0b4c81`). Package version `0.19.1`.
+- 🔧 Lean `v4.35.0`; Mathlib pinned in `lakefile.toml` (commit `f0b4c81`). Package version `0.19.2`.
 - ✅ No `sorry`, no `native_decide`, no new axioms (the only exceptions are the comparator challenges
   `FormalizationsTest/Comparator/Challenge*.lean`: they state the trusted statements with `sorry` by design, are not
   part of any build target, and `lake comparator` checks the solutions against them).
@@ -79,7 +79,7 @@ and Mathlib versions (Lean `v4.35.0`, Mathlib `f0b4c81`):
    [[require]]
    name = "formalizations"
    git = "https://github.com/karlesmarin/formalizations"
-   rev = "v0.19.1"
+   rev = "v0.19.2"
    ```
 
 2. In a file of the project (here `Example.lean`), import the minimal module, the area of the theorem (column
@@ -235,6 +235,8 @@ commitment; Lake does not enforce it.
 | `bailey_quasiComplete_iff` 🆕 | 🏛️ `showcase` | Bailey: a Cayley table is quasi-complete iff the two orderings are terraces | 🧩 `Combinatorics` | `Bailey.quasiComplete_iff` |
 | `local_maxima_sum_card_windowMax` 🆕 | 🏛️ `showcase` | Austin–Fagen–Lehrer–Penney: a random permutation has on average `(2n − k + 1)/(k + 1)` `k`-local maxima | 🧩 `Combinatorics` | `LocalMaxima.sum_card_windowMax` |
 | `esymm_geometric_eq_gaussBinom` 🆕 | 🔌 `API` | `e_k(1, X, …, X^{n−1}) = X^{k(k−1)/2} [n k]_X` | 🧩 `Combinatorics` | `GaussBinom.esymm_geometric` |
+| `biquadratic_sos_iff_psd_gram` 🆕 | 🔌 `API` | a real biquadratic form is a sum of at most `r` squares of bilinear forms iff it has a PSD Gram matrix of rank at most `r` | 🔢 `LinearAlgebra` | `WeightedGramSOS.lengthAtMost_iff_gram`, `WeightedGramSOS.gram_to_sos`, `WeightedGramSOS.sos_to_gram` |
+| `posSemidef_rank_iff_of_proportional_columns` 🆕 | 🔌 `API` | with column `none` = `l` · column `some u`, a Hermitian matrix is PSD iff it is after deleting row and column `none`, with the same rank | 🔢 `LinearAlgebra` | `WeightedFixedPair.deletion_preserves` |
 
 ## 🗂️ Contents
 
@@ -544,7 +546,7 @@ commitment; Lake does not enforce it.
 | `Probability` | `Kemeny` 🆕 | Kemeny's constant: for a finite Markov chain with stationary `π` and finite hitting times, `Σ_t π_t m_st` does not depend on the start `s`. |
 | `Probability.Distributions.Superstatistics` | `LaplaceMixture` 🆕 | A centered Gaussian with exponentially distributed variance (rate `λ`) has a Laplace marginal with rate `√(2λ)`; the Glasser integral `∫ v^{−1/2} e^{−a/v − bv} dv = √(π/b) e^{−2√(ab)}` |
 | | `StudentMixture` 🆕 | The Gaussian–Gamma precision mixture is the Student-t density (with the `b^a` normalization); `E[Z²] = 1`, `E[Z⁴] = 3`; variance mixtures `√V · Z` have excess kurtosis `3 Var(V)/E[V]² ≥ 0` |
-| `Reusable` | `Geometry`, `MeasureTheory`, `Analysis`, `Polynomial`, `Combinatorics`, `LinearAlgebra`, `AlgebraicGeometry`, `NumberTheory`, `GroupTheory`, `Logic` 🆕 | The reusable layer: one hundred and eighteen general results of the archive under stable names `Formalizations.Reusable.*` (see [Reusable layer](#-reusable-layer) and `Reusable/manifest.toml`) |
+| `Reusable` | `Geometry`, `MeasureTheory`, `Analysis`, `Polynomial`, `Combinatorics`, `LinearAlgebra`, `AlgebraicGeometry`, `NumberTheory`, `GroupTheory`, `Logic` 🆕 | The reusable layer: one hundred and twenty general results of the archive under stable names `Formalizations.Reusable.*` (see [Reusable layer](#-reusable-layer) and `Reusable/manifest.toml`) |
 | `RepresentationTheory` | `G2Counts` 🆕 | Divisibility counts of the six G2 positive-root values at q = 2, 3 (the arithmetic half of a character-vanishing corollary). |
 | `RepresentationTheory` | `SpinRhoLine` 🆕 | Product of sines `∏_{k=1}^{n-1} 2 sin(kπ/n) = n`; the spin values on the ρ-line, `∏_{j=1}^{m} 2 sin(jπ/(2m+1)) = √(2m+1)` (type B, also in cosine form) and `∏_{j=1}^{m-1} 2 sin(jπ/2m) = √m` (type D), each an integer iff `2m+1` (resp. `m`) is a square; the Dirichlet kernel and the index shift `sin((hq+r)π/q) = (−1)^h sin(rπ/q)`. The identification with the spin characters is not formalized. |
 | `RepresentationTheory.Symplectic` | `ResidueCapacity` 🆕 | The type-C residue identity `2R + 2m = P(x)² + P(2x)` in `ℤ[G]`; `N_q(x) ≥ N_q(ρ)` with equality iff the capacities hold, and then `R x = R ρ` |

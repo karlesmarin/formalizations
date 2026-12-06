@@ -1,4 +1,4 @@
-# Manifest of the reusable layer of karlesmarin/formalizations (package version 0.19.1).
+# Manifest of the reusable layer of karlesmarin/formalizations (package version 0.19.2).
 # One entry per theorem `Formalizations.Reusable.<name>`. Each is proved by the archive theorem in `archive_decl`
 # (no proof is copied). Usage examples, one file per area with that area's minimal import:
 # FormalizationsTest/Reusable<Area>Example.lean (all of them together: FormalizationsTest/ReusableExamples.lean).
@@ -10,7 +10,7 @@
 
 [layer]
 package = "formalizations"
-version = "0.19.1"
+version = "0.19.2"
 lean = "leanprover/lean4:v4.35.0"
 mathlib = "f0b4c8150aa0dbc758aff1291410c5ae335aff3a"
 import_all = "Formalizations.Reusable"
@@ -2019,4 +2019,38 @@ status = "reusable"
 role = "API"
 upstream_candidate = false
 upstream_reason = "Uses the archive's GaussBinom.gaussBinom; Mathlib has no Gaussian binomial coefficients."
+repo_dependencies = []
+
+[[entry]]
+id = "R0120"
+lean_name = "Formalizations.Reusable.biquadratic_sos_iff_psd_gram"
+statement = "A real biquadratic form P(x, y) is a sum of at most r squares of bilinear forms iff it has a positive semidefinite Gram matrix (on the products x_i y_j) of rank at most r. Extends R0033 (a PSD matrix of rank k gives exactly k squares) to biquadratic forms."
+area = "LinearAlgebra"
+msc = "15B48, 11E25"
+import = "Formalizations.Reusable.LinearAlgebra"
+archive_module = "Formalizations.Combinatorics.Zarankiewicz.Weighted.WeightedGramSOS"
+archive_decl = "WeightedGramSOS.lengthAtMost_iff_gram, WeightedGramSOS.gram_to_sos, WeightedGramSOS.sos_to_gram"
+paper = "doi:10.5281/zenodo.24889243 (weighted displays 5x4)"
+classical_reference = "textbook (Gram matrix of a sum of squares; see e.g. M. Laurent, Sums of squares, moment matrices and optimization over polynomials, 2009)"
+status = "reusable"
+role = "API"
+upstream_candidate = false
+upstream_reason = "Stated with the archive's WeightedGramSOS.LengthAtMost and Represents on the product cells x_i y_j; Mathlib has no sums of squares of bilinear forms. The ingredient R0033 is the upstream candidate."
+repo_dependencies = []
+
+[[entry]]
+id = "R0121"
+lean_name = "Formalizations.Reusable.posSemidef_rank_iff_of_proportional_columns"
+statement = "Let G be a real Hermitian matrix indexed by Option ι whose column none is l times column some u. Then G is positive semidefinite iff G without its row and column none is, and both have the same rank (deleting a proportional column and row preserves PSD and rank; the converse direction is the proportional extension)."
+area = "LinearAlgebra"
+msc = "15B48"
+import = "Formalizations.Reusable.LinearAlgebra"
+archive_module = "Formalizations.Combinatorics.Zarankiewicz.Weighted.WeightedFixedPair"
+archive_decl = "WeightedFixedPair.deletion_preserves"
+paper = "doi:10.5281/zenodo.24889243 (weighted displays 5x4)"
+classical_reference = "textbook (G = Pᵀ G' P with P duplicating coordinate u scaled by l)"
+status = "reusable"
+role = "API"
+upstream_candidate = false
+upstream_reason = "A short congruence argument, but it is stated on Option ι with submatrix some some; Mathlib has no deletion lemma of this form for PSD matrices."
 repo_dependencies = []
