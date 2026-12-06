@@ -91,6 +91,12 @@ public import Formalizations.Combinatorics.Permanent.Bregman
 public import Formalizations.Combinatorics.LatinSquare.Terrace
 public import Formalizations.Combinatorics.Words.SuffixPrefixAvoidance
 public import Formalizations.Combinatorics.Zarankiewicz.LimitedAugmentedThree
+public import Formalizations.Combinatorics.Zarankiewicz.Weighted.WeightedRelayFusion
+public import Formalizations.Combinatorics.Zarankiewicz.Weighted.WeightedGramSOS
+public import Formalizations.Combinatorics.Zarankiewicz.Weighted.WeightedFixedPair
+public import Formalizations.Combinatorics.Zarankiewicz.Weighted.WeightedDescent
+public import Formalizations.Combinatorics.Zarankiewicz.Weighted.WeightedGramEntries
+public import Formalizations.Combinatorics.Zarankiewicz.Weighted.WeightedIsolatedPair
 public import Formalizations.Combinatorics.Caballero.AngularPeaks
 public import Formalizations.Combinatorics.Caballero.AngularExact
 public import Formalizations.Combinatorics.Caballero.AngularPhaseFiber
