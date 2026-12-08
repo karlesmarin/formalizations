@@ -10,7 +10,7 @@ results.
 - ✅ No `sorry`, no `native_decide`, no new axioms (the only exceptions are the comparator challenges
   `FormalizationsTest/Comparator/Challenge*.lean`: they state the trusted statements with `sorry` by design, are not
   part of any build target, and `lake comparator` checks the solutions against them).
-  All 2944 main results depend only on the standard axioms
+  All 2962 main results depend only on the standard axioms
   (`propext`, `Classical.choice`, `Quot.sound`), checked by `scripts/check_axioms.sh` on every push (CI).
   The choice-free core of `SetTheory.Ordinal.Gentzen` depends on `propext` alone.
 - 🔬 Most files are the machine-checked core of a research note: the identities and finite certificates a paper
@@ -459,6 +459,7 @@ commitment; Lake does not enforce it.
 | `NumberTheory.ArithmeticFunction` | `DivisorTotient` 🆕 | The Dirichlet identity `Σ_{d ∣ n} τ(d) φ(n/d) = σ(n)` (`τ ∗ φ = σ`). |
 | | `OeisA063880` 🆕 | A063880 (partial): `σ(n) = 2σ*(n)` forces an odd prime with exponent `≡ 3 (mod 4)`; the open statements (`≡ 108 mod 216`, unique primitive) remain open. |
 | | `Untouchable` 🆕 | 2 and 5 are untouchable (no `n` has aliquot sum 2 or 5); hence `σ(x) mod x = 5` forces `σ(x) ≥ 2x + 5` (the case `σ(x) = x + 5` of the open OEIS A076495 `a(5) = 0`). |
+| `NumberTheory.BinaryQuadraticForm` | `ZagierWindmillFarey` 🆕 | Zagier's windmill is folded Farey reduction: reading `(x,y,z)` as `[y,x,−z]`, `ω ∘ τ` is one Farey step followed by the mirror; orbits are folded Farey cycles; certified cases n = 21, 229, 257, 401. |
 | `NumberTheory.Cyclotomic` | `ParityBounds` 🆕 | Cyclotomic polynomials: Φ_n(x) versus 1 by the parity of ω(n), and palindromy of Φ_n (Jameson, Prop. 1.20 and 1.3). |
 | `NumberTheory.DirichletCharacter` | `AbelZero` 🆕 | For a primitive `χ` modulo odd `N`: `∑_c χ⁻¹(c) U(ζ^c) = 2 τ (1 − χ(2)) B_{1,χ}`, `U(Z) = 2Z/(Z² − 1)`, by finite Fourier analysis |
 | `NumberTheory.Euclid` | `Lame` 🆕 | Lamé's theorem: Euclid's algorithm on `(x, y)` takes `n` steps with `F_{n+1} ≤ y`, so at most five per decimal digit of `y`. |
