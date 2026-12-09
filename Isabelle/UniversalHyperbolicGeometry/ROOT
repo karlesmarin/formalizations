@@ -1,0 +1,36 @@
+chapter Formalizations
+
+session UHG_Base = "HOL" +
+  options [timeout = 900]
+  theories
+    UHG_Base
+
+session UHG2_Reflection in "UHG2_Reflection" = UHG_Base +
+  options [timeout = 900]
+  theories
+    UHG2_Reflection
+
+session UHG1_NilCross in "UHG1_NilCross" = UHG_Base +
+  options [timeout = 900]
+  theories
+    UHG1_NilCross
+
+session UHG1_PythagorasMid in "UHG1_PythagorasMid" = "HOL" +
+  options [timeout = 900]
+  theories
+    UHG1_PythagorasMid
+
+session UHG2_Canonical in "UHG2_Canonical" = UHG_Base +
+  options [timeout = 900]
+  theories
+    UHG2_Canonical
+
+session UHG3_TriangleQuadrance in "UHG3_TriangleQuadrance" = "HOL" +
+  options [timeout = 900]
+  theories
+    UHG3_TriangleQuadrance
+
+session UHG_Midpoints in "UHG_Midpoints" = UHG_Base +
+  options [timeout = 900]
+  theories
+    UHG_Midpoints

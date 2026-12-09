@@ -130,6 +130,7 @@ isabelle build -v -d SegrePersistence -D Z2MHoleExtensions
 isabelle build -v -D WeightedPartialSums
 isabelle build -v -D SU7Rung
 isabelle build -v -d AFP/Integer_Frieze_Rows -d AFP/Odd_Frieze_Rows -D FriezeCorollary
+isabelle build -v -D UniversalHyperbolicGeometry
 ```
 
 `docker/Dockerfile` adds the LaTeX packages needed to build the documents of the AFP sessions
@@ -195,3 +196,10 @@ Sessions that were finished in the working queue and had not been uploaded.
 | `Z2MFiveFourSubgrid/` (`Subgrid_Reducible`) | z_2M(5,4): the 6 subgrid certificates, with BSR(a,2) <= a+1 as a premise |
 | `Z2MSixFour/` (`Z2M64_Corollary`) | z_2M(6,4) = 16 from z_2M(5,4) = 13: row deletion and heredity |
 | `Z2MSkeletons/` (`Z2M_Skeletons`) | z(m,4) = m + 6 for m >= 6 with the structure of the extremal sets; z(5,4) = 10 and its row profiles |
+| `UniversalHyperbolicGeometry/` (`UHG_Base`) | Notation for results from N. J. Wildberger, *Universal Hyperbolic Geometry* I (arXiv:0909.1377; Geom. Dedicata 163, 2013), II (KoG 14, 2010), III (KoG 15, 2011) and IV (KoG 16, 2012): homogeneous coordinates, the form `x1 x2 + y1 y2 - z1 z2`, join, quadrance and spread; the base of the sessions below |
+| `UniversalHyperbolicGeometry/` (`UHG2_Reflection`) | UHG II §8: the matrix of the reflection σ_a fixes a (`refl_fixes_a`), `M² = Q² I` (`refl_involution`), preserves the form (`refl_preserves_form_rows`, `refl_preserves_form_cols`, `refl_dot`), maps null points to null points (`refl_null_to_null`) and every point α to a point of the line α a (`refl_on_line`) |
+| `UniversalHyperbolicGeometry/` (`UHG1_NilCross`) | UHG I Th. 80, Nil cross law: `q3² − 2 q3 (1/S1 + 1/S2 − 2/(S1 S2)) + (1/S1 − 1/S2)² = 0` for a triangle with a3 null (`nil_cross_law`, in coordinates; `gram_nil_cross`), and `(1 − S1)(1 − S2)` is a square when 2 ≠ 0 (`nil_cross_square`, `nil_cross_square_exists`, `nil_cross_square_exists_triangle`); the third spread vanishes, `S(a1a3, a2a3) = 0` (`nil_cross_third_spread_zero`) |
+| `UniversalHyperbolicGeometry/` (`UHG1_PythagorasMid`) | UHG I Th. 57, Pythagoras mid: over an integral domain with 2 ≠ 0, `q3 = q1 + q2 − q1 q2` iff `p3 = p1 + p2 − 2 p1 p2` or `p3 = 2 p1 p2 − p1 − p2 + 1` (`pythagoras_mid`, `pythagoras_mid_identity`) |
+| `UniversalHyperbolicGeometry/` (`UHG2_Canonical`) | UHG II Th. 55, canonical points: the point b3 = (x1 y2)(x2 y1) lies on the side a1a2, in the coordinate frame (`canonical_b3_on_side`) and for an arbitrary triple a1 a2 a3 (`canonical_b3_general_on_side`); a non-vanishing example (`canonical_b3_example_value`) |
+| `UniversalHyperbolicGeometry/` (`UHG3_TriangleQuadrance`) | UHG III Th. 6: the quadrances of the standard triangle in ortholinear coordinates, `q1 = a D/((ab−1)(ac−1))`, `q2`, `q3` with `D = abc − a − b − c + 2` (`triangle_quadrances`) |
+| `UniversalHyperbolicGeometry/` (`UHG_Midpoints`) | UHG I Th. 54, UHG IV Th. 3–4: a side has a midpoint iff `Q(a) Q(b)` is a square (`midpoint_iff_square`), equivalently `1 − q(a,b)` is a square when `a·b ≠ 0` (`midpoint_iff_one_minus_q_square`); a sydpoint iff `−Q(a) Q(b)` is a square when `a·b ≠ 0` (`sydpoint_iff_square`, `sydpoint_iff_q_minus_one_square`), and none when `a·b = 0` (`no_sydpoint_perpendicular`) |
