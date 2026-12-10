@@ -2971,3 +2971,7 @@ import Formalizations
 #print axioms WindmillFarey.D3_257
 #print axioms WindmillFarey.D3_401
 #print axioms WindmillFarey.D2_form_ne_one
+#print axioms DucciHClosed.primePowerAlgebraShift
+#print axioms DucciHClosed.twoPrimeComponents
+#print axioms DucciFormalPapers.evenPrimePowHClosed
+#print axioms DucciFormalPapers.fourTwoPrimeWeak

@@ -377,3 +377,10 @@ public import Formalizations.Reusable.MeasureTheory
 public import Formalizations.Reusable.NumberTheory
 public import Formalizations.Reusable.Polynomial
 public import Formalizations.Logic.SynapseGate
+public import Formalizations.Dynamics.Ducci.DucciHClosed
+public import Formalizations.Dynamics.Ducci.DucciFormalPapers
+public import Formalizations.Dynamics.Ducci.FormalPapers.Coefficients
+public import Formalizations.Dynamics.Ducci.FormalPapers.Cycles
+public import Formalizations.Dynamics.Ducci.FormalPapers.Defs
+public import Formalizations.Dynamics.Ducci.FormalPapers.EvenLength
+public import Formalizations.Dynamics.Ducci.FormalPapers.TransitionGraphs
