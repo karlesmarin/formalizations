@@ -10,7 +10,7 @@ results.
 - ✅ No `sorry`, no `native_decide`, no new axioms (the only exceptions are the comparator challenges
   `FormalizationsTest/Comparator/Challenge*.lean`: they state the trusted statements with `sorry` by design, are not
   part of any build target, and `lake comparator` checks the solutions against them).
-  All 2966 main results depend only on the standard axioms
+  All 3491 main results depend only on the standard axioms
   (`propext`, `Classical.choice`, `Quot.sound`), checked by `scripts/check_axioms.sh` on every push (CI).
   The choice-free core of `SetTheory.Ordinal.Gentzen` depends on `propext` alone.
 - 🔬 Most files are the machine-checked core of a research note: the identities and finite certificates a paper
@@ -384,6 +384,111 @@ commitment; Lake does not enforce it.
 | | `Z2MIdentities` 🆕 | Four polynomial reduction identities for biquadratic displays (eight-square forms of the motifs `M75`, `M86`; weighted star on a 2×2 rectangle; three weighted squares equal two), context: [doi:10.5281/zenodo.24889243](https://doi.org/10.5281/zenodo.24889243) |
 | `Dynamics.Ducci` | `DucciHClosed` 🆕 | Algebraic core of Ducci shifts over prime-power scalars and two components. |
 | | `DucciFormalPapers` 🆕 | Even-length prime-power shift and the length-four two-prime case on periodic tuples. |
+| | `DucciActions` 🆕 | Number of common powers of two finite group elements given a first return. |
+| | `DucciAddLift` 🆕 | Lifting congruences for additive endomorphisms near the identity. |
+| | `DucciAlignBasis` 🆕 | Aligning bases for the image of an integer matrix, including rank zero. |
+| | `DucciAnnihilator` 🆕 | The annihilator of the periodic part in the cyclic polynomial quotient. |
+| | `DucciBinarySix` 🆕 | The binary register at length six, its 16 states, cycles and zeta function. |
+| | `DucciCRT` 🆕 | A positive exponent satisfying local divisibility constraints while preserving a shift. |
+| | `DucciChangeBasis` 🆕 | Unimodular matrix factors from integral bases for a diagonal map. |
+| | `DucciConnections` 🆕 | Matching cycle counts on torus torsion and in the prime-field companion register. |
+| | `DucciCycleCount` 🆕 | Exact cycle counts up to rotation by the Smith–Möbius formula. |
+| | `DucciDensity` 🆕 | Convergence of proportions from truncations and bounds on the omitted terms. |
+| | `DucciEvenOrder` 🆕 | First returns from the reversal constraint when the shift order is even. |
+| | `DucciFirstReturn` 🆕 | Least positive returns to a subgroup and the factorization at even times. |
+| | `DucciFitting` 🆕 | Decomposition into nilpotent and periodic parts for modular Ducci tuples. |
+| | `DucciFour` 🆕 | Shift counts at length four in terms of the order of two modulo an odd prime. |
+| | `DucciFourier` 🆕 | Fourier diagonalization of the shift and Ducci operators over a field with a primitive root. |
+| | `DucciFrob` 🆕 | Reduction of arithmetic Frobenius multipliers on radicals. |
+| | `DucciFrobTest` 🆕 | Testing a shift in a residue field using roots and radicals. |
+| | `DucciFullOrder` 🆕 | Counting shift classes from a first return when the shift has full order. |
+| | `DucciIntegralDiagonal` 🆕 | Integral unimodular diagonalization and unconditional finite kernel counts. |
+| | `DucciIntrinsic` 🆕 | Identifying transient time and eventual period in the original tuple coordinates. |
+| | `DucciJointCount` 🆕 | Counting two simultaneous additive constraints by a product homomorphism. |
+| | `DucciJointDensity` 🆕 | Deducing a four-way distribution from two marginal densities and their intersection. |
+| | `DucciJointTheorem` 🆕 | Joint return counts from an integral diagonalization of the return matrix. |
+| | `DucciKernelDiff` 🆕 | Successive kernel sizes and the number of tuples with a given transient time. |
+| | `DucciLFSR` 🆕 | Conjugacy of the periodic part over a prime field with a linear feedback shift register. |
+| | `DucciLengthThree` 🆕 | Shift counts at length three for primes greater than three. |
+| | `DucciLocalLift` 🆕 | Lifting periodic relations from a prime power to the next exponent. |
+| | `DucciMoebius` 🆕 | Möbius inversion for exact periods and joint transient counts. |
+| | `DucciOddOrder` 🆕 | First returns from the reversal constraint when the shift order is odd. |
+| | `DucciPhase` 🆕 | A common phase criterion for divisors of the number of shifts. |
+| | `DucciPrimeDensity` 🆕 | Natural densities among primes, finite exceptions and differences of sets. |
+| | `DucciPrimeDescent` 🆕 | Descent through prime-power factors of the length under a Frobenius identity. |
+| | `DucciPrimeOrder` 🆕 | Full shift order for prime moduli coprime to lengths of at least three. |
+| | `DucciPrimeReturn` 🆕 | Common phases and ratios of Fourier coordinates over finite fields. |
+| | `DucciProjected` 🆕 | Testing shift relations after raising to an exponent coprime to the length. |
+| | `DucciPureThree` 🆕 | Order and shift classes at length six for powers of three given the first return. |
+| | `DucciRadPrep` 🆕 | Ramification and lifting on the primary components of the modulus. |
+| | `DucciRadical` 🆕 | Invariance of shift classes and effective order under radical reduction. |
+| | `DucciRamification` 🆕 | Vanishing of a power derivative when the characteristic divides its exponent. |
+| | `DucciRamified` 🆕 | Frobenius identities and ramification on the nonzero periodic part. |
+| | `DucciRatioOrder` 🆕 | The least admissible multiple and the order of a cyclic intersection. |
+| | `DucciRatios` 🆕 | Common phases via ratios of surviving coordinates and their orders. |
+| | `DucciRecombine` 🆕 | Recombining periodic relations across prime-power factors. |
+| | `DucciReduce` 🆕 | Reduction of periodic tuples, surjectivity and kernel divisibility. |
+| | `DucciReturn` 🆕 | First Ducci returns for odd and even shift orders on periodic tuples. |
+| | `DucciReversal` 🆕 | Reversal of periodic tuples and its restriction on possible returns. |
+| | `DucciShiftCriteria` 🆕 | Common phases, divisibility in a retract and conditional length-six weights. |
+| | `DucciSignedOrder` 🆕 | The multiplicative order of three modulo signs. |
+| | `DucciSigns` 🆕 | Binary coefficients and comparison of signs modulo a number and its double. |
+| | `DucciSixCRT` 🆕 | Combining local return criteria and signs at length six. |
+| | `DucciSixCoprime` 🆕 | Sufficiency of the length-six conditions on the factor coprime to six. |
+| | `DucciSixCriterion` 🆕 | Necessary and sufficient conditions on primary factors at length six. |
+| | `DucciSixDensity` 🆕 | Evaluation of the series for the length-six density calculation. |
+| | `DucciSixDistribution` 🆕 | Reduction of the length-six distribution to three residual-order densities. |
+| | `DucciSixFirst` 🆕 | First returns at length six for general positive moduli. |
+| | `DucciSixLocal` 🆕 | Local tests for even-time shifts at length six. |
+| | `DucciSixParity` 🆕 | Parity of return times and shift classes at length six. |
+| | `DucciSixSize` 🆕 | Counting shift classes at length six, including powers of three. |
+| | `DucciSixStable` 🆕 | The periodic factors at length six over powers of two and three. |
+| | `DucciSixThird` 🆕 | An order criterion for divisibility of the length-six shift count by three. |
+| | `DucciSixValuation` 🆕 | A valuation criterion for even shift counts at length six for primes above three. |
+| | `DucciSixWitness` 🆕 | Periodic witness tuples for the length-six conditions. |
+| | `DucciSmallDensity` 🆕 | Reduction of length-three and length-four densities to multiplicative-order laws. |
+| | `DucciSmithKernel` 🆕 | The cardinality of a diagonal kernel over a finite residue ring. |
+| | `DucciSmithTransport` 🆕 | Invariance of the modular kernel count under unimodular transformations. |
+| | `DucciSplitBasis` 🆕 | Extending lifts of an image basis by a basis of the integral kernel. |
+| | `DucciStride` 🆕 | Transport of periodic relations along a stride under a Frobenius identity. |
+| | `DucciTail` 🆕 | Bounding cyclotomic tails given the finite-level distributions. |
+| | `DucciTailCount` 🆕 | Uniform bounds on exceptional residue classes at prime powers. |
+| | `DucciTailCover` 🆕 | Covering omitted primes by congruence classes under progression equidistribution. |
+| | `DucciThreeValuation` 🆕 | Divisibility of the ternary coefficient, including exponent zero. |
+| | `DucciTorus` 🆕 | Real torus torsion, Smith factors of fixed groups and exact-period counts. |
+| | `DucciTransient` 🆕 | Propagation of an eventual return and divisibility by the minimal period. |
+| | `DucciTransientComplete` 🆕 | Joint counting in a finite nilpotent and recurrent decomposition. |
+| | `DucciTupleSmith` 🆕 | Matrix and tuple formulations of the return relation and their counts. |
+| | `DucciWPowers` 🆕 | Closed coefficient formulas for powers on the binary and ternary factors. |
+| | `DucciWeight` 🆕 | Weighted coordinates and divisibility when the modulus divides the length. |
+| | `DucciIII` 🆕 | Collected shift-count criteria and conditional density laws for lengths five and eight. |
+| | `DucciIIIChebotarev` 🆕 | Complete splitting and progression densities under Frobenius density hypotheses. |
+| | `DucciIIICocycle` 🆕 | Powers of triangular actions and the projector identity for a Frobenius sum. |
+| | `DucciIIICyclo` 🆕 | Power automorphisms and conjugation in cyclotomic extensions. |
+| | `DucciIIIDensity` 🆕 | Natural densities of disjoint layers with a vanishing tail bound. |
+| | `DucciIIIDyadic` 🆕 | The two-adic valuation of the shift count for even lengths coprime to the prime. |
+| | `DucciIIIEight` 🆕 | The length-eight spectrum and the exceptional half-turn criterion. |
+| | `DucciIIIEightClasses` 🆕 | Classification at length eight for odd primes outside the class one modulo sixteen. |
+| | `DucciIIIEightDistribution` 🆕 | The length-eight distribution assuming natural densities of completely split primes. |
+| | `DucciIIIEightKummer` 🆕 | Independence of two real cyclotomic traces in the dyadic tower. |
+| | `DucciIIIEightLayers` 🆕 | Exact layers at length eight under the complete splitting density hypothesis. |
+| | `DucciIIIEightNormal` 🆕 | Normality over the rationals for the length-eight radical fields. |
+| | `DucciIIIEightSize` 🆕 | Reading the length-eight shift count from two dyadic valuations. |
+| | `DucciIIIEightSplit` 🆕 | Complete splitting tests and conditional densities for the length-eight tower. |
+| | `DucciIIIEightTower` 🆕 | Construction, normality and degrees of dyadic fields with unequal radical indices. |
+| | `DucciIIIFive` 🆕 | Length-five shift criteria over prime fields and their extensions. |
+| | `DucciIIIFiveDistribution` 🆕 | The length-five distribution assuming natural densities of completely split primes. |
+| | `DucciIIIFiveKummer` 🆕 | Independence of two and the golden unit in the fifth-power cyclotomic tower. |
+| | `DucciIIIFiveSplit` 🆕 | Residue-field tests for complete splitting in the length-five towers. |
+| | `DucciIIIFrobenius` 🆕 | An inverse shift from iterated Frobenius on the periodic part. |
+| | `DucciIIIGaloisFiber` 🆕 | Radical multipliers in a Galois restriction fibre of full relative degree. |
+| | `DucciIIIKummer` 🆕 | Degrees of independent radical extensions and normality in the length-five case. |
+| | `DucciIIILift` 🆕 | Lifting Kummer independence through powers in the presence of roots of unity. |
+| | `DucciIIIMixedKummer` 🆕 | Degrees for two independent radicals when one index divides the other. |
+| | `DucciIIIResidual` 🆕 | Residual Frobenius tests and the length-five criterion. |
+| | `DucciIIISeven` 🆕 | Density of primes congruent to seven modulo eight under a complete splitting hypothesis. |
+| | `DucciIIISize` 🆕 | Shift counts and odd valuations for lengths coprime to the prime. |
+| | `DucciIIITower` 🆕 | Length-five fields with independent cyclotomic and radical levels. |
 | `FieldTheory.Finite` | `CartierOperator` 🆕 | Over `ZMod p`, `(X d/dX)^[p−1]` kills the monomials with exponent divisible by `p` and fixes the others |
 | | `OddPowerVandermonde` 🆕 | `k^(p−1)` as an indicator; residue classes in `[−m, m]` biject onto `ZMod p`; Vandermonde weights isolating a monomial; `det [l^e]_{l ≤ (p−1)/2, e odd} ≠ 0` |
 | | `PolynomialCoprimality` 🆕 | The polynomial coprimality theorem: over `𝔽_q`, coprime `m`-tuples of monic polynomials of degrees `nᵢ ≥ 1` number `q^N − q^(N−m+1)`. |
