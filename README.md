@@ -10,7 +10,7 @@ results.
 - ✅ No `sorry`, no `native_decide`, no new axioms (the only exceptions are the comparator challenges
   `FormalizationsTest/Comparator/Challenge*.lean`: they state the trusted statements with `sorry` by design, are not
   part of any build target, and `lake comparator` checks the solutions against them).
-  All 5413 main results depend only on the standard axioms
+  All 5422 main results depend only on the standard axioms
   (`propext`, `Classical.choice`, `Quot.sound`), checked by `scripts/check_axioms.sh` on every push (CI).
   The choice-free core of `SetTheory.Ordinal.Gentzen` depends on `propext` alone.
 - 🔬 Most files are the machine-checked core of a research note: the identities and finite certificates a paper
@@ -493,6 +493,8 @@ commitment; Lake does not enforce it.
 | | `DucciVProfile` 🆕 | Ducci V: the four conditions on a list of ten indices, and their reduction to covering relations of the divisor lattice. |
 | | `DucciVFilas` 🆕 | Ducci V: every list satisfying the four conditions is recovered from three rows of values in `ℚ/ℤ` by the spectral rule. |
 | | `DucciIVIndex` 🆕 | Ducci IV: realised shifts are the multiples of `Iₙ`, and `b ∣ n` implies `I_b ∣ Iₙ`. |
+| | `DucciVUltimo` 🆕 | Ducci V: the endings of a profile: `I₉₀ = m · 2^δ · 3^ε` with `m = lcm (I₁₈, I₃₀, I₄₅)`, `δ = 1` iff `m` odd, `ε = 1` iff `3 ∣ I₃₀` and `9 ∤ m`; profiles read as the lists satisfying the four conditions, not as realised by primes. |
+| | `DucciVCount` 🆕 | Ducci V: counts of the lists of ten indices satisfying the four conditions of the classification at 90: 5022 in all; by number of endings, 2520, 1053 and 99 proper profiles (3672). Combinatorial part only: that these lists are exactly the Ducci profiles, and their densities, are not formalized here. |
 | `Dynamics.Ducci.DucciI` | `Core` 🆕 | Ducci I: lifting step and iterated Frobenius core identity (auxiliary). |
 | | `Cyc` 🆕 | Ducci I: `D^((p^f-1)p^(l-1)) = H^(-p^(l-1))` on the cyclic part of `ℤ_{p^l}^n`; `H`-closedness. |
 | | `Stab` 🆕 | Ducci I: the images of `D` on tuples stabilize at `n Ω(m)` and equal the cyclic part (auxiliary). |

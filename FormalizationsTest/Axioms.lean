@@ -5422,3 +5422,12 @@ import Formalizations
 #print axioms GHUX.Spectral.Peso.ϖ_apply
 #print axioms GHUX.Spectral.Peso.ϖ_inl
 #print axioms GHUX.Spectral.Peso.ϖ_k16
+#print axioms DucciV.ultimo
+#print axioms DucciV.ultimo_two
+#print axioms DucciV.ultimo_three
+#print axioms DucciV.optionCount_eq
+#print axioms DucciV.count_one
+#print axioms DucciV.count_two
+#print axioms DucciV.count_four
+#print axioms DucciV.count_realizable
+#print axioms DucciV.count_profiles

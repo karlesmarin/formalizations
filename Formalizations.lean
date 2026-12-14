@@ -800,3 +800,5 @@ public import Formalizations.Dynamics.Ducci.DucciIIIProjection
 public import Formalizations.Dynamics.Ducci.DucciVProfile
 public import Formalizations.Dynamics.Ducci.DucciVFilas
 public import Formalizations.Dynamics.Ducci.DucciIVIndex
+public import Formalizations.Dynamics.Ducci.DucciVUltimo
+public import Formalizations.Dynamics.Ducci.DucciVCount
