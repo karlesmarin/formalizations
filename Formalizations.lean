@@ -813,3 +813,7 @@ public import Formalizations.Dynamics.Ducci.DucciIIIAsymLower
 public import Formalizations.Dynamics.Ducci.DucciIIIOddPi
 public import Formalizations.Dynamics.Ducci.DucciIIIMinkowski
 public import Formalizations.Dynamics.Ducci.DucciIIIAsymLimits
+public import Formalizations.GHUX.WindowNulls
+public import Formalizations.GHUX.DipoleConverse
+public import Formalizations.GHUX.CurrentTriangle
+public import Formalizations.GHUX.SecantThree

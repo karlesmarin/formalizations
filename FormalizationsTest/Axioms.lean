@@ -5463,3 +5463,9 @@ import Formalizations
 #print axioms ducci3_unramified_descends
 #print axioms ducci3_asym_upper_to_zero
 #print axioms ducci3_asym_lower_to_one
+#print axioms ghux_nulos_form
+#print axioms ghux_dipolo_converse
+#print axioms ghux_aux_dipolo_counterexample
+#print axioms ghux_triW_ineq
+#print axioms ghux_triW_construct
+#print axioms ghux_secantes_three

@@ -10,7 +10,7 @@ results.
 - ✅ No `sorry`, no `native_decide`, no new axioms (the only exceptions are the comparator challenges
   `FormalizationsTest/Comparator/Challenge*.lean`: they state the trusted statements with `sorry` by design, are not
   part of any build target, and `lake comparator` checks the solutions against them).
-  All 5454 main results depend only on the standard axioms
+  All 5460 main results depend only on the standard axioms
   (`propext`, `Classical.choice`, `Quot.sound`), checked by `scripts/check_axioms.sh` on every push (CI).
   The choice-free core of `SetTheory.Ordinal.Gentzen` depends on `propext` alone.
 - 🔬 Most files are the machine-checked core of a research note: the identities and finite certificates a paper
@@ -536,6 +536,10 @@ commitment; Lake does not enforce it.
 | `FieldTheory.Finite` | `CartierOperator` 🆕 | Over `ZMod p`, `(X d/dX)^[p−1]` kills the monomials with exponent divisible by `p` and fixes the others |
 | | `OddPowerVandermonde` 🆕 | `k^(p−1)` as an indicator; residue classes in `[−m, m]` biject onto `ZMod p`; Vandermonde weights isolating a monomial; `det [l^e]_{l ≤ (p−1)/2, e odd} ≠ 0` |
 | | `PolynomialCoprimality` 🆕 | The polynomial coprimality theorem: over `𝔽_q`, coprime `m`-tuples of monic polynomials of degrees `nᵢ ≥ 1` number `q^N − q^(N−m+1)`. |
+| `GHUX` | `WindowNulls` 🆕 | GHU X: the real binary form of two windows has a nontrivial zero iff the discriminant inequality holds. Only this criterion is formalized, not the infinitude of indistinguishable pairs. |
+| | `DipoleConverse` 🆕 | GHU X: constant `H` with vanishing sum of the `z_j` gives a vanishing dipole sum, and a counterexample shows the forward direction needs `J != 0`. The forward direction is not formalized. |
+| | `CurrentTriangle` 🆕 | GHU X: three scalar inequalities for weights in `[0,1]^3` and the construction of the two-current triangle matrix with prescribed proportions. The exact description of the admissible set is not formalized. |
+| | `SecantThree` 🆕 | GHU X: three intensities determine a point of the torus of pairs of unit complex numbers. The four-intensity lower bound is not formalized. |
 | `Geometry.Euclidean` | `WolstenholmeInequality` 🆕 | Wolstenholme's inequality `2yz cos A + 2zx cos B + 2xy cos C ≤ x² + y² + z²` when `A + B + C = π`, with the defect as a sum of two squares. |
 | `Geometry.Projective` | `Pappus` 🆕 | Pappus's hexagon theorem in homogeneous coordinates over any commutative ring, without non-degeneracy hypotheses (ideal-membership certificate). |
 | `GroupTheory.FiniteAbelian` | `OddCharacter` 🆕 | In a finite commutative group, a character `χ` with `χ s = −1` (`s² = 1`) trivial on `H` exists iff `s ∉ H`; odd characters of `(ZMod N)ˣ` trivial on `⟨u⟩` |
