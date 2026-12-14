@@ -802,3 +802,14 @@ public import Formalizations.Dynamics.Ducci.DucciVFilas
 public import Formalizations.Dynamics.Ducci.DucciIVIndex
 public import Formalizations.Dynamics.Ducci.DucciVUltimo
 public import Formalizations.Dynamics.Ducci.DucciVCount
+public import Formalizations.Dynamics.Ducci.DucciIIIRead
+public import Formalizations.Dynamics.Ducci.DucciIIITail
+public import Formalizations.Dynamics.Ducci.DucciIIIRecurrence
+public import Formalizations.Dynamics.Ducci.DucciIIIPalUniform
+public import Formalizations.Dynamics.Ducci.DucciIIIPalSupport
+public import Formalizations.Dynamics.Ducci.DucciIIIIndep
+public import Formalizations.Dynamics.Ducci.DucciIIIModmax
+public import Formalizations.Dynamics.Ducci.DucciIIIAsymLower
+public import Formalizations.Dynamics.Ducci.DucciIIIOddPi
+public import Formalizations.Dynamics.Ducci.DucciIIIMinkowski
+public import Formalizations.Dynamics.Ducci.DucciIIIAsymLimits
