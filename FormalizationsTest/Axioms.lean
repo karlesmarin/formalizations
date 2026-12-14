@@ -5140,3 +5140,6 @@ import Formalizations
 #print axioms DucciIVIndex.B_eq_multiples
 #print axioms DucciIVIndex.I_dvd
 #print axioms DucciIVIndex.I_dvd_of_dvd
+#print axioms DucciI.thm_four_two_pow_mul
+#print axioms DucciI.thm_four_pow_two
+#print axioms DucciI.thm_four_full

@@ -10,7 +10,7 @@ results.
 - ✅ No `sorry`, no `native_decide`, no new axioms (the only exceptions are the comparator challenges
   `FormalizationsTest/Comparator/Challenge*.lean`: they state the trusted statements with `sorry` by design, are not
   part of any build target, and `lake comparator` checks the solutions against them).
-  All 5131 main results depend only on the standard axioms
+  All 5134 main results depend only on the standard axioms
   (`propext`, `Classical.choice`, `Quot.sound`), checked by `scripts/check_axioms.sh` on every push (CI).
   The choice-free core of `SetTheory.Ordinal.Gentzen` depends on `propext` alone.
 - 🔬 Most files are the machine-checked core of a research note: the identities and finite certificates a paper
@@ -519,6 +519,7 @@ commitment; Lake does not enforce it.
 | | `StrongLoc` 🆕 | Ducci I: local identity and local data at a prime power for the strong-closure proposition (auxiliary). |
 | | `StrongArith` 🆕 | Ducci I: pairwise arithmetic of the local first returns for the strong-closure proposition (auxiliary). |
 | | `Strong` 🆕 | Ducci I: strong closure and first return on `ℤ_m^n` for `m` a product of prime powers `p^l` with `p ≡ -1 (mod n)`. |
+| | `FourFull` 🆕 | Ducci I: first return and closure classification in length four for every modulus. |
 | `FieldTheory.Finite` | `CartierOperator` 🆕 | Over `ZMod p`, `(X d/dX)^[p−1]` kills the monomials with exponent divisible by `p` and fixes the others |
 | | `OddPowerVandermonde` 🆕 | `k^(p−1)` as an indicator; residue classes in `[−m, m]` biject onto `ZMod p`; Vandermonde weights isolating a monomial; `det [l^e]_{l ≤ (p−1)/2, e odd} ≠ 0` |
 | | `PolynomialCoprimality` 🆕 | The polynomial coprimality theorem: over `𝔽_q`, coprime `m`-tuples of monic polynomials of degrees `nᵢ ≥ 1` number `q^N − q^(N−m+1)`. |
