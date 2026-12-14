@@ -10,7 +10,7 @@ results.
 - ✅ No `sorry`, no `native_decide`, no new axioms (the only exceptions are the comparator challenges
   `FormalizationsTest/Comparator/Challenge*.lean`: they state the trusted statements with `sorry` by design, are not
   part of any build target, and `lake comparator` checks the solutions against them).
-  All 5114 main results depend only on the standard axioms
+  All 5116 main results depend only on the standard axioms
   (`propext`, `Classical.choice`, `Quot.sound`), checked by `scripts/check_axioms.sh` on every push (CI).
   The choice-free core of `SetTheory.Ordinal.Gentzen` depends on `propext` alone.
 - 🔬 Most files are the machine-checked core of a research note: the identities and finite certificates a paper
@@ -489,6 +489,7 @@ commitment; Lake does not enforce it.
 | | `DucciIIISeven` 🆕 | Density of primes congruent to seven modulo eight under a complete splitting hypothesis. |
 | | `DucciIIISize` 🆕 | Shift counts and odd valuations for lengths coprime to the prime. |
 | | `DucciIIITower` 🆕 | Length-five fields with independent cyclotomic and radical levels. |
+| | `DucciIIIProjection` 🆕 | Ducci III: the projection `β ↦ β mod d` sends the realised shifts at length `n` into those at length `d ∣ n`. |
 | `Dynamics.Ducci.DucciI` | `Core` 🆕 | Ducci I: lifting step and iterated Frobenius core identity (auxiliary). |
 | | `Cyc` 🆕 | Ducci I: `D^((p^f-1)p^(l-1)) = H^(-p^(l-1))` on the cyclic part of `ℤ_{p^l}^n`; `H`-closedness. |
 | | `Stab` 🆕 | Ducci I: the images of `D` on tuples stabilize at `n Ω(m)` and equal the cyclic part (auxiliary). |

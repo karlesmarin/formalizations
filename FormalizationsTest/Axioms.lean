@@ -5123,3 +5123,5 @@ import Formalizations
 #print axioms GHUX.Windows.strict
 #print axioms GHUX.Windows.strictMono_quotient
 #print axioms GHUX.Windows.two_windows
+#print axioms DucciIIIProjection.mem_B_proj
+#print axioms DucciIIIProjection.proj_image_subset
