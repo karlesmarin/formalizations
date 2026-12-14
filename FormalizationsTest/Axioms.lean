@@ -5134,3 +5134,9 @@ import Formalizations
 #print axioms DucciV.readV
 #print axioms DucciV.filas_prime
 #print axioms DucciV.filas
+#print axioms DucciIVIndex.zero_mem
+#print axioms DucciIVIndex.add_mem
+#print axioms DucciIVIndex.I
+#print axioms DucciIVIndex.B_eq_multiples
+#print axioms DucciIVIndex.I_dvd
+#print axioms DucciIVIndex.I_dvd_of_dvd

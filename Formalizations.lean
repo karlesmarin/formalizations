@@ -759,3 +759,4 @@ public import Formalizations.Dynamics.Ducci.DucciI.Strong
 public import Formalizations.Dynamics.Ducci.DucciIIIProjection
 public import Formalizations.Dynamics.Ducci.DucciVProfile
 public import Formalizations.Dynamics.Ducci.DucciVFilas
+public import Formalizations.Dynamics.Ducci.DucciIVIndex
