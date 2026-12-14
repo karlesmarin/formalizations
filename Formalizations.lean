@@ -507,3 +507,11 @@ public import Formalizations.Dynamics.Ducci.DucciI.Three1
 public import Formalizations.Dynamics.Ducci.DucciI.Three2
 public import Formalizations.Dynamics.Ducci.DucciI.Three3
 public import Formalizations.Dynamics.Ducci.DucciI.Three4
+public import Formalizations.Dynamics.Ducci.DucciI.Ret
+public import Formalizations.Dynamics.Ducci.DucciI.Lift1
+public import Formalizations.Dynamics.Ducci.DucciI.Lift2
+public import Formalizations.Dynamics.Ducci.DucciI.Lift3
+public import Formalizations.Dynamics.Ducci.DucciI.Lift
+public import Formalizations.Dynamics.Ducci.DucciI.StrongLoc
+public import Formalizations.Dynamics.Ducci.DucciI.StrongArith
+public import Formalizations.Dynamics.Ducci.DucciI.Strong

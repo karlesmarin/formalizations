@@ -10,7 +10,7 @@ results.
 - ✅ No `sorry`, no `native_decide`, no new axioms (the only exceptions are the comparator challenges
   `FormalizationsTest/Comparator/Challenge*.lean`: they state the trusted statements with `sorry` by design, are not
   part of any build target, and `lake comparator` checks the solutions against them).
-  All 3537 main results depend only on the standard axioms
+  All 3562 main results depend only on the standard axioms
   (`propext`, `Classical.choice`, `Quot.sound`), checked by `scripts/check_axioms.sh` on every push (CI).
   The choice-free core of `SetTheory.Ordinal.Gentzen` depends on `propext` alone.
 - 🔬 Most files are the machine-checked core of a research note: the identities and finite certificates a paper
@@ -507,6 +507,14 @@ commitment; Lake does not enforce it.
 | | `Three2` 🆕 | Ducci I: length three, the cyclic part `{u · Σ v = 0}` and the relations `D^α = H^β` by parity of `α`. |
 | | `Three3` 🆕 | Ducci I: length three, divisibility of `(4^e-1)/3` and the order of 4 modulo `3u` (auxiliary). |
 | | `Three4` 🆕 | Ducci I: length three, first return `D^(2w) = H^w` for `m > 2` (`D = H^2` for `m = 2`) and strong closure iff `3 ∤ w`. |
+| | `Ret` 🆕 | Ducci I: the relations `D^α = H^β` on the cyclic part, the set of return exponents and the first return. |
+| | `Lift1` 🆕 | Ducci I: lifting relations from level `p^l` to `p^(l+1)`; first returns at levels `p` and `p^2` (auxiliary). |
+| | `Lift2` 🆕 | Ducci I: the binomial step, purity of `K` and the bridge between levels (auxiliary). |
+| | `Lift3` 🆕 | Ducci I: exact lifting step and Breuer's growth of the period (auxiliary). |
+| | `Lift` 🆕 | Ducci I: first return from `p` to `p^2` gains a factor `p` iff nonexceptional; for `n = 4` the exceptional primes are the Wieferich primes. |
+| | `StrongLoc` 🆕 | Ducci I: local identity and local data at a prime power for the strong-closure proposition (auxiliary). |
+| | `StrongArith` 🆕 | Ducci I: pairwise arithmetic of the local first returns for the strong-closure proposition (auxiliary). |
+| | `Strong` 🆕 | Ducci I: strong closure and first return on `ℤ_m^n` for `m` a product of prime powers `p^l` with `p ≡ -1 (mod n)`. |
 | `FieldTheory.Finite` | `CartierOperator` 🆕 | Over `ZMod p`, `(X d/dX)^[p−1]` kills the monomials with exponent divisible by `p` and fixes the others |
 | | `OddPowerVandermonde` 🆕 | `k^(p−1)` as an indicator; residue classes in `[−m, m]` biject onto `ZMod p`; Vandermonde weights isolating a monomial; `det [l^e]_{l ≤ (p−1)/2, e odd} ≠ 0` |
 | | `PolynomialCoprimality` 🆕 | The polynomial coprimality theorem: over `𝔽_q`, coprime `m`-tuples of monic polynomials of degrees `nᵢ ≥ 1` number `q^N − q^(N−m+1)`. |
