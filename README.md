@@ -10,7 +10,7 @@ results.
 - ✅ No `sorry`, no `native_decide`, no new axioms (the only exceptions are the comparator challenges
   `FormalizationsTest/Comparator/Challenge*.lean`: they state the trusted statements with `sorry` by design, are not
   part of any build target, and `lake comparator` checks the solutions against them).
-  All 3562 main results depend only on the standard axioms
+  All 5114 main results depend only on the standard axioms
   (`propext`, `Classical.choice`, `Quot.sound`), checked by `scripts/check_axioms.sh` on every push (CI).
   The choice-free core of `SetTheory.Ordinal.Gentzen` depends on `propext` alone.
 - 🔬 Most files are the machine-checked core of a research note: the identities and finite certificates a paper
@@ -636,6 +636,247 @@ commitment; Lake does not enforce it.
 | | `SubsetSumsAndRows` 🆕 | Growth of intervals of subset sums; `∑_{c≤m} c ε(c) ≡ (n² − 1)/8 (mod 2)` for signs `ε`, so it vanishes only if `(2/n) = 1` |
 | | `NoZeros` 🆕 | `∑_{n≤m} n (n/q) ≠ 0` for all `m ≥ 1` when `q = 179, 227` (the symbol extended completely multiplicatively with `χ(q) = 1`): a finite certificate checked by `decide +kernel` |
 | `NumberTheory.Zsqrtd` | `GaussianMoatLine` 🆕 | Gethner–Wagon–Wick: every line through two Gaussian integers contains points arbitrarily far from all Gaussian primes (CRT with split primes). |
+| `Physics.GHUX` | `ActivaAssembly` 🆕 | Conditional assembly of `th:activa` (GHU X, T10). |
+| | `ActivaMaster` 🆕 | `th:activa` (T10): consequences of `MasterBound`. |
+| | `ActivaStatement` 🆕 | Statement of `th:activa` (GHU X, T10): eight active moments. |
+| | `AnalyticMinor` 🆕 | Vanishing order of a minor with saturated support. |
+| | `Angle` 🆕 | Angle between two projections of equal rank. |
+| | `Angular` 🆕 | Angular bound for the neutrino exchange rate. |
+| | `BandBox` 🆕 | Inequalities for the coefficients of the ring with two insertions. |
+| | `BandCalculus` 🆕 | Derivatives and order of the level equation. |
+| | `BandPair` 🆕 | Order of poles and zeros of the two factors. |
+| | `BandPhase` 🆕 | Internal phase, number of roots and optimality. |
+| | `BandProfile` 🆕 | Multiset of orders and nondegenerate extrema. |
+| | `BandRegions` 🆕 | Separation of the branches and existence of extrema. |
+| | `BandSign` 🆕 | Signs and derivatives of the ratio of cubics. |
+| | `BoundaryChoice` 🆕 | Realization with local kernels and lepton bound. |
+| | `BoundaryMass` 🆕 | Determinant and norm of the projected masses. |
+| | `BoundaryProfile` 🆕 | Ranks of the two projections and normalized spectrum. |
+| | `BoundarySpace` 🆕 | Local kernels and normalized projections. |
+| | `Cayley` 🆕 | Sharp bound for the two Cayley components. |
+| | `Channel` 🆕 | Coefficients of an active channel. |
+| | `Chords` 🆕 | Unoriented chords and projective directions. |
+| | `Columns` 🆕 | Singular columns, projectors and finite selection. |
+| | `CondicionDeriv` 🆕 | Lower bound for the derivative of a product of separated linear factors (GHU X, T7). |
+| | `CondicionHolder` 🆕 | Hölder pieces of `th:condicion` (GHU X, T7). |
+| | `CondicionHolderMass` 🆕 | `O(m²)` when varying only `m` from `m = 0` (GHU X, T7, H3). |
+| | `CondicionLower` 🆕 | Lower bound of `th:condicion` (GHU X, T7, H2): from the rational data to the masses. |
+| | `CondicionMasses` 🆕 | Ordered masses and coefficients (GHU X, T7). |
+| | `CondicionPerturb` 🆕 | The masses depend in a Lipschitz way on the coefficients (GHU X, T7). |
+| | `CondicionRational` 🆕 | Rational part of the lower bound of `th:condicion` (GHU X, T7). |
+| | `CondicionRoots` 🆕 | Physical characteristic polynomial and its roots (GHU X, T7). |
+| | `CondicionStatement` 🆕 | Statement of `th:condicion` (GHU X, T7): cubic conditioning near the symmetry. |
+| | `CondicionUpperAlg` 🆕 | Algebraic steps of the upper bound of `th:condicion` (GHU X, T7, H1). |
+| | `Cone` 🆕 | Bi-Lipschitz criterion via the closed cone of directions. |
+| | `Controls` 🆕 | Exact controls of the grouping and of the arc. |
+| | `Dilation` 🆕 | Rational dilation of a real arrow. |
+| | `Directions` 🆕 | Two directions in the moments of the squared masses. |
+| | `EigenGram` 🆕 | Eigenvalues, Gram bounds and double multiplicity. |
+| | `Endpoints` 🆕 | Necessity of the endpoints of the singular spectrum. |
+| | `Envelope` 🆕 | Envelope with a given Takagi factorization. |
+| | `FarAbsorb` 🆕 | Absorption of the error of the far windows. |
+| | `FarCoefficient` 🆕 | Divided differences without minimal separation. |
+| | `FarError` 🆕 | Uniform error of a divided difference. |
+| | `FarMean` 🆕 | Mean value of a window of positive measure. |
+| | `FarRolle` 🆕 | Repeated Rolle for divided differences. |
+| | `FarStability` 🆕 | Bound for recovering eight moments with far readings. |
+| | `FarWeights` 🆕 | Exact weights and scale of the far readings. |
+| | `Flavours` 🆕 | Three triangles from the mixing rows. |
+| | `FoldAdjust` 🆕 | Triangular adjustment of the positive insertions. |
+| | `FoldBranch` 🆕 | Physical parameters for the secant. |
+| | `FoldContinuous` 🆕 | Continuity of the secant including the fiber at step zero. |
+| | `FoldCross` 🆕 | From the secant to an exact coincidence. |
+| | `FoldDiff` 🆕 | Fifth moment, difference without singularity. |
+| | `FoldMatch` 🆕 | Criterion for the seven readings to coincide. |
+| | `FoldMoments` 🆕 | Dependence of the sixth and seventh moments on the insertions. |
+| | `FoldOpen` 🆕 | Persistence of the interior of the box. |
+| | `FoldPrefix` 🆕 | Two interior parameters with seven equal moments. |
+| | `FoldQuadratic` 🆕 | Branch of the quadratic and sign change. |
+| | `FoldRead` 🆕 | The three moments of the fold geometry. |
+| | `FoldRegular` 🆕 | Continuity of the matrix readings without insertions. |
+| | `FoldSecant` 🆕 | Secant in the ring geometry. |
+| | `FoldSevenPair` 🆕 | Seven equal moments inside the T12 subbox. |
+| | `FoldTail` 🆕 | Three variable positions in the seventh row. |
+| | `Grading` 🆕 | Grading identity and bilinear estimate. |
+| | `GraphSpectrum` 🆕 | Equivalence with the Gram form and prescribed eigenvalues. |
+| | `Grouped` 🆕 | Loss when grouping spectral lines. |
+| | `Horn` 🆕 | Multiplicative converse in order three. |
+| | `Improper` 🆕 | Improper integral of the active block. |
+| | `Integrated` 🆕 | Kernel of the integrated response and phase remainder. |
+| | `InverseLipschitz` 🆕 | Lipschitz inverse of a full-rank injection on a compact set. |
+| | `Inversion` 🆕 | Inversion of the filter at one and two transfers. |
+| | `Kinematic` 🆕 | Maximum of the kinematic factor in the physical region. |
+| | `KinematicBound` 🆕 | Rational enclosure of the kinematic maximum. |
+| | `Krylov` 🆕 | Equivalence of samples and Krylov moments. |
+| | `KrylovBridge` 🆕 | Free factorization and observability of the network. |
+| | `Levi` 🆕 | The two sectors of SU(4) in Gelfand–Tsetlin coordinates. |
+| | `Light` 🆕 | Selection of light columns by spectral separation. |
+| | `LoopBenchmark` 🆕 | Cancellations of the nominal electron amplitude. |
+| | `LoopCol1` 🆕 | Active column of copy 1. |
+| | `LoopCol2` 🆕 | Active column of copy 2. |
+| | `LoopCol3` 🆕 | Active column of copy 3. |
+| | `LoopFiber` 🆕 | Closure of the triangle of phases. |
+| | `LoopGrowth` 🆕 | Numerator of the derivative of the cosine ratio. |
+| | `LoopHorner` 🆕 | Horner bounds with integers for the nominal point. |
+| | `LoopLift` 🆕 | The two projections and their angular lifts. |
+| | `LoopMatrix` 🆕 | Integer matrix of the three nominal rings. |
+| | `LoopNominal` 🆕 | Integer coordinates of the nominal point. |
+| | `LoopOrder` 🆕 | From the integer certificate to strict monotonicity. |
+| | `LoopRegions` 🆕 | Separation of the five transfer sectors. |
+| | `LoopSolve` 🆕 | Certificate of the active column of the resolvent. |
+| | `LoopTheorem` 🆕 | Two loops at the nominal point. |
+| | `LoopWindows` 🆕 | Two windows of triangles and no outer zero. |
+| | `Middle` 🆕 | Criterion for three ordered positive ratios. |
+| | `Minors` 🆕 | Complementary minors and diagonals with finite support. |
+| | `Monotonicity` 🆕 | Limit and average of the filter. |
+| | `MuestrasAbstract` 🆕 | Abstract assembly of `th:muestras` (GHU X, T12). |
+| | `MuestrasBridge` 🆕 | `Bridge mmin` from premises on the matrix (GHU X, T12). |
+| | `MuestrasCompact` 🆕 | Bounds by compactness (GHU X, T12, premise H2). |
+| | `MuestrasDeriv` 🆕 | H2 of T12: `DerivBound` (GHU X). |
+| | `MuestrasDerivE` 🆕 | Explicit derivatives of `Gfun` and their joint regularity (GHU X, T12, premise H2). |
+| | `MuestrasDesign` 🆕 | Dilation of a design of readings (GHU X, T12, `th:muestras`). |
+| | `MuestrasEven` 🆕 | H2 of T12, abstract part: even functions are Lipschitz in `hh^T`. |
+| | `MuestrasFinal` 🆕 | Assembly of `th:muestras` under the premises of the bridge (GHU X, T12). |
+| | `MuestrasLip` 🆕 | H2 of T12 (reduction): an observable even in `h = (α,β)` is Lipschitz in `(γ, hh^T)`. |
+| | `MuestrasLower` 🆕 | Lower bound under dilation and design constants (GHU X, T12). |
+| | `MuestrasModel` 🆕 | H1 of T12: `G(x) = K(1/x)/x`, smoothness and link (GHU X). |
+| | `MuestrasMoments` 🆕 | Moment identity of T12: `∂ₓ^k G(0)/k! = (-1)^k M_{k+1}` (GHU X). |
+| | `MuestrasParity` 🆕 | Parity `G(α,β) = G(-α,-β)` (GHU X, T12, premise H2). |
+| | `MuestrasSmooth` 🆕 | Joint regularity of `∂ₓᵏ G` in `(γ, h, x)` (GHU X, T12, premise H2). |
+| | `MuestrasStatement` 🆕 | Statement of `th:muestras` (GHU X, T12): eight far windows. |
+| | `MuestrasWindow` 🆕 | Reading windows and designs (GHU X, T12, `th:muestras`). |
+| | `Phase` 🆕 | Global recovery of two Majorana phases by polarization. |
+| | `Plane` 🆕 | Explicit rotation of two singular values. |
+| | `PlaneLifts` 🆕 | Two rotations and a triangular block of order three. |
+| | `PlaneOrder` 🆕 | Change of order and phase of the singular values. |
+| | `ProbeBaseline7` 🆕 | Reference moments of order 14. |
+| | `ProbeBaseline8` 🆕 | Reference moments of order 16. |
+| | `ProbeCost` 🆕 | Uniform control of normalized observables. |
+| | `ProbeDataCost` 🆕 | Uniform inversion bound from the physical data. |
+| | `ProbeEven` 🆕 | Control of coefficients and recovery of the two insertions. |
+| | `ProbeEvenPhysical` 🆕 | Even corrections with and without the Majorana sources. |
+| | `ProbeGeometry` 🆕 | Secant of the geometry with the crossed reading. |
+| | `ProbeGeometryCost` 🆕 | Control of the five geometric readings. |
+| | `ProbeIdentGeometry` 🆕 | Uniqueness of the geometry with physical measurements. |
+| | `ProbeIdentify` 🆕 | Injectivity of the probe on the physical box. |
+| | `ProbeIdentifySigned` 🆕 | Injectivity of the probe with the odd readings. |
+| | `ProbeInverse` 🆕 | Inversion with normalized data of the probe. |
+| | `ProbeLower` 🆕 | Example forcing the inverse quadratic cost. |
+| | `ProbeMeasure` 🆕 | Physical observables and reduced coordinates of the probe. |
+| | `ProbeMoments` 🆕 | First moments of the portal. |
+| | `ProbeNormalize` 🆕 | Cost of normalizing by the active portal. |
+| | `ProbeOdd` 🆕 | Reconstruction with the two odd readings. |
+| | `ProbeOddPhysical` 🆕 | The odd moments eleven and thirteen. |
+| | `ProbeOptimal` 🆕 | Norms of the exterior product and optimal order of the inversion. |
+| | `ProbePhysical` 🆕 | The probe and the first moment of the physical matrix. |
+| | `ProbePoint` 🆕 | The box and the two rank-one corrections. |
+| | `ProbeRead` 🆕 | Recovery of the geometry from crossed data. |
+| | `ProbeReference` 🆕 | Variation of the normalized reference moments. |
+| | `ProbeSecant` 🆕 | Admissible secants of the two breaking parameters. |
+| | `ProbeSignedCost` 🆕 | Stability of the probe with the odd readings. |
+| | `ProbeStability` 🆕 | Global stability of the seven even observables. |
+| | `ProbeVaries` 🆕 | Variation of observables with respect to a cost. |
+| | `ProbeWalks` 🆕 | Exact projection up to the eighth power moment. |
+| | `ProbeWalks56` 🆕 | Active powers of orders 5 and 6. |
+| | `ProbeWalks78` 🆕 | Active powers of orders 7 and 8. |
+| | `Propagator` 🆕 | From the physical propagator to the signed minors. |
+| | `Radiative` 🆕 | Sign of the correction by one source. |
+| | `Rank` 🆕 | Rank of the integrated correction and Krylov matrix. |
+| | `RayCubic` 🆕 | Cubic factorization and lengths of the three lines. |
+| | `Rays` 🆕 | Count by three lines and sign test. |
+| | `Readings` 🆕 | Real kernel of four intensities on two windows. |
+| | `Relative` 🆕 | Inversion without absolute scale. |
+| | `Residual` 🆕 | How much breaking of X suffices to annul the character defect. |
+| | `Resolvent` 🆕 | From the mass block to the measured response. |
+| | `ResolventSamples` 🆕 | Residues of the resolvent and distinct samples. |
+| | `RingBridge` 🆕 | Identity of the ring propagator with two insertions. |
+| | `RingMatrix` 🆕 | The four determinants of the ring from its edges. |
+| | `RingWitness` 🆕 | Radiative signs in the five-site ring. |
+| | `RingZeros` 🆕 | Disjoint zeros and sign order of the ring copies. |
+| | `RootPerturbation` 🆕 | Quantitative perturbation of simple roots. |
+| | `Secant` 🆕 | Secant and tangent directions of the phase torus. |
+| | `Sector` 🆕 | Open half-plane, inversion and compression. |
+| | `SectorCore` 🆕 | Compression of sources by Woodbury and Schur complement. |
+| | `SectorPhysical` 🆕 | From the block with phase to the physical propagator. |
+| | `SectorSites` 🆕 | Conservative network by site signs. |
+| | `SectorWitness` 🆕 | Single-channel counterexample for every list without half-plane. |
+| | `Separation` 🆕 | Separation of the origin and construction of cancellation weights. |
+| | `Shift` 🆕 | Normal resolvent and loss when separating the active component. |
+| | `SieteAlgebra` 🆕 | Algebra of differences of `th:siete` (GHU X, T9). |
+| | `SieteBridge` 🆕 | Bridge of the traces with the normalized formulas (GHU X, T9, gap H2). |
+| | `SieteChain` 🆕 | Chain rules for `W` and `Yf` (GHU X, T9, gap H4(c)). |
+| | `SieteCore` 🆕 | Real core of `th:siete` (GHU X, T9). |
+| | `SieteDeriv` 🆕 | Injectivity of the derivative of `dataMap` (GHU X, T9, gap H4(b,c)). |
+| | `SieteDirec` 🆕 | Directional derivatives of the seven data (GHU X, T9, gap H4(c)). |
+| | `SieteDirec2` 🆕 | Kernel of the derivative, real part (GHU X, T9, gap H4(c)). |
+| | `SieteFinal` 🆕 | `th:siete` (GHU X, T9): faithful statements and proofs. |
+| | `SieteInf` 🆕 | Infinitesimal core of `th:siete` (GHU X, T9, gap H4(c)). |
+| | `SieteKernel` 🆕 | Kernel vector of the derivative of `dataMap` (GHU X, T9, gap H4(c)). |
+| | `SieteLipschitz` 🆕 | Lipschitz inverse of `th:siete` by compactness (GHU X, T9, gap H4). |
+| | `SieteMVT` 🆕 | Mean value of `W` along the segment (GHU X, T9, gap H3). |
+| | `SieteMain` 🆕 | Assembly of `siete_injective` (GHU X, T9). |
+| | `SieteMargins` 🆕 | Margins of `th:siete` (GHU X, T9). |
+| | `SieteMoments` 🆕 | Bridge of the active moments (GHU X, T9, gap H2, moments part). |
+| | `SieteScale` 🆕 | Homogeneity of `dataMap` in `f` (GHU X, T9, gap H4(c)). |
+| | `SieteSmooth` 🆕 | `dataMap` is smooth (GHU X, T9, gap H4(b)). |
+| | `SieteStatement` 🆕 | Statement of `th:siete` (GHU X, T9): seven data for seven parameters. |
+| | `SieteTraces` 🆕 | Bridge of the traces (GHU X, T9, gap H2, traces part). |
+| | `SingularModel` 🆕 | Singular realization with three local rows. |
+| | `Slopes` 🆕 | Local slopes and attainable exponents. |
+| | `SmithBinet` 🆕 | Minimal orders of minors and matrix products. |
+| | `SmithCompression` 🆕 | Doubling of the Smith exponents by sectorial compression. |
+| | `SmithFrame` 🆕 | Analytic frame of a minor of minimal order. |
+| | `SmithNetwork` 🆕 | Local orders of the physical response. |
+| | `SmithOrder` 🆕 | Real orders of complex germs and matrices. |
+| | `SoloElimination` 🆕 | Exclusion of collisions for eight moments. |
+| | `SoloOuter` 🆕 | Bound for recovering the insertions from their exterior product. |
+| | `Sparse` 🆕 | Laplace expansion for the four sparse minors. |
+| | `SpectralBaseline` 🆕 | Conservative spectrum and separation of thirteen eigenvalues. |
+| | `SpectralCenter` 🆕 | The fourteen coordinates from the thirteen rows. |
+| | `SpectralCoefficients` 🆕 | Physical coefficients and centered coordinates. |
+| | `SpectralCore` 🆕 | What the orders nine, ten and eleven distinguish. |
+| | `SpectralElimination` 🆕 | Exact elimination of the first five rows. |
+| | `SpectralExact` 🆕 | Exact inversion from the ordered masses. |
+| | `SpectralFirst` 🆕 | Rational spectral windows. First boundary. |
+| | `SpectralFloor` 🆕 | Rational spectral windows. Lower threshold. |
+| | `SpectralForm` 🆕 | Homogeneous coordinate in t and polynomial of six roots. |
+| | `SpectralHermitian` 🆕 | The Hermitian matrix before and after the insertions. |
+| | `SpectralHigh` 🆕 | Rational spectral windows. Regions between levels and upper end. |
+| | `SpectralIntervals` 🆕 | Six roots separated by open intervals. |
+| | `SpectralLower` 🆕 | Rational spectral windows. First double level. |
+| | `SpectralMasses` 🆕 | Interlacing by absolute value. |
+| | `SpectralNewton` 🆕 | Newton identities with scale. |
+| | `SpectralOptimal` 🆕 | The two thresholds are necessary. |
+| | `SpectralOrdered` 🆕 | Interlacing the list of roots with the spectral basis. |
+| | `SpectralParameters` 🆕 | Coordinates of the real box and centered polynomial. |
+| | `SpectralPolar` 🆕 | Control of signs by rational polarization. |
+| | `SpectralPrefix` 🆕 | Prefixes of powers, observables and center. |
+| | `SpectralRows` 🆕 | Resolvent and moments on the reduced spectrum. |
+| | `SpectralScale` 🆕 | The four initial quotients of the inversion. |
+| | `SpectralSingular` 🆕 | The six singular values of D and the uniform separation. |
+| | `SpectralSlots` 🆕 | Characteristic polynomial of the thirteen fields. |
+| | `SpectralUpper` 🆕 | Rational spectral windows. Second double level. |
+| | `SpectralWeyl` 🆕 | Monotonicity by quadratic forms in an ordered basis. |
+| | `Support` 🆕 | Vanishing on the support of the matrix integral. |
+| | `ThreeBranches` 🆕 | Classification of three families by the local slopes. |
+| | `TreeRate` 🆕 | From the mass matrix to the unpolarized integral. |
+| | `Triangles` 🆕 | Integral obstruction by orbit of weights and conservation of the chiral index. |
+| | `TriangularChart` 🆕 | Regular charts in dimension three. |
+| | `UpperBounds` 🆕 | T7. Scalar bounds on the box open by s > 0. |
+| | `UpperBox` 🆕 | T7. Boundedness on the box and scale margins. |
+| | `UpperCenter` 🆕 | T7. Change of scale and origin up to order eleven. |
+| | `UpperDivision` 🆕 | T7. First monic division. |
+| | `UpperFinal` 🆕 | T7. Last coordinates and margin of the inverse. |
+| | `UpperInsertions` 🆕 | T7. Identification of the two insertions without individual singularity. |
+| | `UpperNewton` 🆕 | T7. From the ordered masses to the thirteen coefficients. |
+| | `UpperPortal` 🆕 | T7. Recovery of the portal from orders nine to eleven. |
+| | `UpperProof` 🆕 | T7. Global bound of the inverse of the ordered masses. |
+| | `UpperRate` 🆕 | T7. Arithmetic of the uniform estimates. |
+| | `UpperScale` 🆕 | T7. Stable choice of the scale. |
+| | `UpperSmall` 🆕 | T7. Increments and losses of powers. |
+| | `WindowContinuity` 🆕 | Continuity of the two-window kernel. |
+| | `WindowKernel` 🆕 | Strict order of the responses of two windows. |
+| | `Windows` 🆕 | Two windows with unknown gain. |
 | `Physics.Particles.GaugeHiggsUnification` | `NotchCentreCharge` 🆕 | The bialternant `N = det (yᵢ^{μⱼ})` of `s_λ(1, −1, t, t⁻¹)` over `ℤ[T;T⁻¹]` vanishes iff `Odd b ∧ ((Odd a ∧ Odd c) ∨ a = c)`; `D(−t) = (−1)^{a+2b+3c} D(t)`; degenerate irreps have even centre charge `a + 2b + 3c` |
 | | `NotchDecoupling` 🆕 | The leading curvature `𝒟 = π² (∑_{m ≡ 2 (4)} m² δ(m) − ∑_{m ≡ 0 (4)} m² δ(m))` is linear in `δ` and vanishes when `δ = 0` on even levels, so the fermion sector decouples; on `range (2N)` it is `−4π² ∑ (−1)^{m'} m'² δ(2m')` |
 | | `BlindCount` 🆕 | The blind set in partition coordinates (two branches) equals `N = 0`; `l₁` is odd on it; the shell `l₁ = 2k+1` has `⌈(k+1)²/2⌉` blind partitions |
