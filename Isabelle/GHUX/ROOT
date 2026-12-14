@@ -1,0 +1,4 @@
+(* Session GHU_X_Overlap: classification of the maxima of the two-pair overlap profile, from the closed Gram formulas. *)
+session GHU_X_Overlap = HOL +
+  options [quick_and_dirty = false, threads = 2, timeout = 95]
+  theories GHU_Peaks GHU_Profile GHU_Rational GHU_Split GHU_Physical GHU_Controls GHU_Audit

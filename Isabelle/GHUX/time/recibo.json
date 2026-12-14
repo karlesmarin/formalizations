@@ -1,0 +1,85 @@
+{
+  "sesion": "GHU_X_Time",
+  "imagen": "makarius/isabelle:Isabelle2026",
+  "id_imagen": "sha256:d6e7b8995f30a7e33172b750a1db9f5d46d39d8dcd59303c2390df4fdd5dae93",
+  "opciones": {
+    "threads": 2,
+    "cpus": 1,
+    "memory": "4200m",
+    "maxheap": 2350,
+    "quick_and_dirty": false,
+    "network": "none",
+    "pull": "never"
+  },
+  "sha256_utf8_lf": {
+    "ROOT": "d05fbef1cd56c16eb5d4330c5f85ce1d7030198e936fc8176c926f801da9fb3e",
+    "GHU_Peaks.thy": "5f78c57f8c34c34071440a3f9d9cd1031509b9f77d585af452a1b6dafe00d82d",
+    "GHU_Profile.thy": "5f19fa954c2e88fc0a08a718c4db3c267ceee4f4bdc8e666e46b28f3a3118339",
+    "GHU_Rational.thy": "a98de8f220cd08bc441f18e98e6563a0448335a7617280328b3dcf46df970f8e",
+    "GHU_Split.thy": "ad948a2fdf466a1254774cc6312bac1575588c7e239285f6b349d01db769afe3",
+    "GHU_Physical.thy": "fdfb895ae7f704bc3d0f48cc6b408427cb58a59a8a3a1553fdc6434c177b9b0c",
+    "GHU_Controls.thy": "7cd693dd001343940009d7853910633d8a091368c71809ecfd86772ad5c270a2",
+    "GHU_Audit.thy": "40609b399dcd7fdf8608b0d9803fb28ad8ae0a8d852ef88192c4fe57d32f09bc",
+    "time/ROOT": "371142d7ed75d834c4e652546b3347f951888fcc07712f7b0079a1584b400038",
+    "time/GHU_Time.thy": "cad9f883eca6cea94103335ac16386f8ce589938a58e60574fb5af573a4a2bb0",
+    "time/GHU_Time_Audit.thy": "22cc91dd152fc320899ce6ed4e0c55e99a80d8d12ff49d7bcc0b97b26cf1f28f"
+  },
+  "afp_laplace_transform_sha256_utf8_lf": {
+    "ROOT": "e920a68cf6881afd58d327219f59294811313c9cd3f98595650d404337b3734f",
+    "Laplace_Transform_Library.thy": "de973405a2f1339e1524646c13d6fd94db01acee110897ee9d91fb0631e19310",
+    "Piecewise_Continuous.thy": "dbb83969408481b4cf163bd328b761db7af57b2a9c915a7dc66587d712b4c76d",
+    "Existence.thy": "3538536d67ccd4b1c6a036d765a2ad5039463ef1f614e9aa3886316991e8f14a"
+  },
+  "base": "Propagación diagonal, aceptación constante y cuatro parámetros positivos.",
+  "dominio": "Tiempo propio t > 0 y t >= 0. Centros reales, maximización en D >= 0.",
+  "alcance": "Derivación SS y OS. Clasificación de máximos para el solapamiento SS.",
+  "positivo": {
+    "exit": 0,
+    "resultado": "Finished GHU_X_Time",
+    "teorias": [
+      "GHU_X_Overlap.GHU_Peaks",
+      "GHU_X_Overlap.GHU_Profile",
+      "GHU_X_Overlap.GHU_Rational",
+      "GHU_X_Overlap.GHU_Split",
+      "GHU_X_Overlap.GHU_Physical",
+      "Laplace_Transform.Laplace_Transform_Library",
+      "Laplace_Transform.Piecewise_Continuous",
+      "Laplace_Transform.Existence",
+      "GHU_X_Time.GHU_Time",
+      "GHU_X_Time.GHU_Time_Audit"
+    ]
+  },
+  "oraculos_transitivos": {
+    "ghu_pairs.s_re": [],
+    "ghu_pairs.wave_pair": [],
+    "ghu_pairs.exp_pair_sum": [],
+    "ghu_pairs.shifted_pair": [],
+    "ghu_pairs.product_sines": [],
+    "ghu_pairs.two_denominators": [],
+    "ghu_pairs.gram_time_closed": [],
+    "ghu_pairs.gram_time_open": [],
+    "temporal_diagonal": [],
+    "ghu_pairs.time_overlap": [],
+    "ghu_pairs.time_overlap_function": [],
+    "ghu_pairs.time_classification": [],
+    "ghu_pairs.os_two_denominators": [],
+    "ghu_pairs.os_wave_pair": [],
+    "ghu_pairs.product_cosines": [],
+    "ghu_pairs.os_time_closed": [],
+    "ghu_pairs.os_time_open": [],
+    "os_diagonal": [],
+    "single_pair_ratio": []
+  },
+  "negativo": {
+    "exit": 1,
+    "resultado": "rechazados en GHU_Time.thy",
+    "lineas": {
+      "omitir la conjugación de la onda k": 36,
+      "quitar el factor 2 del numerador OS": 191
+    },
+    "consecuencias": {
+      "diagonal OS sin el factor 2": 250
+    },
+    "sha256_copia_mutada": "13cab80fb30d6326a013d78eb60874d7826b4b2dfdfc79bc840f039b00c200a9"
+  }
+}

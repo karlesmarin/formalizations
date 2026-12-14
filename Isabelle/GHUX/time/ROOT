@@ -1,0 +1,5 @@
+(* Session GHU_X_Time: proper-time integrals of the wave products, and the maxima of the equal-charge overlap derived from them. *)
+session GHU_X_Time = "HOL-Analysis" +
+  options [quick_and_dirty = false, threads = 2, timeout = 190]
+  sessions GHU_X_Overlap Laplace_Transform
+  theories GHU_Time GHU_Time_Audit
