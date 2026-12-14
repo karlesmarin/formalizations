@@ -10,7 +10,7 @@ results.
 - ✅ No `sorry`, no `native_decide`, no new axioms (the only exceptions are the comparator challenges
   `FormalizationsTest/Comparator/Challenge*.lean`: they state the trusted statements with `sorry` by design, are not
   part of any build target, and `lake comparator` checks the solutions against them).
-  All 5134 main results depend only on the standard axioms
+  All 5413 main results depend only on the standard axioms
   (`propext`, `Classical.choice`, `Quot.sound`), checked by `scripts/check_axioms.sh` on every push (CI).
   The choice-free core of `SetTheory.Ordinal.Gentzen` depends on `propext` alone.
 - 🔬 Most files are the machine-checked core of a research note: the identities and finite certificates a paper
@@ -750,6 +750,45 @@ commitment; Lake does not enforce it.
 | | `MuestrasSmooth` 🆕 | Joint regularity of `∂ₓᵏ G` in `(γ, h, x)` (GHU X, T12, premise H2). |
 | | `MuestrasStatement` 🆕 | Statement of `th:muestras` (GHU X, T12): eight far windows. |
 | | `MuestrasWindow` 🆕 | Reading windows and designs (GHU X, T12, `th:muestras`). |
+| | `PesoAlgebra` 🆕 | Difference identities of the appendix of `lem:peso` (GHU X, T8). |
+| | `PesoBounds` 🆕 | Bounds on the means of two points of the box (GHU X, T8). |
+| | `PesoBox` 🆕 | From the box `Box` to the numerical hypotheses of the margins (GHU X, T8). |
+| | `PesoDefs` 🆕 | Definitions of `lem:peso` and `th:peso` (GHU X, T8). |
+| | `PesoDet` 🆕 | Determinant of the 2×2 system of `lem:peso` between two points of the box (GHU X, T8). |
+| | `PesoDet2` 🆕 | Bounds on `ω` and `ΔH` between two points of the box (GHU X, T8). |
+| | `PesoDet3` 🆕 | `XZ + YW > 0.1` and vanishing of `δ, ω` between two points of the box (GHU X, T8). |
+| | `PesoDet4` 🆕 | `XZ + YW > 0.1` and vanishing of `δ, ω` between two points of the box (GHU X, T8). |
+| | `PesoDual1` 🆕 | `th:peso` (2), generic data map over an `ℝ`-algebra (GHU X, T8). |
+| | `PesoDual10` 🆕 | `th:peso` (2), kernel of the differential: case `α = β = 0` (GHU X, T8). |
+| | `PesoDual2` 🆕 | `th:peso` (2), link with `Parameters` (GHU X, T8). |
+| | `PesoDual3` 🆕 | `th:peso` (2), naturality and derivative by dual numbers (GHU X, T8). |
+| | `PesoDual4` 🆕 | `th:peso` (2), reading identities over a commutative ring (GHU X, T8). |
+| | `PesoDual5` 🆕 | `th:peso` (2), kernel of the differential at `S > 0` (GHU X, T8). |
+| | `PesoDual6` 🆕 | `th:peso` (2), `S > 0`: scale (GHU X, T8). |
+| | `PesoDual7` 🆕 | `th:peso` (2), `S > 0`: centre and insertions (GHU X, T8). |
+| | `PesoDual8` 🆕 | `th:peso` (2), kernel of the differential: case `S > 0` (GHU X, T8). |
+| | `PesoDual9` 🆕 | `th:peso` (2), kernel of the differential: face `α + β = 0` (GHU X, T8). |
+| | `PesoInj` 🆕 | Injectivity of `phi` on `ConsBox` (GHU X, T8). |
+| | `PesoInjPos` 🆕 | `th:peso` (2), case `S = α+β > 0` (GHU X, T8). |
+| | `PesoLem` 🆕 | `lem:peso` complete (GHU X, T8). |
+| | `PesoLink` 🆕 | Link between `phi` and the centred coefficients `C_i` (GHU X, T8). |
+| | `PesoLip` 🆕 | `th:peso` (1), global Lipschitz inverse (GHU X, T8). |
+| | `PesoLip2` 🆕 | `th:peso` (1), global Lipschitz inverse: assembly (GHU X, T8). |
+| | `PesoLip3` 🆕 | `th:peso` (2), global Lipschitz inverse with insertions (GHU X, T8). |
+| | `PesoLip4` 🆕 | `th:peso` (2), global Lipschitz inverse with insertions: assembly (GHU X, T8). |
+| | `PesoLipChain` 🆕 | Newton with bounds: from the sums `s_k` to the coefficients `e_k` (GHU X, T8). |
+| | `PesoMargins` 🆕 | Margins of the appendix of `lem:peso` (GHU X, T8). |
+| | `PesoMeans` 🆕 | Means of two points `ptOf` and their bounds (GHU X, T8). |
+| | `PesoMin1` 🆕 | `th:peso` (1), minimality of the first prefix, conditional on the domain bridge (GHU X, T8). |
+| | `PesoNewtonR` 🆕 | Real Newton for the conservative case (GHU X, T8). |
+| | `PesoRank` 🆕 | Second part of `lem:peso`: rank five of the differential (GHU X, T8). |
+| | `PesoStatement` 🆕 | Statements of `lem:peso` and `th:peso` (GHU X, T8). |
+| | `PesoSys` 🆕 | From the relations `ΔC_i` to the formulas for `Δg`, `ΔI` and the second row (GHU X, T8). |
+| | `PesoTan` 🆕 | Kernel vectors of the differential of `phi` at `H = 1` (GHU X, T8). |
+| | `PesoTanCore` 🆕 | Tangent version of the 2×2 system of `lem:peso` (GHU X, T8). |
+| | `PesoThm1` 🆕 | `th:peso` (1), determination (GHU X, T8). |
+| | `PesoThm2Closed` 🆕 | `th:peso` (2), determination with insertions (GHU X, T8). |
+| | `PesoTraces` 🆕 | From the prefix of even power sums to the data of `phi` (GHU X, T8). |
 | | `Phase` 🆕 | Global recovery of two Majorana phases by polarization. |
 | | `Plane` 🆕 | Explicit rotation of two singular values. |
 | | `PlaneLifts` 🆕 | Two rotations and a triangular block of order three. |
