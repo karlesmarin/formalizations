@@ -757,3 +757,5 @@ public import Formalizations.Dynamics.Ducci.DucciI.StrongLoc
 public import Formalizations.Dynamics.Ducci.DucciI.StrongArith
 public import Formalizations.Dynamics.Ducci.DucciI.Strong
 public import Formalizations.Dynamics.Ducci.DucciIIIProjection
+public import Formalizations.Dynamics.Ducci.DucciVProfile
+public import Formalizations.Dynamics.Ducci.DucciVFilas

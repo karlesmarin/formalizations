@@ -5125,3 +5125,12 @@ import Formalizations
 #print axioms GHUX.Windows.two_windows
 #print axioms DucciIIIProjection.mem_B_proj
 #print axioms DucciIIIProjection.proj_image_subset
+#print axioms DucciV.Cond
+#print axioms DucciV.ofTuple
+#print axioms DucciV.cond_iff
+#print axioms DucciV.height
+#print axioms DucciV.rowE
+#print axioms DucciV.gens
+#print axioms DucciV.readV
+#print axioms DucciV.filas_prime
+#print axioms DucciV.filas
