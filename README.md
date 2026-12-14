@@ -10,7 +10,7 @@ results.
 - ✅ No `sorry`, no `native_decide`, no new axioms (the only exceptions are the comparator challenges
   `FormalizationsTest/Comparator/Challenge*.lean`: they state the trusted statements with `sorry` by design, are not
   part of any build target, and `lake comparator` checks the solutions against them).
-  All 3491 main results depend only on the standard axioms
+  All 3537 main results depend only on the standard axioms
   (`propext`, `Classical.choice`, `Quot.sound`), checked by `scripts/check_axioms.sh` on every push (CI).
   The choice-free core of `SetTheory.Ordinal.Gentzen` depends on `propext` alone.
 - 🔬 Most files are the machine-checked core of a research note: the identities and finite certificates a paper
@@ -489,6 +489,24 @@ commitment; Lake does not enforce it.
 | | `DucciIIISeven` 🆕 | Density of primes congruent to seven modulo eight under a complete splitting hypothesis. |
 | | `DucciIIISize` 🆕 | Shift counts and odd valuations for lengths coprime to the prime. |
 | | `DucciIIITower` 🆕 | Length-five fields with independent cyclotomic and radical levels. |
+| `Dynamics.Ducci.DucciI` | `Core` 🆕 | Ducci I: lifting step and iterated Frobenius core identity (auxiliary). |
+| | `Cyc` 🆕 | Ducci I: `D^((p^f-1)p^(l-1)) = H^(-p^(l-1))` on the cyclic part of `ℤ_{p^l}^n`; `H`-closedness. |
+| | `Stab` 🆕 | Ducci I: the images of `D` on tuples stabilize at `n Ω(m)` and equal the cyclic part (auxiliary). |
+| | `Basic` 🆕 | Ducci I: the shifts of the basic vector `D^N e₁` generate `K`; relations on `g` versus on `K`. |
+| | `CorK` 🆕 | Ducci I: the cyclic part as the kernel of the alternating sum when the modulus is coprime to the length (auxiliary). |
+| | `ThmC` 🆕 | Ducci I: `D^φ(p^l) = H^((-1)^l)` for `n = 2^h`; the competing formula fails for `(4,9)`, `(4,3)`, `(4,12)`. |
+| | `Clos` 🆕 | Ducci I: closure notions as relations `D^α = H^β` on the cyclic part (auxiliary). |
+| | `Four` 🆕 | Ducci I: length four, parametrization of the cyclic part for odd moduli (auxiliary). |
+| | `FourThm` 🆕 | Ducci I: length four, odd modulus: first return `D^(2E) = H^(E+2δ)` (auxiliary). |
+| | `FourExt` 🆕 | Ducci I: length four, the exponent `E` against the order of 2 (auxiliary). |
+| | `FourEven` 🆕 | Ducci I: length four, even moduli and powers of two (auxiliary). |
+| | `First` 🆕 | Ducci I: for `n = 4`, `m = p^l`, `p ≡ 3 (mod 4)`: universal period `8t`, first nonidentity rotation at `2t`. |
+| | `CrtGen` 🆕 | Ducci I: generalized Chinese remainder theorem for pairwise compatible, non-coprime moduli. |
+| | `Crit` 🆕 | Ducci I: `D^α = H^β` on `K(ℤ_m^n)` iff it holds on each prime-power factor; CRT existence and least exponent. |
+| | `Three1` 🆕 | Ducci I: length three, the formula `D^(2e) v = H^e v + ((4^e-1)/3)(Σ v)(1,1,1)` (auxiliary). |
+| | `Three2` 🆕 | Ducci I: length three, the cyclic part `{u · Σ v = 0}` and the relations `D^α = H^β` by parity of `α`. |
+| | `Three3` 🆕 | Ducci I: length three, divisibility of `(4^e-1)/3` and the order of 4 modulo `3u` (auxiliary). |
+| | `Three4` 🆕 | Ducci I: length three, first return `D^(2w) = H^w` for `m > 2` (`D = H^2` for `m = 2`) and strong closure iff `3 ∤ w`. |
 | `FieldTheory.Finite` | `CartierOperator` 🆕 | Over `ZMod p`, `(X d/dX)^[p−1]` kills the monomials with exponent divisible by `p` and fixes the others |
 | | `OddPowerVandermonde` 🆕 | `k^(p−1)` as an indicator; residue classes in `[−m, m]` biject onto `ZMod p`; Vandermonde weights isolating a monomial; `det [l^e]_{l ≤ (p−1)/2, e odd} ≠ 0` |
 | | `PolynomialCoprimality` 🆕 | The polynomial coprimality theorem: over `𝔽_q`, coprime `m`-tuples of monic polynomials of degrees `nᵢ ≥ 1` number `q^N − q^(N−m+1)`. |
