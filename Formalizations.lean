@@ -840,3 +840,4 @@ public import Formalizations.GHUX.DipoleConverse
 public import Formalizations.GHUX.CurrentTriangle
 public import Formalizations.GHUX.SecantThree
 public import Formalizations.GHUX.PairTest
+public import Formalizations.GHUX.SignIdentity

@@ -5578,3 +5578,6 @@ import Formalizations
 #print axioms DucciIIIPalTail.tail_unrestricted
 #print axioms DucciIIIBoxes.smul_mem_of_dual_killed
 #print axioms DucciIIIBoxes.mem_of_forall_dual
+#print axioms GHUX.SignIdentity.sign_identity
+#print axioms GHUX.SignIdentity.sign_blocks
+#print axioms GHUX.SignIdentity.sign_nonneg
