@@ -813,6 +813,14 @@ public import Formalizations.Dynamics.Ducci.DucciIIIAsymLower
 public import Formalizations.Dynamics.Ducci.DucciIIIOddPi
 public import Formalizations.Dynamics.Ducci.DucciIIIMinkowski
 public import Formalizations.Dynamics.Ducci.DucciIIIAsymLimits
+public import Formalizations.Dynamics.Ducci.DucciIVOdd
+public import Formalizations.Dynamics.Ducci.DucciIVTower
+public import Formalizations.Dynamics.Ducci.DucciIVLocal
+public import Formalizations.Dynamics.Ducci.DucciIVDistribution
+public import Formalizations.Dynamics.Ducci.DucciIVProp90
+public import Formalizations.Dynamics.Ducci.DucciIVCert30
+public import Formalizations.Dynamics.Ducci.DucciIVSeparate
+public import Formalizations.Dynamics.Ducci.DucciIVWitnesses18
 public import Formalizations.GHUX.WindowNulls
 public import Formalizations.GHUX.DipoleConverse
 public import Formalizations.GHUX.CurrentTriangle
