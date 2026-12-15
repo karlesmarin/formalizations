@@ -5581,3 +5581,7 @@ import Formalizations
 #print axioms GHUX.SignIdentity.sign_identity
 #print axioms GHUX.SignIdentity.sign_blocks
 #print axioms GHUX.SignIdentity.sign_nonneg
+#print axioms GHUX.Defect.defect_necessary
+#print axioms GHUX.Defect.defect_sufficient
+#print axioms GHUX.Defect.complement_eq
+#print axioms GHUX.Defect.exists_factor

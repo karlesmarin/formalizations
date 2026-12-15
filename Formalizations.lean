@@ -841,3 +841,4 @@ public import Formalizations.GHUX.CurrentTriangle
 public import Formalizations.GHUX.SecantThree
 public import Formalizations.GHUX.PairTest
 public import Formalizations.GHUX.SignIdentity
+public import Formalizations.GHUX.Defect

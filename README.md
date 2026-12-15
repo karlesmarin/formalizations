@@ -10,7 +10,7 @@ results.
 - ✅ No `sorry`, no `native_decide`, no new axioms (the only exceptions are the comparator challenges
   `FormalizationsTest/Comparator/Challenge*.lean`: they state the trusted statements with `sorry` by design, are not
   part of any build target, and `lake comparator` checks the solutions against them).
-  All 5572 main results depend only on the standard axioms
+  All 5576 main results depend only on the standard axioms
   (`propext`, `Classical.choice`, `Quot.sound`), checked by `scripts/check_axioms.sh` on every push (CI).
   The choice-free core of `SetTheory.Ordinal.Gentzen` depends on `propext` alone.
 - 🔬 Most files are the machine-checked core of a research note: the identities and finite certificates a paper
@@ -559,6 +559,7 @@ commitment; Lake does not enforce it.
 | | `SecantThree` 🆕 | GHU X: three intensities determine a point of the torus of pairs of unit complex numbers. The four-intensity lower bound is not formalized. |
 | | `PairTest` 🆕 | GHU X: for a PPT trace-one two-arm state, a single strip satisfies u <= 1/4 and the coincidence term is bounded by (p w_0 + (1-p) w_i)^2. Optimality of the bound, the multi-strip inequality and the filter violation are not formalized. |
 | | `SignIdentity` 🆕 | GHU X: the sign identity of the lepton-number-violating response, epsilon v* A(x) v = w*_L P w_L - w*_R R w_R, and the consequence that with R = 0 and P positive semidefinite the quadratic form does not change sign. The inertia count and the zero structure of the minors are not formalized. |
+| | `Defect` 🆕 | GHU X: for the unitary completion of the doublet rows, the defect Z = I - (M_D M_D* + 2 M_e M_e*)/(3G^2) must be positive semidefinite, and the minimal number of extra columns is rank Z. The identification with the physical Yukawa blocks and the completion to a unitary matrix are not formalized. |
 | `Geometry.Euclidean` | `WolstenholmeInequality` 🆕 | Wolstenholme's inequality `2yz cos A + 2zx cos B + 2xy cos C ≤ x² + y² + z²` when `A + B + C = π`, with the defect as a sum of two squares. |
 | `Geometry.Projective` | `Pappus` 🆕 | Pappus's hexagon theorem in homogeneous coordinates over any commutative ring, without non-degeneracy hypotheses (ideal-membership certificate). |
 | `GroupTheory.FiniteAbelian` | `OddCharacter` 🆕 | In a finite commutative group, a character `χ` with `χ s = −1` (`s² = 1`) trivial on `H` exists iff `s ∉ H`; odd characters of `(ZMod N)ˣ` trivial on `⟨u⟩` |
