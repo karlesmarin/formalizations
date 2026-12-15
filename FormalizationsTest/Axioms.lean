@@ -5549,3 +5549,14 @@ import Formalizations
 #print axioms DucciSymmetric.realised_odd
 #print axioms DucciSymmetric.first_return_even_one
 #print axioms DucciSymmetric.first_return_even_two
+#print axioms QSLMultilevel.angle_le
+#print axioms QSLMultilevel.time_ge_pi
+#print axioms QSLMultilevel.time_ge_fidelity
+#print axioms QSLMultilevel.amp_le_sin
+#print axioms TransformersLerchPade.log_ratio
+#print axioms TransformersLerchPade.pade_gt
+#print axioms TransformersLerchPade.log_ratio_ne_pade
+#print axioms TransformersLerchPade.cosSum_neg
+#print axioms RelayReciprocity.prop_revT
+#print axioms RelayReciprocity.entry_reciprocity
+#print axioms RelayReciprocity.population_reciprocity

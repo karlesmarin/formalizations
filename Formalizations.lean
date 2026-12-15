@@ -571,6 +571,8 @@ public import Formalizations.Physics.QuantumMechanics.SpeedLimit.ZetaStateFloor
 public import Formalizations.Physics.QuantumMechanics.SpeedLimit.ExchangeQuadrature
 public import Formalizations.Physics.QuantumMechanics.SpeedLimit.RefinedCZBound
 public import Formalizations.Physics.Supergravity.AnomalyQuantization.U2Example
+public import Formalizations.Physics.QSLMultilevel
+public import Formalizations.Physics.RelayReciprocity
 public import Formalizations.Probability.Distributions.Superstatistics.LaplaceMixture
 public import Formalizations.Probability.Distributions.Superstatistics.StudentMixture
 public import Formalizations.Probability.Kemeny
@@ -647,6 +649,7 @@ public import Formalizations.AlgebraicGeometry.SegrePersistence.XCQFamily
 public import Formalizations.MachineLearning.ReLU.MaxFive
 public import Formalizations.MachineLearning.TransformersCausalReference
 public import Formalizations.MachineLearning.TransformersKVWindow
+public import Formalizations.MachineLearning.TransformersLerchPade
 public import Formalizations.Reusable
 public import Formalizations.Reusable.AlgebraicGeometry
 public import Formalizations.Reusable.Analysis

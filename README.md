@@ -10,7 +10,7 @@ results.
 - ✅ No `sorry`, no `native_decide`, no new axioms (the only exceptions are the comparator challenges
   `FormalizationsTest/Comparator/Challenge*.lean`: they state the trusted statements with `sorry` by design, are not
   part of any build target, and `lake comparator` checks the solutions against them).
-  All 5540 main results depend only on the standard axioms
+  All 5551 main results depend only on the standard axioms
   (`propext`, `Classical.choice`, `Quot.sound`), checked by `scripts/check_axioms.sh` on every push (CI).
   The choice-free core of `SetTheory.Ordinal.Gentzen` depends on `propext` alone.
 - 🔬 Most files are the machine-checked core of a research note: the identities and finite certificates a paper
@@ -583,6 +583,7 @@ commitment; Lake does not enforce it.
 | `Logic` | `SynapseGate` 🆕 | Decision rule of the SYNAPSE receipt: acceptance and rejection characterised, monotone under ablation, bounded impossibility for indistinguishable views (`SynapseGate.decidir_aceptada_iff`, `SynapseGate.monotonia`, `SynapseGate.indistinguibles_no_aceptan`). |
 | `MachineLearning` | `TransformersCausalReference` 🆕 | Transformers part I: prefix causality of the corrected per-query gate (gate, projection, chunking); the numerical routines of the reference code are not formalized. |
 | | `TransformersKVWindow` 🆕 | Transformers part I: continuous quantile [(1-f)+f N^(1-g)]^(1/(1-g)) (N^f at g = 1) of the power family and the discrete first-index quantile; large-N asymptotics not formalized. |
+| | `TransformersLerchPade` 🆕 | Transformers part I: obstruction proposition (log ratio = -1 versus Pade exponent > -1; a finite cosine sum can be negative). |
 | `MachineLearning.ReLU` | `MaxFive` 🆕 | Bakaev et al. (2025): `max(x₁,…,x₅)` is computed by a ReLU network with two hidden layers (refutes the `⌈log₂ n⌉` depth conjecture at n = 5). |
 | `MeasureTheory` | `PappusGuldin` 🆕 | Pappus–Guldin: the solid of revolution of a measurable region `R` has volume `2π ∫_R r` (via polar coordinates). |
 | | `Torricelli` 🆕 | Torricelli's trumpet: volume `π`, and with the unit cylinder the volume of the cylinder of radius `√2`; infinite cross-section and surface (on our Pappus–Guldin). |
@@ -669,6 +670,8 @@ commitment; Lake does not enforce it.
 | | `SubsetSumsAndRows` 🆕 | Growth of intervals of subset sums; `∑_{c≤m} c ε(c) ≡ (n² − 1)/8 (mod 2)` for signs `ε`, so it vanishes only if `(2/n) = 1` |
 | | `NoZeros` 🆕 | `∑_{n≤m} n (n/q) ≠ 0` for all `m ≥ 1` when `q = 179, 227` (the symbol extended completely multiplicatively with `χ(q) = 1`): a finite certificate checked by `decide +kernel` |
 | `NumberTheory.Zsqrtd` | `GaussianMoatLine` 🆕 | Gethner–Wagon–Wick: every line through two Gaussian integers contains points arbitrarily far from all Gaussian primes (CRT with split primes). |
+| `Physics` | `QSLMultilevel` 🆕 | QSL: multilevel lower bound T >= pi/Omega, the fidelity version and \|U10\| <= sin(Omega T/2) from the two amplitude equations; numerical rows of the paper not formalized. |
+| | `RelayReciprocity` 🆕 | Relay floors: no-jump reciprocity <A\|U_rev\|B> = <B\|U\|A> for piecewise constant pulses with diagonal loss; dephasing, coherence lemma and admissibility not formalized. |
 | `Physics.GHUX` | `ActivaAssembly` 🆕 | Conditional assembly of `th:activa` (GHU X, T10). |
 | | `ActivaMaster` 🆕 | `th:activa` (T10): consequences of `MasterBound`. |
 | | `ActivaStatement` 🆕 | Statement of `th:activa` (GHU X, T10): eight active moments. |
