@@ -5572,3 +5572,5 @@ import Formalizations
 #print axioms V451.ducci3_invert
 #print axioms V451.ducci3_digits_unique
 #print axioms V451.ducci3_aux_defects_from_digits
+#print axioms GHUX.PairTest.single_strip
+#print axioms GHUX.PairTest.minor_sq_le

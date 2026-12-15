@@ -10,7 +10,7 @@ results.
 - ✅ No `sorry`, no `native_decide`, no new axioms (the only exceptions are the comparator challenges
   `FormalizationsTest/Comparator/Challenge*.lean`: they state the trusted statements with `sorry` by design, are not
   part of any build target, and `lake comparator` checks the solutions against them).
-  All 5563 main results depend only on the standard axioms
+  All 5565 main results depend only on the standard axioms
   (`propext`, `Classical.choice`, `Quot.sound`), checked by `scripts/check_axioms.sh` on every push (CI).
   The choice-free core of `SetTheory.Ordinal.Gentzen` depends on `propext` alone.
 - 🔬 Most files are the machine-checked core of a research note: the identities and finite certificates a paper
@@ -555,6 +555,7 @@ commitment; Lake does not enforce it.
 | | `DipoleConverse` 🆕 | GHU X: constant `H` with vanishing sum of the `z_j` gives a vanishing dipole sum, and a counterexample shows the forward direction needs `J != 0`. The forward direction is not formalized. |
 | | `CurrentTriangle` 🆕 | GHU X: three scalar inequalities for weights in `[0,1]^3` and the construction of the two-current triangle matrix with prescribed proportions. The exact description of the admissible set is not formalized. |
 | | `SecantThree` 🆕 | GHU X: three intensities determine a point of the torus of pairs of unit complex numbers. The four-intensity lower bound is not formalized. |
+| | `PairTest` 🆕 | GHU X: for a PPT trace-one two-arm state, a single strip satisfies u <= 1/4 and the coincidence term is bounded by (p w_0 + (1-p) w_i)^2. Optimality of the bound, the multi-strip inequality and the filter violation are not formalized. |
 | `Geometry.Euclidean` | `WolstenholmeInequality` 🆕 | Wolstenholme's inequality `2yz cos A + 2zx cos B + 2xy cos C ≤ x² + y² + z²` when `A + B + C = π`, with the defect as a sum of two squares. |
 | `Geometry.Projective` | `Pappus` 🆕 | Pappus's hexagon theorem in homogeneous coordinates over any commutative ring, without non-degeneracy hypotheses (ideal-membership certificate). |
 | `GroupTheory.FiniteAbelian` | `OddCharacter` 🆕 | In a finite commutative group, a character `χ` with `χ s = −1` (`s² = 1`) trivial on `H` exists iff `s ∉ H`; odd characters of `(ZMod N)ˣ` trivial on `⟨u⟩` |
