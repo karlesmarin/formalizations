@@ -9,7 +9,7 @@
     k = floor (w/2) differ, along the period, with no zero and exactly two sign changes. Row floor (w/2) lies in the
     range 1 <= k <= floor (w/2) of Problem 1 of S. Tabachnikov, which asks whether four sign changes must occur.
 
-    Model as in the entry Integer_Frieze_Rows: lattice polygons V_0, ..., V_(n-1). With n = 2h + 1, the cyclic row
+    Model as in Integer_Frieze_Rows: lattice polygons V_0, ..., V_(n-1). With n = 2h + 1, the cyclic row
     k = h - 1 has the entries det (V_i, V_(i+h)) for i <= h and, by the glide symmetry V_(i+n) = - V_i,
     det (V_(i-h-1), V_i) for h < i < n.
 
@@ -21,10 +21,12 @@
 *)
 
 theory Odd_Frieze_Rows
-  imports Integer_Frieze_Rows.Integer_Frieze_Rows
+  imports Frieze_Rows
 begin
 
-section \<open>The two families\<close>
+section \<open>Odd order: two sign changes\<close>
+
+subsection \<open>The two families\<close>
 
 text \<open>Both polygons consist of five pieces: three fixed vectors, an arithmetic progression of $t + 1$ vectors,
   five fixed vectors, a second progression of $t + 1$ vectors, and five fixed vectors; $n = 15 + 2t$.\<close>
@@ -58,7 +60,7 @@ lemma length_VB [simp]: "length (VB t) = 15 + 2 * t"
 text \<open>Inserting two ears, after positions $t + 8$ and $2$, gives the next member: each progression gains a new
   first vector.\<close>
 
-section \<open>Inserting into concatenated lists\<close>
+subsection \<open>Inserting into concatenated lists\<close>
 
 lemma ins_mid: assumes "length xs = n" shows "ins (xs @ a # b # ys) n = xs @ a # vadd a b # b # ys"
   unfolding assms[symmetric] ins_def by (simp add: nth_append)
@@ -161,45 +163,47 @@ next
   then show ?case by (simp add: VB_step)
 qed
 
-section \<open>The row and its differences\<close>
+subsection \<open>The row and its differences\<close>
 
-text \<open>Row $k = h - 1$ of a frieze with $n = 2h + 1$, as a cyclic sequence of $n$ entries.\<close>
-
-definition row_entry :: "vec list \<Rightarrow> nat \<Rightarrow> int" where
-  "row_entry V i = (let h = length V div 2 in
-     if i \<le> h then det (V ! i) (V ! (i + h)) else det (V ! (i - h - 1)) (V ! i))"
+text \<open>The difference of the rows $\lfloor w/2 \rfloor = 6 + t$.\<close>
 
 definition dd :: "nat \<Rightarrow> nat \<Rightarrow> int" where
-  "dd t i = row_entry (VB t) i - row_entry (VA t) i"
+  "dd t i = rowk (VB t) (6 + t) i - rowk (VA t) (6 + t) i"
 
-text \<open>The number of cyclic sign changes of a sequence of length \<open>n\<close>.\<close>
+subsection \<open>The vectors of the two polygons\<close>
 
-definition sign_changes :: "(nat \<Rightarrow> int) \<Rightarrow> nat \<Rightarrow> nat" where
-  "sign_changes d n = card {i. i < n \<and> d i * d (Suc i mod n) < 0}"
+text \<open>The entries of a list of five blocks, two of them progressions of length $t + 1$.\<close>
 
-section \<open>Counting sign changes\<close>
-
-lemma sign_changes_list:
-  "sign_changes d n = length (filter (\<lambda>i. d i * d (Suc i mod n) < 0) [0..<n])"
+lemma nth_five_blocks:
+  assumes "length xs = 3" "length ys = 5" "length zs = 5" "i < 15 + 2 * t"
+  shows "(xs @ map f [0..<Suc t] @ ys @ map g [0..<Suc t] @ zs) ! i =
+    (if i < 3 then xs ! i
+     else if i < t + 4 then f (i - 3)
+     else if i < t + 9 then ys ! (i - (t + 4))
+     else if i < 2 * t + 10 then g (i - (t + 9))
+     else zs ! (i - (2 * t + 10)))"
 proof -
-  have "{i. i < n \<and> d i * d (Suc i mod n) < 0} = set (filter (\<lambda>i. d i * d (Suc i mod n) < 0) [0..<n])"
-    by auto
-  moreover have "card (set (filter (\<lambda>i. d i * d (Suc i mod n) < 0) [0..<n])) =
-      length (filter (\<lambda>i. d i * d (Suc i mod n) < 0) [0..<n])"
-    by (rule distinct_card) simp
-  ultimately show ?thesis unfolding sign_changes_def by simp
+  consider "i < 3" | r where "i = 3 + r" "r < Suc t" | r where "i = t + 4 + r" "r < 5"
+    | r where "i = t + 9 + r" "r < Suc t" | r where "i = 2 * t + 10 + r"
+  proof -
+    consider "i < 3" | "3 \<le> i" "i < t + 4" | "t + 4 \<le> i" "i < t + 9" | "t + 9 \<le> i" "i < 2 * t + 10"
+      | "2 * t + 10 \<le> i" by linarith
+    then show thesis
+    proof cases
+      case 1 then show ?thesis using that(1) by blast
+    next
+      case 2 then show ?thesis using that(2)[of "i - 3"] by simp
+    next
+      case 3 then show ?thesis using that(3)[of "i - (t + 4)"] by simp
+    next
+      case 4 then show ?thesis using that(4)[of "i - (t + 9)"] by simp
+    next
+      case 5 then show ?thesis using that(5)[of "i - (2 * t + 10)"] by simp
+    qed
+  qed
+  then show ?thesis
+    by cases (use assms(1-3) in \<open>simp_all add: nth_append del: upt_Suc\<close>)
 qed
-
-lemma ball_list: "(\<forall>i < n. P i) \<longleftrightarrow> list_all P [0..<n]"
-  by (simp add: list_all_iff Ball_def)
-
-section \<open>The vectors of the two polygons\<close>
-
-lemma nth_skip: "length a \<le> i \<Longrightarrow> k = i - length a \<Longrightarrow> (a @ r) ! i = r ! k"
-  by (simp add: nth_append)
-
-lemma nth_head: "i < length a \<Longrightarrow> (a @ r) ! i = a ! i"
-  by (simp add: nth_append)
 
 lemma nth_VA:
   assumes "i < 15 + 2 * t"
@@ -209,81 +213,7 @@ lemma nth_VA:
      else if i < t + 9 then [(-3, 4), (-4, 5), (-9, 11), (-5, 6), (-11, 13)] ! (i - (t + 4))
      else if i < 2 * t + 10 then pA2 t (i - (t + 9))
      else [(-6, 7), (-7, 8), (-8, 9), (-9, 10), (-1, 1)] ! (i - (2 * t + 10)))"
-proof (cases "i < 3")
-  case True
-  then have "i = 0 \<or> i = 1 \<or> i = 2" by presburger
-  then show ?thesis by (auto simp add: VA_def)
-next
-  case n1: False
-  show ?thesis
-  proof (cases "i < t + 4")
-    case True
-    have h: "VA t ! i = map (pA1 t) [0..<Suc t] ! (i - 3)"
-      apply (unfold VA_def)
-      apply (insert True n1)
-      apply (subst nth_skip[where k = "i - 3"])
-      prefer 3
-      apply (subst nth_head)
-      apply (((simp; fail) | presburger | (simp; presburger))+)
-      done
-    have h2: "map (pA1 t) [0..<Suc t] ! (i - 3) = pA1 t (i - 3)"
-      using True n1 by (simp add: nth_map del: upt_Suc)
-    show ?thesis using h h2 True n1 by simp
-  next
-    case n2: False
-    show ?thesis
-    proof (cases "i < t + 9")
-      case True
-      have h: "VA t ! i = [(-3, 4), (-4, 5), (-9, 11), (-5, 6), (-11, 13)] ! (i - (t + 4))"
-        apply (unfold VA_def)
-        apply (insert True n1 n2)
-        apply (subst nth_skip[where k = "i - 3"])
-        prefer 3
-        apply (subst nth_skip[where k = "i - (t + 4)"])
-        prefer 3
-        apply (subst nth_head)
-        apply (((simp; fail) | presburger | (simp; presburger))+)
-        done
-      show ?thesis using h True n1 n2 by simp
-    next
-      case n3: False
-      show ?thesis
-      proof (cases "i < 2 * t + 10")
-        case True
-        have h: "VA t ! i = map (pA2 t) [0..<Suc t] ! (i - (t + 9))"
-          apply (unfold VA_def)
-          apply (insert True n1 n2 n3)
-          apply (subst nth_skip[where k = "i - 3"])
-          prefer 3
-          apply (subst nth_skip[where k = "i - (t + 4)"])
-          prefer 3
-          apply (subst nth_skip[where k = "i - (t + 9)"])
-          prefer 3
-          apply (subst nth_head)
-          apply (((simp; fail) | presburger | (simp; presburger))+)
-          done
-        have h2: "map (pA2 t) [0..<Suc t] ! (i - (t + 9)) = pA2 t (i - (t + 9))"
-          using True n3 by (simp add: nth_map del: upt_Suc)
-        show ?thesis using h h2 True n1 n2 n3 by simp
-      next
-        case n4: False
-        have h: "VA t ! i = [(-6, 7), (-7, 8), (-8, 9), (-9, 10), (-1, 1)] ! (i - (2 * t + 10))"
-          apply (unfold VA_def)
-          apply (insert n1 n2 n3 n4)
-          apply (subst nth_skip[where k = "i - 3"])
-          prefer 3
-          apply (subst nth_skip[where k = "i - (t + 4)"])
-          prefer 3
-          apply (subst nth_skip[where k = "i - (t + 9)"])
-          prefer 3
-          apply (subst nth_skip[where k = "i - (2 * t + 10)"])
-          apply (((simp; fail) | presburger | (simp; presburger))+)
-          done
-        show ?thesis using h n1 n2 n3 n4 by simp
-      qed
-    qed
-  qed
-qed
+  unfolding VA_def by (rule nth_five_blocks) (use assms in simp_all)
 
 lemma nth_VB:
   assumes "i < 15 + 2 * t"
@@ -293,81 +223,7 @@ lemma nth_VB:
      else if i < t + 9 then [(-1, 1), (-2, 1), (-5, 2), (-18, 7), (-13, 5)] ! (i - (t + 4))
      else if i < 2 * t + 10 then pB2 t (i - (t + 9))
      else [(-3, 1), (-7, 2), (-11, 3), (-15, 4), (-4, 1)] ! (i - (2 * t + 10)))"
-proof (cases "i < 3")
-  case True
-  then have "i = 0 \<or> i = 1 \<or> i = 2" by presburger
-  then show ?thesis by (auto simp add: VB_def)
-next
-  case n1: False
-  show ?thesis
-  proof (cases "i < t + 4")
-    case True
-    have h: "VB t ! i = map (pB1 t) [0..<Suc t] ! (i - 3)"
-      apply (unfold VB_def)
-      apply (insert True n1)
-      apply (subst nth_skip[where k = "i - 3"])
-      prefer 3
-      apply (subst nth_head)
-      apply (((simp; fail) | presburger | (simp; presburger))+)
-      done
-    have h2: "map (pB1 t) [0..<Suc t] ! (i - 3) = pB1 t (i - 3)"
-      using True n1 by (simp add: nth_map del: upt_Suc)
-    show ?thesis using h h2 True n1 by simp
-  next
-    case n2: False
-    show ?thesis
-    proof (cases "i < t + 9")
-      case True
-      have h: "VB t ! i = [(-1, 1), (-2, 1), (-5, 2), (-18, 7), (-13, 5)] ! (i - (t + 4))"
-        apply (unfold VB_def)
-        apply (insert True n1 n2)
-        apply (subst nth_skip[where k = "i - 3"])
-        prefer 3
-        apply (subst nth_skip[where k = "i - (t + 4)"])
-        prefer 3
-        apply (subst nth_head)
-        apply (((simp; fail) | presburger | (simp; presburger))+)
-        done
-      show ?thesis using h True n1 n2 by simp
-    next
-      case n3: False
-      show ?thesis
-      proof (cases "i < 2 * t + 10")
-        case True
-        have h: "VB t ! i = map (pB2 t) [0..<Suc t] ! (i - (t + 9))"
-          apply (unfold VB_def)
-          apply (insert True n1 n2 n3)
-          apply (subst nth_skip[where k = "i - 3"])
-          prefer 3
-          apply (subst nth_skip[where k = "i - (t + 4)"])
-          prefer 3
-          apply (subst nth_skip[where k = "i - (t + 9)"])
-          prefer 3
-          apply (subst nth_head)
-          apply (((simp; fail) | presburger | (simp; presburger))+)
-          done
-        have h2: "map (pB2 t) [0..<Suc t] ! (i - (t + 9)) = pB2 t (i - (t + 9))"
-          using True n3 by (simp add: nth_map del: upt_Suc)
-        show ?thesis using h h2 True n1 n2 n3 by simp
-      next
-        case n4: False
-        have h: "VB t ! i = [(-3, 1), (-7, 2), (-11, 3), (-15, 4), (-4, 1)] ! (i - (2 * t + 10))"
-          apply (unfold VB_def)
-          apply (insert n1 n2 n3 n4)
-          apply (subst nth_skip[where k = "i - 3"])
-          prefer 3
-          apply (subst nth_skip[where k = "i - (t + 4)"])
-          prefer 3
-          apply (subst nth_skip[where k = "i - (t + 9)"])
-          prefer 3
-          apply (subst nth_skip[where k = "i - (2 * t + 10)"])
-          apply (((simp; fail) | presburger | (simp; presburger))+)
-          done
-        show ?thesis using h n1 n2 n3 n4 by simp
-      qed
-    qed
-  qed
-qed
+  unfolding VB_def by (rule nth_five_blocks) (use assms in simp_all)
 
 lemma A_F0: "k < 3 \<Longrightarrow> VA t ! k = [(1, 0), (0, 1), (-1, 2)] ! k"
   by (subst nth_VA) auto
@@ -403,24 +259,22 @@ lemma B_F2: "k = 2 * t + 10 + r \<Longrightarrow> r < 5 \<Longrightarrow>
     VB t ! k = [(-3, 1), (-7, 2), (-11, 3), (-15, 4), (-4, 1)] ! r"
   by (subst nth_VB) auto
 
-section \<open>Values of the row differences\<close>
+subsection \<open>Values of the row differences\<close>
 
-lemma dd_lo: "i \<le> t + 7 \<Longrightarrow>
-    dd t i = det (VB t ! i) (VB t ! (i + (t + 7))) - det (VA t ! i) (VA t ! (i + (t + 7)))"
+lemma dd_lo:
+  assumes "i \<le> t + 7"
+  shows "dd t i = det (VB t ! i) (VB t ! (i + (t + 7))) - det (VA t ! i) (VA t ! (i + (t + 7)))"
 proof -
-  assume h: "i \<le> t + 7"
-  have l: "(15 + 2 * t) div 2 = t + 7" by simp
-  show ?thesis using h l by (simp add: dd_def row_entry_def Let_def)
+  have "i + (6 + t) + 1 < 15 + 2 * t" "i + (6 + t) + 1 = i + (t + 7)" using assms by simp_all
+  then show ?thesis by (simp only: dd_def rowk_def length_VA length_VB if_True)
 qed
 
-lemma dd_hi: "t + 7 < i \<Longrightarrow>
-    dd t i = det (VB t ! (i - (t + 8))) (VB t ! i) - det (VA t ! (i - (t + 8))) (VA t ! i)"
+lemma dd_hi:
+  assumes "t + 7 < i"
+  shows "dd t i = det (VB t ! (i - (t + 8))) (VB t ! i) - det (VA t ! (i - (t + 8))) (VA t ! i)"
 proof -
-  assume h: "t + 7 < i"
-  have l: "(15 + 2 * t) div 2 = t + 7" by simp
-  have n: "\<not> i \<le> t + 7" using h by simp
-  have e: "i - (t + 7) - 1 = i - (t + 8)" by simp
-  show ?thesis using n l e by (simp add: dd_def row_entry_def Let_def)
+  have "\<not> i + (6 + t) + 1 < 15 + 2 * t" "i + (6 + t) + 1 - (15 + 2 * t) = i - (t + 8)" using assms by simp_all
+  then show ?thesis by (simp only: dd_def rowk_def length_VA length_VB if_False)
 qed
 
 lemma dd_lo_eq:
@@ -745,9 +599,10 @@ text \<open>For $t \geq 5$ every other entry is positive. Writing $u = t - s$, t
   $25u^2 - 4u - 12$ ($u \geq 1$) and $25u^2 - 29u - 26$ ($u \geq 2$); the entry next to the negative one is
   $2t - 9$.\<close>
 
-lemma dd_pos: "5 \<le> t \<Longrightarrow> i < 15 + 2 * t \<Longrightarrow> i \<noteq> t + 8 \<Longrightarrow> 0 < dd t i"
+lemma dd_pos:
+  assumes t5: "5 \<le> t" and il: "i < 15 + 2 * t" and ne: "i \<noteq> t + 8"
+  shows "0 < dd t i"
 proof -
-  assume t5: "5 \<le> t" and il: "i < 15 + 2 * t" and ne: "i \<noteq> t + 8"
   show ?thesis
   proof (cases "i \<le> t + 7")
     case True
@@ -805,88 +660,20 @@ proof -
   qed
 qed
 
-lemma sign_changes_one_negative:
-  assumes "0 < p" "Suc p < n" "d p < 0" "\<And>i. i < n \<Longrightarrow> i \<noteq> p \<Longrightarrow> 0 < d i"
-  shows "sign_changes d n = 2"
+text \<open>The five smallest cases are computed.\<close>
+
+lemma small_t:
+  assumes "t \<le> 4"
+  shows "(\<forall>i < 15 + 2 * t. dd t i \<noteq> 0) \<and> sign_changes (dd t) (15 + 2 * t) = 2"
 proof -
-  have S: "{i. i < n \<and> d i * d (Suc i mod n) < 0} = {p - 1, p}"
-  proof (rule set_eqI)
-    fix i
-    show "i \<in> {i. i < n \<and> d i * d (Suc i mod n) < 0} \<longleftrightarrow> i \<in> {p - 1, p}"
-    proof
-      assume H: "i \<in> {i. i < n \<and> d i * d (Suc i mod n) < 0}"
-      then have in_: "i < n" and neg: "d i * d (Suc i mod n) < 0" by simp_all
-      show "i \<in> {p - 1, p}"
-      proof (rule ccontr)
-        assume "i \<notin> {p - 1, p}"
-        then have ip: "i \<noteq> p" and ip1: "i \<noteq> p - 1" by simp_all
-        have di: "0 < d i" using assms(4) in_ ip by blast
-        have "0 < d (Suc i mod n)"
-        proof (cases "Suc i < n")
-          case True
-          then have "Suc i mod n = Suc i" by simp
-          moreover have "Suc i \<noteq> p" using ip1 assms(1) by linarith
-          ultimately show ?thesis using assms(4) True by simp
-        next
-          case False
-          then have "Suc i = n" using in_ by simp
-          then have "Suc i mod n = 0" using assms(1,2) by simp
-          then show ?thesis using assms(4)[of 0] assms(1,2) by simp
-        qed
-        then have "0 < d i * d (Suc i mod n)" using di by (simp add: zero_less_mult_iff)
-        then show False using neg by linarith
-      qed
-    next
-      assume H: "i \<in> {p - 1, p}"
-      then consider "i = p - 1" | "i = p" by auto
-      then show "i \<in> {i. i < n \<and> d i * d (Suc i mod n) < 0}"
-      proof cases
-        case 1
-        then have i1: "Suc i = p" using assms(1) by simp
-        have "0 < d i" using assms(4)[of i] 1 assms(1,2) by simp
-        moreover have "d (Suc i mod n) < 0" using i1 assms(2,3) by simp
-        ultimately show ?thesis using 1 assms(1,2) by (simp add: mult_pos_neg)
-      next
-        case 2
-        have "Suc p mod n = Suc p" using assms(2) by simp
-        moreover have "0 < d (Suc p)" using assms(4)[of "Suc p"] assms(2) by simp
-        ultimately show ?thesis using 2 assms(2,3) by (simp add: mult_neg_pos)
-      qed
-    qed
-  qed
-  have "p - 1 \<noteq> p" using assms(1) by simp
-  then show ?thesis unfolding sign_changes_def S by simp
+  have "\<forall>t \<in> set [0..<5]. list_all (\<lambda>i. dd t i \<noteq> 0) [0..<15 + 2 * t] \<and>
+      length (filter (\<lambda>i. dd t i * dd t (Suc i mod (15 + 2 * t)) < 0) [0..<15 + 2 * t]) = 2"
+    by code_simp
+  moreover have "t \<in> set [0..<5]" using assms by simp
+  ultimately show ?thesis unfolding sign_changes_list ball_list by blast
 qed
 
-lemma small_t: "t \<le> 4 \<Longrightarrow> (\<forall>i < 15 + 2 * t. dd t i \<noteq> 0) \<and> sign_changes (dd t) (15 + 2 * t) = 2"
-proof -
-  assume "t \<le> 4"
-  then consider "t = 0" | "t = 1" | "t = 2" | "t = 3" | "t = 4" by linarith
-  then show ?thesis
-  proof cases
-    case 1 then show ?thesis
-      unfolding sign_changes_list ball_list
-      by (simp add: dd_def row_entry_def VA_def VB_def pA1_def pA2_def pB1_def pB2_def det_def) code_simp
-  next
-    case 2 then show ?thesis
-      unfolding sign_changes_list ball_list
-      by (simp add: dd_def row_entry_def VA_def VB_def pA1_def pA2_def pB1_def pB2_def det_def) code_simp
-  next
-    case 3 then show ?thesis
-      unfolding sign_changes_list ball_list
-      by (simp add: dd_def row_entry_def VA_def VB_def pA1_def pA2_def pB1_def pB2_def det_def) code_simp
-  next
-    case 4 then show ?thesis
-      unfolding sign_changes_list ball_list
-      by (simp add: dd_def row_entry_def VA_def VB_def pA1_def pA2_def pB1_def pB2_def det_def) code_simp
-  next
-    case 5 then show ?thesis
-      unfolding sign_changes_list ball_list
-      by (simp add: dd_def row_entry_def VA_def VB_def pA1_def pA2_def pB1_def pB2_def det_def) code_simp
-  qed
-qed
-
-section \<open>Main result\<close>
+subsection \<open>Two sign changes for every odd order\<close>
 
 theorem two_sign_changes:
   "frieze (VA t) \<and> frieze (VB t) \<and> length (VA t) = 15 + 2 * t \<and> length (VB t) = 15 + 2 * t \<and>
@@ -916,15 +703,5 @@ proof -
   qed
   show ?thesis using R frieze_VA frieze_VB by simp
 qed
-
-text \<open>The row is row $\lfloor w/2 \rfloor$, $w = n - 3$: \<open>length (VA t) div 2 - 1 = (length (VA t) - 3) div 2\<close>.\<close>
-
-lemma row_index: "length (VA t) div 2 - 1 = (length (VA t) - 3) div 2"
-  by simp
-
-text \<open>Control: the counter of sign changes is not degenerate; an alternating sequence of length $4$ has four.\<close>
-
-lemma "sign_changes (\<lambda>i. if even i then 1 else -1) 4 = 4"
-  unfolding sign_changes_list by code_simp
 
 end

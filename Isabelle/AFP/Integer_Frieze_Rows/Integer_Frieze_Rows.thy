@@ -43,18 +43,27 @@ text \<open>Frieze patterns are due to Coxeter \cite{Coxeter1971}; Conway and Co
   (width $5$, middle row), and left open whether the statement holds for frieze patterns of positive
   integers.
 
-  This entry shows that it fails for integers too, in the strongest form: for every even $n \geq 14$ there
-  are two integer frieze patterns of width $n - 3$ whose middle rows are strictly ordered at every position,
-  so that their difference does not change sign at all. Rows are numbered as in \cite{Tabachnikov2018}, and
-  the middle row is row $\lceil w/2 \rceil$ of a frieze of width $w$. (The range
-  $1 \leq k \leq \lfloor w/2 \rfloor$ printed there would leave out the middle row of odd width, but the
-  example of Cuntz given in the same paper is a middle row as well.)
+  This entry shows that it fails for integers too. Rows are numbered as in \cite{Tabachnikov2018}; a frieze of
+  width $w = n - 3$ has $n$ entries in the period of each row, and its middle row is row $\lceil w/2 \rceil$.
 
-  The construction starts from a pair for $n = 14$ and, at each step, inserts two ears at antipodal positions
-  of both triangulations. Frieze patterns are represented by unimodular lattice polygons, a standard
+  \<^item> For every even $n \geq 14$ there are two integer frieze patterns whose middle rows are strictly ordered at
+    every position, so that their difference does not change sign at all (theory \<open>Integer_Frieze_Rows\<close>).
+  \<^item> For every odd $n \geq 15$ there are two whose middle rows differ with no zero and exactly two sign changes
+    (theory \<open>Odd_Frieze_Rows\<close>).
+  \<^item> For every even $n \geq 16$ there are two whose rows $\lfloor w/2 \rfloor$, next to the middle row, differ with
+    no zero and exactly two sign changes (theory \<open>Even_Frieze_Rows\<close>).\<close>
+
+text \<open>The question is printed for the rows $1 \leq k \leq \lfloor w/2 \rfloor$. For odd width this range leaves out the
+  middle row, although the example of Cuntz given in the same paper is a middle row. The last two families settle
+  the question inside the printed range: four sign changes fail in row $\lfloor w/2 \rfloor$ for every $n \geq 15$.
+  Theory \<open>Frieze_Sign_Changes\<close> collects the statements for all $n$. The mathematical account, with further
+  families, is in \cite{Marin2026}.
+
+  The first construction starts from a pair for $n = 14$ and, at each step, inserts two ears at antipodal
+  positions of both triangulations; the other two also insert two ears at each step, at fixed places. Frieze patterns are represented by unimodular lattice polygons, a standard
   description \cite{MorierGenoud2015}; in this representation, inserting an ear and computing the new
-  diameter are consequences of the bilinearity of the determinant. Section 4 connects the representation
-  with the usual one: every entry is a continuant of the quiddity.
+  diameter are consequences of the bilinearity of the determinant. The section
+  on continuants connects the representation with the usual one: every entry is a continuant of the quiddity.
 
   Figure 2 shows how the main lemmas lead to the theorem, and Figure 3 the antipodal insertion.\<close>
 
@@ -207,7 +216,7 @@ proof -
   show ?thesis using F len P' O' E unfolding frieze_def by simp
 qed
 
-section \<open>Bridge: entries are continuants of the quiddity\<close>
+section \<open>The entries are continuants of the quiddity\<close>
 
 text \<open>The continuant \<open>K(x_1, ..., x_m)\<close> (\<open>K() = 1\<close>, \<open>K(x_1) = x_1\<close>,
   \<open>K(..., x_m) = x_m K(..., x_(m-1)) - K(..., x_(m-2))\<close>); \<open>KP\<close> carries the last two values.\<close>
@@ -428,7 +437,7 @@ lemma frieze_B0: "frieze B0"
 lemma dominated_0: "dominated A0 B0"
   unfolding dominated_def dia_def A0_def B0_def det_def by code_simp
 
-text \<open>Negative control: the order is not the other way round.\<close>
+text \<open>The order is not the other way round.\<close>
 
 lemma not_dominated_0: "\<not> dominated B0 A0"
   unfolding dominated_def dia_def A0_def B0_def det_def by code_simp
@@ -503,9 +512,8 @@ theorem strictly_ordered_middle_rows:
    (\<forall>i < 7 + t. dia (FA t) i < dia (FB t) i)"
 proof -
   have LA: "length A0 = 14" and LB: "length B0 = 14" by (simp_all add: A0_def B0_def)
-  have SAB: "\<And>t. S (FA t) 0 < S (FB t) 0"
+  have SAB: "S (FA t) 0 < S (FB t) 0" for t
   proof -
-    fix t :: nat
     have SA': "S (FA t) 0 = 6 * (int t + 1)^2 + 12 * (int t + 1) + 6"
       using S_family[OF frieze_A0 LA, of t] unfolding FA_def by (simp add: A0_def det_def)
     have SB': "S (FB t) 0 = 7 * (int t + 1)^2 + 26 * (int t + 1) + 7"
@@ -552,7 +560,7 @@ proof (intro allI impI)
     unfolding dia_def hA hB by simp
 qed
 
-section \<open>Main result\<close>
+section \<open>Strictly ordered middle rows for every even order\<close>
 
 text \<open>For every $t$, the two frieze patterns \<open>FA t\<close> and \<open>FB t\<close> of width $11 + 2t$ have strictly ordered
   middle rows, stated with continuants of their quiddities:\<close>

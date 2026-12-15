@@ -7,7 +7,7 @@
 (* encaje: integer-frieze-sign-changes, Corollary cor:all: Theorems A (Integer_Frieze_Rows) and B (Odd_Frieze_Rows)
    together, for every n >= 14 *)
 theory Four_Sign_Changes_Fail
-  imports Odd_Frieze_Rows.Odd_Frieze_Rows
+  imports Integer_Frieze_Rows.Odd_Frieze_Rows
 begin
 
 text \<open>Corollary \<open>cor:all\<close> of ``Integer frieze patterns and sign changes'': four sign changes fail for every

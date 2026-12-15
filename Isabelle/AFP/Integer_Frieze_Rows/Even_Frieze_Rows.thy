@@ -11,7 +11,7 @@
     must occur. The case n = 16 is also given with its quiddities and with the continuant description of the row,
     and a one-ear example with n = 17 and k = 6 < floor (w/2).
 
-    Model as in the entry Integer_Frieze_Rows: lattice polygons V_0, ..., V_(n-1). The row k has the entries
+    Model as in Integer_Frieze_Rows: lattice polygons V_0, ..., V_(n-1). The row k has the entries
     det (V_i, V_(i+k+1)) for i + k + 1 < n and, by the glide symmetry V_(i+n) = - V_i, det (V_(i+k+1-n), V_i)
     otherwise.
 
@@ -23,10 +23,12 @@
 *)
 
 theory Even_Frieze_Rows
-  imports Odd_Frieze_Rows.Odd_Frieze_Rows
+  imports Frieze_Rows
 begin
 
-section \<open>Linear combinations and the two seeds\<close>
+section \<open>Even order: two sign changes\<close>
+
+subsection \<open>Linear combinations and the two seeds\<close>
 
 text \<open>The vector \<open>lc p u v = p u + v\<close>. The new vertices of the family are \<open>X_j = j V_2 + V_3\<close> and
   \<open>Y_j = j V_10 + V_11\<close>.\<close>
@@ -93,7 +95,7 @@ lemma Dd_4_13: "Dd 4 13 = 4" by (simp add: Dd_def SeedA_def SeedB_def det_def)
 lemma Dd_5_14: "Dd 5 14 = 19" by (simp add: Dd_def SeedA_def SeedB_def det_def)
 lemma Dd_6_15: "Dd 6 15 = 16" by (simp add: Dd_def SeedA_def SeedB_def det_def)
 
-section \<open>The family\<close>
+subsection \<open>The family\<close>
 
 text \<open>The polygon with \<open>t\<close> ears \<open>X_t, ..., X_1\<close> between \<open>V_2\<close> and \<open>V_3\<close> and \<open>Y_t, ..., Y_1\<close> between
   \<open>V_10\<close> and \<open>V_11\<close>, as a function of the position. Blocks: the head \<open>V_0, V_1, V_2\<close>; the \<open>X\<close> block;
@@ -212,7 +214,7 @@ lemma efam_Yr:
   shows "efam W t m = lc p (W ! 10) (W ! 11)"
   using efam_Y[OF assms(1,2)] assms(3) by simp
 
-section \<open>The ear insertions\<close>
+subsection \<open>The ear insertions\<close>
 
 text \<open>Inserting an ear after position \<open>t + 10\<close> (new \<open>Y\<close>), then after position \<open>2\<close> (new \<open>X\<close>), passes from
   \<open>t\<close> to \<open>t + 1\<close>.\<close>
@@ -259,13 +261,12 @@ proof (rule nth_equalityI)
   fix k
   assume "k < length (ins ?L 2)"
   then have k: "k < 18 + 2 * t" using l2 l1 by presburger
-  have V: "\<And>m. m < 16 + 2 * t \<Longrightarrow> G W t ! m = efam W t m" by (rule nth_G)
-  have Lle: "\<And>m. m \<le> t + 10 \<Longrightarrow> ?L ! m = efam W t m"
+  have V: "G W t ! m = efam W t m" if "m < 16 + 2 * t" for m using that by (rule nth_G)
+  have Lle: "?L ! m = efam W t m" if m: "m \<le> t + 10" for m
   proof -
-    fix m assume m: "m \<le> t + 10"
     have "?L ! m = G W t ! m" by (rule ins_nth_le[OF c1 m])
     also have "\<dots> = efam W t m" by (rule V) (use m in presburger)
-    finally show "?L ! m = efam W t m" .
+    finally show ?thesis .
   qed
   have Lnew: "?L ! Suc (t + 10) = vadd (efam W t (t + 10)) (efam W t (Suc (t + 10)))"
   proof -
@@ -273,28 +274,24 @@ proof (rule nth_equalityI)
     have g2: "G W t ! Suc (t + 10) = efam W t (Suc (t + 10))" by (rule V) presburger
     show ?thesis by (simp only: ins_nth_new[OF c1] g1 g2)
   qed
-  have Lgt: "\<And>m. t + 11 < m \<Longrightarrow> m < 17 + 2 * t \<Longrightarrow> ?L ! m = efam W t (m - 1)"
+  have Lgt: "?L ! m = efam W t (m - 1)" if m: "t + 11 < m" "m < 17 + 2 * t" for m
   proof -
-    fix m assume m: "t + 11 < m" "m < 17 + 2 * t"
     have a1: "Suc (t + 10) < m" using m by simp
     have a2: "m < Suc (length (G W t))" using m length_G[of W t] by presburger
     have "?L ! m = G W t ! (m - 1)" by (rule ins_nth_gt[OF c1 a1 a2])
     also have "\<dots> = efam W t (m - 1)" by (rule V) (use m in presburger)
-    finally show "?L ! m = efam W t (m - 1)" .
+    finally show ?thesis .
   qed
-  have Ole: "\<And>m. m \<le> 2 \<Longrightarrow> ins ?L 2 ! m = ?L ! m"
+  have Ole: "ins ?L 2 ! m = ?L ! m" if m: "m \<le> 2" for m
   proof -
-    fix m :: nat
-    assume m: "m \<le> 2"
-    show "ins ?L 2 ! m = ?L ! m" by (rule ins_nth_le[OF c2 m])
+    show ?thesis by (rule ins_nth_le[OF c2 m])
   qed
   have Onew: "ins ?L 2 ! Suc 2 = vadd (?L ! 2) (?L ! Suc 2)" by (rule ins_nth_new[OF c2])
-  have Ogt: "\<And>m. 3 < m \<Longrightarrow> m < 18 + 2 * t \<Longrightarrow> ins ?L 2 ! m = ?L ! (m - 1)"
+  have Ogt: "ins ?L 2 ! m = ?L ! (m - 1)" if m: "3 < m" "m < 18 + 2 * t" for m
   proof -
-    fix m assume m: "3 < m" "m < 18 + 2 * t"
     have a1: "Suc 2 < m" using m by simp
     have a2: "m < Suc (length ?L)" using m l1 by presburger
-    show "ins ?L 2 ! m = ?L ! (m - 1)" by (rule ins_nth_gt[OF c2 a1 a2])
+    show ?thesis by (rule ins_nth_gt[OF c2 a1 a2])
   qed
   have R: "G W (Suc t) ! k = efam W (Suc t) k" by (rule nth_G) (use k in presburger)
   have main: "ins ?L 2 ! k = efam W (Suc t) k"
@@ -413,23 +410,9 @@ lemma frieze_GA: "frieze (G SeedA t)"
 lemma frieze_GB: "frieze (G SeedB t)"
   by (rule frieze_G) (simp add: G_0_B frieze_SeedB)
 
-section \<open>The row and its differences\<close>
+subsection \<open>The row and its differences\<close>
 
-text \<open>Row \<open>k\<close> of a frieze given by a polygon, as a cyclic sequence of \<open>n\<close> entries: \<open>v_(i,i+k+1)\<close>.\<close>
-
-definition rowk :: "vec list \<Rightarrow> nat \<Rightarrow> nat \<Rightarrow> int" where
-  "rowk V k i = (if i + k + 1 < length V then det (V ! i) (V ! (i + k + 1))
-                 else det (V ! (i + k + 1 - length V)) (V ! i))"
-
-lemma rowk_lo:
-  assumes "i + k + 1 < length V"
-  shows "rowk V k i = det (V ! i) (V ! (i + k + 1))"
-  unfolding rowk_def using assms by (rule if_P)
-
-lemma rowk_hi:
-  assumes "\<not> i + k + 1 < length V"
-  shows "rowk V k i = det (V ! (i + k + 1 - length V)) (V ! i)"
-  unfolding rowk_def using assms by (rule if_not_P)
+text \<open>The difference of the rows $\lfloor w/2 \rfloor = 6 + t$.\<close>
 
 definition ed :: "nat \<Rightarrow> nat \<Rightarrow> int" where
   "ed t i = rowk (G SeedB t) (6 + t) i - rowk (G SeedA t) (6 + t) i"
@@ -500,10 +483,7 @@ lemma ed_hi_ll:
   unfolding ed_def Dd_def
   by (simp only: row_G_hi[OF assms(1,2,3)] assms(4,5)) (simp add: det_lc_lc algebra_simps)
 
-section \<open>The values of the difference\<close>
-
-text \<open>Entry \<open>i\<close> of the difference, indexed as the row \<open>v_(i,i+k+1)\<close>; the sequence of Remark C0, indexed
-  \<open>R_k(q)_i = v_(i-1,i+k)\<close>, is this one shifted by one place.\<close>
+subsection \<open>The values of the difference\<close>
 
 lemma ed_0: "ed t 0 = -2"
 proof -
@@ -664,7 +644,7 @@ proof -
   then show ?thesis by (simp add: Dd_6_15)
 qed
 
-section \<open>Signs\<close>
+subsection \<open>Signs\<close>
 
 lemma pos_q:
   assumes "(q::int) \<ge> 0"
@@ -747,80 +727,7 @@ proof -
   qed
 qed
 
-lemma sign_changes_two_neg:
-  assumes n3: "3 \<le> n" and d0: "d 0 < 0" and d1: "d 1 < 0" and pos: "\<And>i. i < n \<Longrightarrow> 2 \<le> i \<Longrightarrow> 0 < d i"
-  shows "sign_changes d n = 2"
-proof -
-  have W: "{i. i < n \<and> d i * d (Suc i mod n) < 0} = {1, n - 1}"
-  proof (rule set_eqI)
-    fix i
-    show "i \<in> {i. i < n \<and> d i * d (Suc i mod n) < 0} \<longleftrightarrow> i \<in> {1, n - 1}"
-    proof
-      assume H: "i \<in> {i. i < n \<and> d i * d (Suc i mod n) < 0}"
-      then have in_: "i < n" and neg: "d i * d (Suc i mod n) < 0" by simp_all
-      show "i \<in> {1, n - 1}"
-      proof (rule ccontr)
-        assume "i \<notin> {1, n - 1}"
-        then have i1: "i \<noteq> 1" and i2: "i \<noteq> n - 1" by simp_all
-        show False
-        proof (cases "i = 0")
-          case True
-          have e: "Suc i mod n = 1"
-          proof -
-            have h1: "Suc i = 1" using True by simp
-            have h2: "1 mod n = 1" by (rule mod_less) (use n3 in presburger)
-            show ?thesis by (subst h1) (rule h2)
-          qed
-          have "0 < d i * d (Suc i mod n)" using True e d0 d1 by (simp add: mult_neg_neg)
-          then show False using neg by linarith
-        next
-          case False
-          then have i2': "2 \<le> i" using i1 by presburger
-          have lt: "Suc i < n" using in_ i2 by presburger
-          then have e: "Suc i mod n = Suc i" by (rule mod_less)
-          have "0 < d (Suc i)" by (rule pos[OF lt]) (use i2' in presburger)
-          moreover have "0 < d i" using pos[OF in_ i2'] .
-          ultimately have "0 < d i * d (Suc i mod n)" using e by (simp add: zero_less_mult_iff)
-          then show False using neg by linarith
-        qed
-      qed
-    next
-      assume H: "i \<in> {1, n - 1}"
-      then consider "i = 1" | "i = n - 1" by auto
-      then show "i \<in> {i. i < n \<and> d i * d (Suc i mod n) < 0}"
-      proof cases
-        case 1
-        have lt: "2 < n" using n3 by presburger
-        have in_: "i < n" using 1 lt by presburger
-        have e: "Suc i mod n = 2"
-        proof -
-          have h1: "Suc i = 2" using 1 by simp
-          have h2: "2 mod n = 2" by (rule mod_less[OF lt])
-          show ?thesis by (subst h1) (rule h2)
-        qed
-        have "0 < d 2" by (rule pos[OF lt]) simp
-        then have "d i * d (Suc i mod n) < 0" using 1 e d1 by (simp add: mult_neg_pos)
-        then show ?thesis using in_ by simp
-      next
-        case 2
-        have e: "Suc i mod n = 0"
-        proof -
-          have "Suc i = n" using 2 n3 by presburger
-          then show ?thesis by simp
-        qed
-        have in_: "i < n" using 2 n3 by presburger
-        have i2': "2 \<le> i" using 2 n3 by presburger
-        have "0 < d i" by (rule pos[OF in_ i2'])
-        then have "d i * d (Suc i mod n) < 0" using e d0 by (simp add: mult_pos_neg)
-        then show ?thesis using in_ by simp
-      qed
-    qed
-  qed
-  have ne: "(1::nat) \<noteq> n - 1" using n3 by presburger
-  then show ?thesis unfolding sign_changes_def W by simp
-qed
-
-section \<open>Main result\<close>
+subsection \<open>Two sign changes for every even order from 16 on\<close>
 
 theorem even_two_sign_changes:
   "frieze (G SeedA t) \<and> frieze (G SeedB t) \<and> length (G SeedA t) = 16 + 2 * t \<and> length (G SeedB t) = 16 + 2 * t \<and>
@@ -864,7 +771,7 @@ text \<open>The row is row \<open>floor (w/2)\<close>, \<open>w = n - 3\<close>,
 lemma row_index_even: "6 + t = (length (G SeedA t) - 3) div 2"
   by simp
 
-section \<open>The instance n = 16 with quiddities and continuants\<close>
+subsection \<open>The instance n = 16 with quiddities and continuants\<close>
 
 text \<open>The cyclic quiddity of a polygon: \<open>q_k = det (V_(k-1), V_(k+1))\<close> with \<open>V_(-1) = - V_(n-1)\<close> and
   \<open>V_n = - V_0\<close>; inside, this is \<open>quid\<close>.\<close>
@@ -892,9 +799,10 @@ lemma n16_continuants:
   "(\<forall>i < 16. rowk SeedA 6 i = RK QA 6 (Suc i mod 16) \<and> rowk SeedB 6 i = RK QB 6 (Suc i mod 16))"
   unfolding ball_list by code_simp
 
-text \<open>The difference of the continuant rows, in the indexing of Remark C0.\<close>
+text \<open>The difference of the rows, computed with continuants and with determinants. The continuant row is indexed
+  one place further.\<close>
 
-lemma n16_C0_row: "map (\<lambda>i. RK QB 6 i - RK QA 6 i) [0..<16] = [16, -2, -8, 5, 21, 28, 3, 1, 1, 1, 1, 1, 1, 2, 4, 19]"
+lemma n16_continuant_row: "map (\<lambda>i. RK QB 6 i - RK QA 6 i) [0..<16] = [16, -2, -8, 5, 21, 28, 3, 1, 1, 1, 1, 1, 1, 2, 4, 19]"
   by code_simp
 
 lemma n16_row: "map (\<lambda>i. rowk SeedB 6 i - rowk SeedA 6 i) [0..<16] = [-2, -8, 5, 21, 28, 3, 1, 1, 1, 1, 1, 1, 2, 4, 19, 16]"
@@ -914,12 +822,12 @@ theorem n16_instance:
    (1::nat) \<le> 6 \<and> (6::nat) = (16 - 3) div 2"
   using frieze_SeedA frieze_SeedB n16_quiddities n16_nonzero n16_sign_changes by simp
 
-text \<open>Control: the instance is the case \<open>t = 0\<close> of the family.\<close>
+text \<open>This pair is the case \<open>t = 0\<close> of the family.\<close>
 
 lemma ed_0_is_n16: "ed 0 i = rowk SeedB 6 i - rowk SeedA 6 i"
   by (simp add: ed_def G_0_A G_0_B)
 
-section \<open>The instance n = 17, k = 6\<close>
+subsection \<open>The instance n = 17, k = 6\<close>
 
 text \<open>One ear after vertex 3 in both seeds. Row 6 of a frieze with \<open>n = 17\<close>, \<open>w = 14\<close>, \<open>floor (w/2) = 7\<close>.\<close>
 
@@ -951,10 +859,5 @@ theorem n17_instance:
    sign_changes (\<lambda>i. rowk (ins SeedB 3) 6 i - rowk (ins SeedA 3) 6 i) 17 = 2 \<and>
    (1::nat) \<le> 6 \<and> (6::nat) < (17 - 3) div 2"
   using frieze_ins_A frieze_ins_B n17_nonzero n17_sign_changes by simp
-
-text \<open>Control: the counter of sign changes is not degenerate; an alternating sequence of length $4$ has four.\<close>
-
-lemma "sign_changes (\<lambda>i. if even i then 1 else -1) 4 = 4"
-  unfolding sign_changes_list by code_simp
 
 end

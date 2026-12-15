@@ -1,6 +1,0 @@
-chapter AFP
-
-session Even_Frieze_Rows = Odd_Frieze_Rows +
-  options [timeout = 900]
-  theories
-    Even_Frieze_Rows
