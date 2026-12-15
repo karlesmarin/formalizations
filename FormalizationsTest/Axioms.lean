@@ -5536,3 +5536,16 @@ import Formalizations
 #print axioms DucciIVWitnesses18.not_rel
 #print axioms DucciIVWitnesses18.closures_24412249
 #print axioms DucciIVWitnesses18.closures_149662153
+#print axioms TransformersCausalReference.gate_factor_mem
+#print axioms TransformersCausalReference.gate_zero
+#print axioms TransformersCausalReference.prefix_causal
+#print axioms TransformersCausalReference.chunk_invariant
+#print axioms TransformersKVWindow.mass_eq
+#print axioms TransformersKVWindow.continuous_quantile
+#print axioms TransformersKVWindow.pSum_strictMono
+#print axioms TransformersKVWindow.discrete_quantile
+#print axioms TransformersKVWindow.discrete_quantile_mem
+#print axioms DucciSymmetric.relation_dvd
+#print axioms DucciSymmetric.realised_odd
+#print axioms DucciSymmetric.first_return_even_one
+#print axioms DucciSymmetric.first_return_even_two

@@ -10,7 +10,7 @@ results.
 - ✅ No `sorry`, no `native_decide`, no new axioms (the only exceptions are the comparator challenges
   `FormalizationsTest/Comparator/Challenge*.lean`: they state the trusted statements with `sorry` by design, are not
   part of any build target, and `lake comparator` checks the solutions against them).
-  All 5527 main results depend only on the standard axioms
+  All 5540 main results depend only on the standard axioms
   (`propext`, `Classical.choice`, `Quot.sound`), checked by `scripts/check_axioms.sh` on every push (CI).
   The choice-free core of `SetTheory.Ordinal.Gentzen` depends on `propext` alone.
 - 🔬 Most files are the machine-checked core of a research note: the identities and finite certificates a paper
@@ -514,6 +514,7 @@ commitment; Lake does not enforce it.
 | | `DucciIVCert30` 🆕 | Ducci IV: at `p = 3394404961` the strong closure holds at all five proper divisors of 30 (`I_3 = I_5 = I_6 = I_10 = I_15 = 1`, from the returns by `DucciFourier.rel`), with the four modular residues of the table; the exclusion of nontrivial shifts at 30 is not formalized. |
 | | `DucciIVSeparate` 🆕 | Ducci IV: local pieces of the separation lemma (parity, fibre sums, `g(1)`, `g(2)`) and the table of `g` modulo 15 (the table at fifteen); general `d` by CRT not formalized. |
 | | `DucciIVWitnesses18` 🆕 | Ducci IV: two witnesses at length 18 (`p = 24412249`: `I_18 = 6`; `p = 149662153`: `I_18 = 2`, both with `I_3 = I_6 = I_9 = 1`) by returns and exclusion relations; two further witnesses in extension fields not formalized. |
+| | `DucciSymmetric` 🆕 | Ducci closure: Proposition on the symmetric operator W = D^2 H^-1 (constraints, shifts for h odd, first return for h even), in an abstract finite commutative group with the reversal automorphism as hypothesis. |
 | `Dynamics.Ducci.DucciI` | `Core` 🆕 | Ducci I: lifting step and iterated Frobenius core identity (auxiliary). |
 | | `Cyc` 🆕 | Ducci I: `D^((p^f-1)p^(l-1)) = H^(-p^(l-1))` on the cyclic part of `ℤ_{p^l}^n`; `H`-closedness. |
 | | `Stab` 🆕 | Ducci I: the images of `D` on tuples stabilize at `n Ω(m)` and equal the cyclic part (auxiliary). |
@@ -580,6 +581,8 @@ commitment; Lake does not enforce it.
 | | `BiquadraticOrthogonal` 🆕 | Orthogonal change of variables in the biquadratic form P_H: P_H(x, Dy) = P_{DᵀHD}(x, y) and transport of sums of squares of bilinear forms, including signed-graph switching (`BiquadraticSOS.P_mulVec_orthogonal`, `BiquadraticSOS.sos_transport`). |
 | | `IntOrthonormal` 🆕 | Integer vectors of norm one are ±e_i, and the columns of an integer matrix with AᵀA = I are signed unit vectors in distinct rows (`IntOrthonormal.eq_single_of_dotProduct_self_eq_one`, `IntOrthonormal.columns_of_transpose_mul_self`). |
 | `Logic` | `SynapseGate` 🆕 | Decision rule of the SYNAPSE receipt: acceptance and rejection characterised, monotone under ablation, bounded impossibility for indistinguishable views (`SynapseGate.decidir_aceptada_iff`, `SynapseGate.monotonia`, `SynapseGate.indistinguibles_no_aceptan`). |
+| `MachineLearning` | `TransformersCausalReference` 🆕 | Transformers part I: prefix causality of the corrected per-query gate (gate, projection, chunking); the numerical routines of the reference code are not formalized. |
+| | `TransformersKVWindow` 🆕 | Transformers part I: continuous quantile [(1-f)+f N^(1-g)]^(1/(1-g)) (N^f at g = 1) of the power family and the discrete first-index quantile; large-N asymptotics not formalized. |
 | `MachineLearning.ReLU` | `MaxFive` 🆕 | Bakaev et al. (2025): `max(x₁,…,x₅)` is computed by a ReLU network with two hidden layers (refutes the `⌈log₂ n⌉` depth conjecture at n = 5). |
 | `MeasureTheory` | `PappusGuldin` 🆕 | Pappus–Guldin: the solid of revolution of a measurable region `R` has volume `2π ∫_R r` (via polar coordinates). |
 | | `Torricelli` 🆕 | Torricelli's trumpet: volume `π`, and with the unit cylinder the volume of the cylinder of radius `√2`; infinite cross-section and surface (on our Pappus–Guldin). |

@@ -645,6 +645,8 @@ public import Formalizations.AlgebraicGeometry.SegrePersistence.PluckerLower
 public import Formalizations.AlgebraicGeometry.SegrePersistence.BlockBound
 public import Formalizations.AlgebraicGeometry.SegrePersistence.XCQFamily
 public import Formalizations.MachineLearning.ReLU.MaxFive
+public import Formalizations.MachineLearning.TransformersCausalReference
+public import Formalizations.MachineLearning.TransformersKVWindow
 public import Formalizations.Reusable
 public import Formalizations.Reusable.AlgebraicGeometry
 public import Formalizations.Reusable.Analysis
@@ -821,6 +823,7 @@ public import Formalizations.Dynamics.Ducci.DucciIVProp90
 public import Formalizations.Dynamics.Ducci.DucciIVCert30
 public import Formalizations.Dynamics.Ducci.DucciIVSeparate
 public import Formalizations.Dynamics.Ducci.DucciIVWitnesses18
+public import Formalizations.Dynamics.Ducci.DucciSymmetric
 public import Formalizations.GHUX.WindowNulls
 public import Formalizations.GHUX.DipoleConverse
 public import Formalizations.GHUX.CurrentTriangle
