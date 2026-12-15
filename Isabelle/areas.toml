@@ -232,3 +232,4 @@
 "Isabelle/GHUX/GHU_Split.thy" = "Physics/GHUX"
 "Isabelle/GHUX/time/GHU_Time.thy" = "Physics/GHUX"
 "Isabelle/GHUX/time/GHU_Time_Audit.thy" = "Physics/GHUX"
+"Isabelle/DucciZeno/Ducci_Zeno.thy" = "Dynamics"

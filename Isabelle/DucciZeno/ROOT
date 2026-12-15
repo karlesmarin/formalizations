@@ -1,0 +1,7 @@
+chapter Formalizations
+
+session Ducci_Zeno = "Registers" +
+  options [timeout = 1500, document = false]
+  sessions Registers Hilbert_Space_Tensor_Product Complex_Bounded_Operators
+  theories
+    Ducci_Zeno
