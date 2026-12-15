@@ -10,7 +10,7 @@ results.
 - ✅ No `sorry`, no `native_decide`, no new axioms (the only exceptions are the comparator challenges
   `FormalizationsTest/Comparator/Challenge*.lean`: they state the trusted statements with `sorry` by design, are not
   part of any build target, and `lake comparator` checks the solutions against them).
-  All 5567 main results depend only on the standard axioms
+  All 5569 main results depend only on the standard axioms
   (`propext`, `Classical.choice`, `Quot.sound`), checked by `scripts/check_axioms.sh` on every push (CI).
   The choice-free core of `SetTheory.Ordinal.Gentzen` depends on `propext` alone.
 - 🔬 Most files are the machine-checked core of a research note: the identities and finite certificates a paper
@@ -522,6 +522,7 @@ commitment; Lake does not enforce it.
 | | `DucciIIIModdropMinus` 🆕 | Ducci III: in a finite cyclic group, the product of an element with the involution has odd order exactly when the 2-adic valuation of the element's order is one. The drop of the 2-adic order of the subgroup of squares and quotients is not formalized. |
 | | `DucciIIIOddInvert` 🆕 | Ducci III: the multiset of defects is determined by N(k) and, through the base-q digit expansion of the series, by the digits not ending in q-1. The parity characterisation of the paper is a hypothesis. |
 | | `DucciIIIPalTail` 🆕 | Ducci III: the two geometric tail identities of the closure rule of the dyadic word recursion, with abstract bounded vectors delta_j. The restriction rules, the laws and the marginal formulas are not formalized. |
+| | `DucciIIIBoxesDual` 🆕 | Ducci III: the double orthogonal of a subgroup of (Z/m)^r, and the consequence that q times the whole group lies in L when the orthogonal of L is killed by q. The Galois part of the finite description of the image is not formalized. |
 | `Dynamics.Ducci.DucciI` | `Core` 🆕 | Ducci I: lifting step and iterated Frobenius core identity (auxiliary). |
 | | `Cyc` 🆕 | Ducci I: `D^((p^f-1)p^(l-1)) = H^(-p^(l-1))` on the cyclic part of `ℤ_{p^l}^n`; `H`-closedness. |
 | | `Stab` 🆕 | Ducci I: the images of `D` on tuples stabilize at `n Ω(m)` and equal the cyclic part (auxiliary). |

@@ -5576,3 +5576,5 @@ import Formalizations
 #print axioms GHUX.PairTest.minor_sq_le
 #print axioms DucciIIIPalTail.tail_restricted
 #print axioms DucciIIIPalTail.tail_unrestricted
+#print axioms DucciIIIBoxes.smul_mem_of_dual_killed
+#print axioms DucciIIIBoxes.mem_of_forall_dual
