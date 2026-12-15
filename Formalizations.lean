@@ -827,6 +827,12 @@ public import Formalizations.Dynamics.Ducci.DucciIVCert30
 public import Formalizations.Dynamics.Ducci.DucciIVSeparate
 public import Formalizations.Dynamics.Ducci.DucciIVWitnesses18
 public import Formalizations.Dynamics.Ducci.DucciSymmetric
+public import Formalizations.Dynamics.Ducci.DucciIIISaturation
+public import Formalizations.Dynamics.Ducci.DucciIIIModWirsing
+public import Formalizations.Dynamics.Ducci.DucciIIIOddLocal
+public import Formalizations.Dynamics.Ducci.DucciIIIOddCharRank
+public import Formalizations.Dynamics.Ducci.DucciIIIModdropMinus
+public import Formalizations.Dynamics.Ducci.DucciIIIOddInvert
 public import Formalizations.GHUX.WindowNulls
 public import Formalizations.GHUX.DipoleConverse
 public import Formalizations.GHUX.CurrentTriangle

@@ -5560,3 +5560,15 @@ import Formalizations
 #print axioms RelayReciprocity.prop_revT
 #print axioms RelayReciprocity.entry_reciprocity
 #print axioms RelayReciprocity.population_reciprocity
+#print axioms V451.ducci3_saturation_finite
+#print axioms V451.ducci3_wirsing_moment
+#print axioms V451.ducci3_log_sum_le
+#print axioms V451.ducci3_coker_card
+#print axioms V451.ducci3_index_sup
+#print axioms V451.ducci3_local_factor
+#print axioms V451.ducci3_odd_character_rank
+#print axioms V451.ducci3_moddrop_minus
+#print axioms V451.ducci3_invert_step
+#print axioms V451.ducci3_invert
+#print axioms V451.ducci3_digits_unique
+#print axioms V451.ducci3_aux_defects_from_digits

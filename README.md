@@ -10,7 +10,7 @@ results.
 - ✅ No `sorry`, no `native_decide`, no new axioms (the only exceptions are the comparator challenges
   `FormalizationsTest/Comparator/Challenge*.lean`: they state the trusted statements with `sorry` by design, are not
   part of any build target, and `lake comparator` checks the solutions against them).
-  All 5551 main results depend only on the standard axioms
+  All 5563 main results depend only on the standard axioms
   (`propext`, `Classical.choice`, `Quot.sound`), checked by `scripts/check_axioms.sh` on every push (CI).
   The choice-free core of `SetTheory.Ordinal.Gentzen` depends on `propext` alone.
 - 🔬 Most files are the machine-checked core of a research note: the identities and finite certificates a paper
@@ -515,6 +515,12 @@ commitment; Lake does not enforce it.
 | | `DucciIVSeparate` 🆕 | Ducci IV: local pieces of the separation lemma (parity, fibre sums, `g(1)`, `g(2)`) and the table of `g` modulo 15 (the table at fifteen); general `d` by CRT not formalized. |
 | | `DucciIVWitnesses18` 🆕 | Ducci IV: two witnesses at length 18 (`p = 24412249`: `I_18 = 6`; `p = 149662153`: `I_18 = 2`, both with `I_3 = I_6 = I_9 = 1`) by returns and exclusion relations; two further witnesses in extension fields not formalized. |
 | | `DucciSymmetric` 🆕 | Ducci closure: Proposition on the symmetric operator W = D^2 H^-1 (constraints, shifts for h odd, first return for h even), in an abstract finite commutative group with the reversal automorphism as hypothesis. |
+| | `DucciIIISaturation` 🆕 | Ducci III: the saturation of a subgroup of integral units of a number field has finitely many classes in the quotient (Northcott). The rest of the saturation lemma is not formalized. |
+| | `DucciIIIModWirsing` 🆕 | Ducci III: two elementary steps of the Wirsing argument, the Gamma moment of the logarithmic weight on (0,1) and the bound sum of log(X/m) <= X. The rest of the lemma is not formalized. |
+| | `DucciIIIOddLocal` 🆕 | Ducci III: the finite core of the local factor of the odd defect theorem (cokernel and kernel of an endomorphism of a finite abelian group have the same size; index of L + range B). The rest of the theorem is not formalized. |
+| | `DucciIIIOddCharRank` 🆕 | Ducci III: the kernel of the linear projection of k[G] onto k[G/<tau>] has dimension \|G\| - \|G\|/ord(tau). The rest of the odd character proposition is not formalized. |
+| | `DucciIIIModdropMinus` 🆕 | Ducci III: in a finite cyclic group, the product of an element with the involution has odd order exactly when the 2-adic valuation of the element's order is one. The drop of the 2-adic order of the subgroup of squares and quotients is not formalized. |
+| | `DucciIIIOddInvert` 🆕 | Ducci III: the multiset of defects is determined by N(k) and, through the base-q digit expansion of the series, by the digits not ending in q-1. The parity characterisation of the paper is a hypothesis. |
 | `Dynamics.Ducci.DucciI` | `Core` 🆕 | Ducci I: lifting step and iterated Frobenius core identity (auxiliary). |
 | | `Cyc` 🆕 | Ducci I: `D^((p^f-1)p^(l-1)) = H^(-p^(l-1))` on the cyclic part of `ℤ_{p^l}^n`; `H`-closedness. |
 | | `Stab` 🆕 | Ducci I: the images of `D` on tuples stabilize at `n Ω(m)` and equal the cyclic part (auxiliary). |
