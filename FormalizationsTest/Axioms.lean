@@ -5574,3 +5574,5 @@ import Formalizations
 #print axioms V451.ducci3_aux_defects_from_digits
 #print axioms GHUX.PairTest.single_strip
 #print axioms GHUX.PairTest.minor_sq_le
+#print axioms DucciIIIPalTail.tail_restricted
+#print axioms DucciIIIPalTail.tail_unrestricted

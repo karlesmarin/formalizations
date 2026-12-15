@@ -833,6 +833,7 @@ public import Formalizations.Dynamics.Ducci.DucciIIIOddLocal
 public import Formalizations.Dynamics.Ducci.DucciIIIOddCharRank
 public import Formalizations.Dynamics.Ducci.DucciIIIModdropMinus
 public import Formalizations.Dynamics.Ducci.DucciIIIOddInvert
+public import Formalizations.Dynamics.Ducci.DucciIIIPalTail
 public import Formalizations.GHUX.WindowNulls
 public import Formalizations.GHUX.DipoleConverse
 public import Formalizations.GHUX.CurrentTriangle
