@@ -14,8 +14,9 @@ If `d ∣ c` are two lengths of a family, the indices satisfy `I_d ∣ I_c` (res
 this is the necessity half of the theorem on odd profiles. For the divisors `3, 5, 9, 15, 45` of
 `45` there are `2·2·3·4·6 = 288` candidate lists of indices, each `I_d ∣ d`; exactly `56` satisfy
 the divisibility condition, which is the same as the three displayed relations, and the four panels
-of the figure, according to `(I₃, I₅)`, hold `33`, `9`, `11` and `3` of them. Sufficiency
-(realisation of every compatible profile by primes) is not formalized here.
+of the figure, according to `(I₃, I₅)`, hold `33`, `9`, `11` and `3` of them. Not formalized here:
+sufficiency (realisation of every compatible profile by primes), the rational and computable natural
+density, and its positivity among the primes `p ≡ 1 mod N`.
 
 ## Main results
 

@@ -83,7 +83,7 @@ def T (ℓ d : ℕ) : ℤ :=
   ∑ J ∈ (Pow0 ℓ d).powerset, (-1) ^ J.card * ((c (dJ d J) / ℓ ^ vl ℓ (c (dJ d J)) : ℕ) : ℤ)
 
 /-- The number `b = v_ℓ(k_t)` of the unique `t ∈ Pow` with `b > 0` and
-`v_ℓ(g(d) / g(d/t)) = b` (and `0` if there is none; uniqueness is checked at the examples). -/
+`v_ℓ(g(d) / g(d/t)) = b` (and `0` if there is none; the uniqueness of such `t` is not formalized). -/
 def bt (ℓ d : ℕ) : ℕ :=
   ((Pow ℓ d).filter (fun t => 0 < vl ℓ (k d t) ∧ vl ℓ (g d / g (d / t)) = vl ℓ (k d t))).sup
     (fun t => vl ℓ (k d t))

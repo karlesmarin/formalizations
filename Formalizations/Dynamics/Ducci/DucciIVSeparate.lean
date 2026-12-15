@@ -18,9 +18,9 @@ public import Mathlib.Algebra.BigOperators.Ring.Finset
 The local functions `g^+ = δ₁ + δ₋₁ - δ_w - δ₋w` and `g^- = δ₁ - δ₋₁ - 1_{a>1}(δ_w - δ₋w)` of the
 lemma on the separation of a conductor, on any modulus `n`: parity, vanishing of the sums on the
 fibres of a reduction `ZMod n → ZMod m` when `w ≡ 1` (case `a > 1`) and unconditionally when the
-target is trivial (case `a = 1`), and the values at `1` and at `2`. For `d = 15` the product of
-`δ₁ - δ₋₁` on `U₃` and `U₅` has the eight values of the table, sums to zero on the fibres towards
-`3` and towards `5`, is even, and has `g(1) = 1`, `g(2) = 0`, all by kernel evaluation. The
+target is trivial (case `a = 1`), and the values of `g^+` at `1` and at `2`. For `d = 15` the
+product of `δ₁ - δ₋₁` on `U₃` and `U₅` has the eight values of the table, sums to zero on the fibres
+towards `3` and towards `5`, is even, and has `g(1) = 1`, `g(2) = 0`, all by kernel evaluation. The
 verification of the hypotheses for every prime power, the product over the primes of a general `d`
 by the Chinese remainder theorem and the extension by the logarithm formula are not formalized here.
 

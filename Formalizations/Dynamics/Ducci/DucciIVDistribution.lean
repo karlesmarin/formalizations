@@ -16,7 +16,8 @@ the presentation of the local quotient: factoring `1 - X^t` over the `t`-th root
 `∏_{μ^t = 1} (1 - μ y) = 1 - y^t`, so that the product of `π` over the `t` roots of `Y^t = x` is
 `π(x)`. Stated in any field with a primitive `t`-th root of unity. The two consequences for the
 fibres of `U_{bt} → U_b` (the full fibre when `t ∣ b`, and the quotient by the one non-unit lift
-when `t ∤ b`) are not formalized here.
+when `t ∤ b`) are not formalized here, and neither is the presentation of the local quotient itself
+(its isomorphism with a quotient of `ℤ_ℓ[C]`, freeness and rank).
 
 ## Main results
 

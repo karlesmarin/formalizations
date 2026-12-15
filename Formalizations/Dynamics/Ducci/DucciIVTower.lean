@@ -15,12 +15,13 @@ public import Mathlib.Data.Int.GCD
 
 For an odd prime `q` and `w = v_q(2^{q-1} - 1)`, the order `d_j` of `[2]` in `(ℤ/q^j)^× / {±1}` (the
 least `d > 0` with `2^d ≡ ±1 mod q^j`) is `d_1 · q^{max(0, j-w)}`, by the lifting-the-exponent
-lemma. From the conditions of the theorem on towers (monotone vectors, `X_j ≤ Y_j ≤ j`, `E_j ≤ 1`,
-the two restrictions at the ordinary steps `j > w`), with `X_a = 0` and `Y_{a-1} = 0` forced by the
-closures, the size `2^{1-E_a} q^{a-Y_a}` lies in the list `2^{1-ε} q^{a-j}` with `j ≤ 1` if `a > w`
-and `j ≤ a` if `a ≤ w`; and for `a ≥ 2` size one is in that list exactly when `a ≤ w`, that is when
-`q^a ∣ 2^{q-1} - 1`. The converse direction of the theorem on towers (realisation by primes) is not
-formalized here.
+lemma. Taking as hypotheses the conditions of the theorem on towers (monotone vectors,
+`X_j ≤ Y_j ≤ j`, `E_j ≤ 1`, the two restrictions at the ordinary steps `j > w`) together with
+`X_a = 0` and `Y_{a-1} = 0`, the size `2^{1-E_a} q^{a-Y_a}` lies in the list `2^{1-ε} q^{a-j}` with
+`j ≤ 1` if `a > w` and `j ≤ a` if `a ≤ w`; and for `a ≥ 2` size one is in that list exactly when
+`a ≤ w`, that is when `q^a ∣ 2^{q-1} - 1`. Not formalized here: that a realised profile satisfies
+these conditions (the necessity in the theorem on towers), that the closures force `X_a = 0` and
+`Y_{a-1} = 0`, and the converse direction (realisation by primes).
 
 ## Main results
 
@@ -33,7 +34,7 @@ formalized here.
 
 ## References
 
-* C. Marín, *The shifts that survive. From closure at the divisors to Ducci's problem at full length*, preprint (2026), no DOI yet; Section "Two simultaneous towers" (formula for `d_j`, necessity in the theorem on towers) and corollary the Wieferich corollary.
+* C. Marín, *The shifts that survive. From closure at the divisors to Ducci's problem at full length*, preprint (2026), no DOI yet; Section "Two simultaneous towers" (formula for `d_j`; a combinatorial consequence of the conditions of the theorem on towers, taken as hypotheses) and corollary the Wieferich corollary.
 -/
 
 @[expose] public section
