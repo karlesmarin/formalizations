@@ -5,3 +5,4 @@ session Ducci_Zeno = "Registers" +
   sessions Registers Hilbert_Space_Tensor_Product Complex_Bounded_Operators
   theories
     Ducci_Zeno
+    Ducci_Zeno_General
