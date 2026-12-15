@@ -17,14 +17,17 @@ public import Mathlib.Topology.Order.Compact
 /-!
 # QSL: multilevel lower bound for a single-ladder drive
 
-For a drive H = H_diag + (u b^dagger + u* b)/2 with |u| <= Omega on any number of levels, the
-amplitudes a0, a1 of |0> and |1> obey i a0' = d a0 + u* a1/2 (d real) and |a0|^2 + |a1|^2 <= 1. The
-angle theta = arccos|a0| starting at 0 satisfies theta(T) <= Omega T/2 (via the mean value theorem
-on the intervals where 0 < theta < pi/2). Hence a0(T) = 0 gives pi <= Omega T, a transfer fidelity
-|a1(T)|^2 >= 1 - eps gives 2 arccos sqrt(eps) <= Omega T, and Omega T <= pi gives |a1(T)| <=
-sin(Omega T/2). The reduction of the full Hamiltonian to the two amplitude equations is a hypothesis
-(structure Evolution); the numerical rows (4-level table, 6% above the bound, IBM times) are not
-formalized.
+For a drive H = H_diag + (u b^dagger + u* b)/2 with |u| <= Omega on any number of levels, for which
+the amplitude a0 is differentiable at every time (for instance u and d continuous;
+piecewise-constant drives with jumps are NOT covered), the amplitudes a0, a1 of |0> and |1> obey i
+a0' = d a0 + u* a1/2 (d real) and |a0|^2 + |a1|^2 <= 1. The angle theta = arccos|a0| starting at 0
+satisfies theta(T) <= Omega T/2 (via the mean value theorem on the intervals where 0 < theta <
+pi/2). Hence a0(T) = 0 gives pi <= Omega T, a transfer fidelity |a1(T)|^2 >= 1 - eps gives 2 arccos
+sqrt(eps) <= Omega T, and Omega T <= pi gives |a1(T)| <= sin(Omega T/2). The reduction of the full
+Hamiltonian to the two amplitude equations is a hypothesis (structure Evolution); not formalized:
+piecewise-constant drives (the numerical search of the paper), the bound on |U01|, the trace-metric
+bound T >= 2 arcsin(1-e)/Omega, and the numerical rows (4-level table, 6% above the bound, IBM
+times).
 
 ## Main results
 

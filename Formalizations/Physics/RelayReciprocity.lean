@@ -23,7 +23,7 @@ pulses are not formalized.
 
 * `RelayReciprocity.prop_revT`: the propagator of the reversed transposed pulse is the transpose
 * `RelayReciprocity.entry_reciprocity`: <A|U_rev|B> = <B|U|A>
-* `RelayReciprocity.population_reciprocity`: the transfer populations A to B and B to A of the reversed pulse coincide
+* `RelayReciprocity.population_reciprocity`: the population A to B under the pulse equals the population B to A under the time-reversed pulse
 
 ## References
 
