@@ -13,6 +13,7 @@
 "Isabelle/FriezeFamily/Frieze_Family.thy" = "Combinatorics/Frieze"
 "Isabelle/AFP/Integer_Frieze_Rows/Integer_Frieze_Rows.thy" = "Combinatorics/Frieze"
 "Isabelle/AFP/Odd_Frieze_Rows/Odd_Frieze_Rows.thy" = "Combinatorics/Frieze"
+"Isabelle/AFP/Even_Frieze_Rows/Even_Frieze_Rows.thy" = "Combinatorics/Frieze"
 "Isabelle/AFP/Godsil_Path_Tree/Path_Tree.thy" = "Combinatorics/SimpleGraph/MatchingPolynomial"
 "Isabelle/AFP/Godsil_Path_Tree/Path_Tree_Dvd.thy" = "Combinatorics/SimpleGraph/MatchingPolynomial"
 "Isabelle/AFP/Heilmann_Lieb/Cone_Step.thy" = "Combinatorics/SimpleGraph/MatchingPolynomial"
