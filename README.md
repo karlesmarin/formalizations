@@ -10,7 +10,7 @@ results.
 - ✅ No `sorry`, no `native_decide`, no new axioms (the only exceptions are the comparator challenges
   `FormalizationsTest/Comparator/Challenge*.lean`: they state the trusted statements with `sorry` by design, are not
   part of any build target, and `lake comparator` checks the solutions against them).
-  All 6284 main results depend only on the standard axioms
+  All 6351 main results depend only on the standard axioms
   (`propext`, `Classical.choice`, `Quot.sound`), checked by `scripts/check_axioms.sh` on every push (CI).
   The choice-free core of `SetTheory.Ordinal.Gentzen` depends on `propext` alone.
 - 🔬 Most files are the machine-checked core of a research note: the identities and finite certificates a paper
@@ -618,6 +618,25 @@ commitment; Lake does not enforce it.
 | | `MaximoSistole` 🆕 | Attainment of the metric systole and the minimum real cost. |
 | | `TraslacionGrafica` 🆕 | The discrete translation law for minimum graph lengths. |
 | | `PeriodicidadCodigo` 🆕 | The complete period, ceiling bounds, exact multiples and bounded periodic excess of binary cycle code lengths. |
+| | `EstrellasSistole` 🆕 | Weighted stars, their incidence counts and total cost, including vertices outside the support. |
+| | `TopesSistole` 🆕 | Effective rank and a bound on the number of active vertices in a dense incidence model. |
+| | `VecindadesSistole` 🆕 | Five-edge neighbourhoods of a simple cubic graph and the sum of their weights. |
+| | `PromediosSistole` 🆕 | The double counts of stars and five-edge neighbourhoods in ranks three and six. |
+| | `CriterioSistole` 🆕 | Recovering the scalar systolic inequality from integral cycle-code lengths. |
+| | `RangoEtiquetado` 🆕 | Dimension of the realised binary space after requiring selected coordinates to vanish. |
+| | `SuprimirEtiquetas` 🆕 | Rank lost by restricting the binary space on a subset of edge labels. |
+| | `CosteRestante` 🆕 | Distance and total weight of the residual code after suppressing edge labels. |
+| | `ParidadEstrellas` 🆕 | Vertex parity constraints that force a whole star or edge neighbourhood to vanish. |
+| | `SistoleCubica` 🆕 | The cubic rank-three bound and rank-six reduction to the rank-three price. |
+| | `CicloCorto` 🆕 | The short-cycle estimate for loops and parallel edges in ranks three and six. |
+| | `TrasladoSistole` 🆕 | Preservation of total cost and the positive-distance constraint when reducing an incidence model. |
+| | `ReduccionSistole` 🆕 | Removing low-valence vertices before treating the dense case. |
+| | `EscisionVertice` 🆕 | Projection of admissible binary words after splitting a vertex. |
+| | `CosteEscision` 🆕 | The splitting map preserves dimension, total weight and the distance constraint. |
+| | `GradosEscision` 🆕 | The valences of the two new vertices and the unaffected vertices in a split. |
+| | `EscisionCubica` 🆕 | Reducing a dense model to the cubic case by weight-preserving vertex splits. |
+| | `SistoleRangoSeis` 🆕 | The rank-three price and the Kennard–Wiemeler–Wilking upper bound for the rank-six systole. |
+| | `DieciochoCompleto` 🆕 | Unconditional estimates for 16 to 18 Hamilton paths, including the explicit error and construction. |
 | `Combinatorics.Words` | `SuffixPrefixAvoidance` 🆕 | Zakharov (2026): suffix-prefix avoiding word sets satisfy `\|A\|·\|B\| ≤ q^(2n)/(e n)` (closes `suffix_prefix_avoidance_bound` of formal-conjectures). |
 | `Combinatorics.Zarankiewicz` | `LimitedAugmentedThree` 🆕 | Limited augmented Zarankiewicz number: `z_L(m, 3) = m + 3 + ⌊(m − 2)/2⌋` for all m ≥ 3 (answers Open Problem 1 of arXiv:2608.06050); 🦉 the admissibility lemmas for every width (label lemma, blocks lemma, vertical pairs, one full row, distance form, endpoint bound) in Isabelle (`Isabelle/AFP/Limited_Augmented_Zarankiewicz`, submitted to the AFP). |
 | `Combinatorics.Zarankiewicz.Weighted` | `WeightedRelayFusion` 🆕 | Relay inequality (a two-edge block is PSD iff `\|p\| ≤ 2c\|l\|` and `p l ≥ 0`; the paid block has rank one) and star fusion (PSD path of rank two, rank one at the endpoint, rank-one deficit on the leaves) for weighted displays in the 5×4 second-order Zarankiewicz problem ([doi:10.5281/zenodo.24889243](https://doi.org/10.5281/zenodo.24889243)) |
