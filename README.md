@@ -10,7 +10,7 @@ results.
 - ✅ No `sorry`, no `native_decide`, no new axioms (the only exceptions are the comparator challenges
   `FormalizationsTest/Comparator/Challenge*.lean`: they state the trusted statements with `sorry` by design, are not
   part of any build target, and `lake comparator` checks the solutions against them).
-  All 5852 main results depend only on the standard axioms
+  All 5872 main results depend only on the standard axioms
   (`propext`, `Classical.choice`, `Quot.sound`), checked by `scripts/check_axioms.sh` on every push (CI).
   The choice-free core of `SetTheory.Ordinal.Gentzen` depends on `propext` alone.
 - 🔬 Most files are the machine-checked core of a research note: the identities and finite certificates a paper
@@ -468,6 +468,14 @@ commitment; Lake does not enforce it.
 | | `CosteEscalado` 🆕 | Scaled lower bounds, rational gaps and ceiling estimates for the finite integral length problem. |
 | | `TraslacionNucleos` 🆕 | Under a price certificate, rounding, active kernel selection and translation give an eventual step inequality. |
 | | `PeriodoNucleos` 🆕 | A finite kernel model with certified prices has periodic scaled excess and an eventual affine recurrence. |
+| | `CuentaMascaras` 🆕 | Bit-mask population counts with a verified decomposition into four bytes. |
+| | `SelectorCoberturas` 🆕 | Soundness of the search for coverage indices over finite bit masks. |
+| | `BloquesMascaras` 🆕 | Soundness of the decomposition into search segments while preserving cross-segment restrictions. |
+| | `TablaMascaras` 🆕 | Kernel-checked search over 360 admissible masks for an index from the covering table. |
+| | `ProductosCinco` 🆕 | Certified binary and ternary products for five coordinates and characterization of matching rows. |
+| | `FamiliasPlenas` 🆕 | A full-rank binary family of at least sixteen five-bit rows has no nontrivial ternary linear annihilator. |
+| | `CeldasCompletas` 🆕 | All binary and ternary coefficient pairs on five coordinates are covered by the checked finite classification. |
+| | `CoberturaDoble` 🆕 | Six nonzero binary words give coverage at most two on parities representable by ternary linear forms on the prescribed rows. |
 | `Combinatorics.Words` | `SuffixPrefixAvoidance` 🆕 | Zakharov (2026): suffix-prefix avoiding word sets satisfy `\|A\|·\|B\| ≤ q^(2n)/(e n)` (closes `suffix_prefix_avoidance_bound` of formal-conjectures). |
 | `Combinatorics.Zarankiewicz` | `LimitedAugmentedThree` 🆕 | Limited augmented Zarankiewicz number: `z_L(m, 3) = m + 3 + ⌊(m − 2)/2⌋` for all m ≥ 3 (answers Open Problem 1 of arXiv:2608.06050); 🦉 the admissibility lemmas for every width (label lemma, blocks lemma, vertical pairs, one full row, distance form, endpoint bound) in Isabelle (`Isabelle/AFP/Limited_Augmented_Zarankiewicz`, submitted to the AFP). |
 | `Combinatorics.Zarankiewicz.Weighted` | `WeightedRelayFusion` 🆕 | Relay inequality (a two-edge block is PSD iff `\|p\| ≤ 2c\|l\|` and `p l ≥ 0`; the paid block has rank one) and star fusion (PSD path of rank two, rank one at the endpoint, rank-one deficit on the leaves) for weighted displays in the 5×4 second-order Zarankiewicz problem ([doi:10.5281/zenodo.24889243](https://doi.org/10.5281/zenodo.24889243)) |
