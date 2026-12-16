@@ -10,7 +10,7 @@ results.
 - ✅ No `sorry`, no `native_decide`, no new axioms (the only exceptions are the comparator challenges
   `FormalizationsTest/Comparator/Challenge*.lean`: they state the trusted statements with `sorry` by design, are not
   part of any build target, and `lake comparator` checks the solutions against them).
-  All 5834 main results depend only on the standard axioms
+  All 5852 main results depend only on the standard axioms
   (`propext`, `Classical.choice`, `Quot.sound`), checked by `scripts/check_axioms.sh` on every push (CI).
   The choice-free core of `SetTheory.Ordinal.Gentzen` depends on `propext` alone.
 - 🔬 Most files are the machine-checked core of a research note: the identities and finite certificates a paper
@@ -463,6 +463,11 @@ commitment; Lake does not enforce it.
 | | `CinturaRaiz` 🆕 | Parity in each component shows that identifying the roots cannot shorten the girth. |
 | | `SistoleConexa` 🆕 | The connected rank-six systolic inequality implies the unrestricted rank-six inequality. |
 | | `EntradasConexas` 🆕 | The lower error estimate and the asymptotic formula reduce to the rank-five law and the connected rank-six systolic inequality. |
+| | `NucleosFinitos` 🆕 | For a finite family of kernels, capping lengths at the prescribed distance preserves feasibility, including singleton and doubleton circuits. |
+| | `MinimoNucleos` 🆕 | Minimum integral length in a nonempty family of kernels is attained with capped edge lengths. |
+| | `CosteEscalado` 🆕 | Scaled lower bounds, rational gaps and ceiling estimates for the finite integral length problem. |
+| | `TraslacionNucleos` 🆕 | Under a price certificate, rounding, active kernel selection and translation give an eventual step inequality. |
+| | `PeriodoNucleos` 🆕 | A finite kernel model with certified prices has periodic scaled excess and an eventual affine recurrence. |
 | `Combinatorics.Words` | `SuffixPrefixAvoidance` 🆕 | Zakharov (2026): suffix-prefix avoiding word sets satisfy `\|A\|·\|B\| ≤ q^(2n)/(e n)` (closes `suffix_prefix_avoidance_bound` of formal-conjectures). |
 | `Combinatorics.Zarankiewicz` | `LimitedAugmentedThree` 🆕 | Limited augmented Zarankiewicz number: `z_L(m, 3) = m + 3 + ⌊(m − 2)/2⌋` for all m ≥ 3 (answers Open Problem 1 of arXiv:2608.06050); 🦉 the admissibility lemmas for every width (label lemma, blocks lemma, vertical pairs, one full row, distance form, endpoint bound) in Isabelle (`Isabelle/AFP/Limited_Augmented_Zarankiewicz`, submitted to the AFP). |
 | `Combinatorics.Zarankiewicz.Weighted` | `WeightedRelayFusion` 🆕 | Relay inequality (a two-edge block is PSD iff `\|p\| ≤ 2c\|l\|` and `p l ≥ 0`; the paid block has rank one) and star fusion (PSD path of rank two, rank one at the endpoint, rank-one deficit on the leaves) for weighted displays in the 5×4 second-order Zarankiewicz problem ([doi:10.5281/zenodo.24889243](https://doi.org/10.5281/zenodo.24889243)) |

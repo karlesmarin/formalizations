@@ -169,6 +169,11 @@ public import Formalizations.Combinatorics.SimpleGraph.MultiplicityGirth.Aristas
 public import Formalizations.Combinatorics.SimpleGraph.MultiplicityGirth.CinturaRaiz
 public import Formalizations.Combinatorics.SimpleGraph.MultiplicityGirth.SistoleConexa
 public import Formalizations.Combinatorics.SimpleGraph.MultiplicityGirth.EntradasConexas
+public import Formalizations.Combinatorics.SimpleGraph.MultiplicityGirth.NucleosFinitos
+public import Formalizations.Combinatorics.SimpleGraph.MultiplicityGirth.MinimoNucleos
+public import Formalizations.Combinatorics.SimpleGraph.MultiplicityGirth.CosteEscalado
+public import Formalizations.Combinatorics.SimpleGraph.MultiplicityGirth.TraslacionNucleos
+public import Formalizations.Combinatorics.SimpleGraph.MultiplicityGirth.PeriodoNucleos
 public import Formalizations.Combinatorics.Choose.Singmaster
 public import Formalizations.Combinatorics.Choose.MiddleBinomialDivisors
 public import Formalizations.Combinatorics.Choose.MiddleBinomialDensity
