@@ -10,7 +10,7 @@ results.
 - ✅ No `sorry`, no `native_decide`, no new axioms (the only exceptions are the comparator challenges
   `FormalizationsTest/Comparator/Challenge*.lean`: they state the trusted statements with `sorry` by design, are not
   part of any build target, and `lake comparator` checks the solutions against them).
-  All 5944 main results depend only on the standard axioms
+  All 5969 main results depend only on the standard axioms
   (`propext`, `Classical.choice`, `Quot.sound`), checked by `scripts/check_axioms.sh` on every push (CI).
   The choice-free core of `SetTheory.Ordinal.Gentzen` depends on `propext` alone.
 - 🔬 Most files are the machine-checked core of a research note: the identities and finite certificates a paper
@@ -502,6 +502,15 @@ commitment; Lake does not enforce it.
 | | `TraslacionAntipodas` 🆕 | A translation traversal of antipodal links, including the first port and consecutive blocks. |
 | | `CentroAntipodas` 🆕 | The chain of the middle blocks in the translated antipodal construction. |
 | | `RecorridoAntipodas` 🆕 | The two rows of the antipodal construction visit the prescribed vertices by adjacent steps. |
+| | `PaseosAntipodas` 🆕 | Realization of the two translated rows as Hamilton paths with common endpoints and distinct edge sets. |
+| | `CierreAntipodas` 🆕 | Closing the two antipodal paths into Hamilton cycles and distinguishing them by their edge sets. |
+| | `OrdenesPareja` 🆕 | The constructed paths and cycles have the claimed order and are admissible given the girth lower bound. |
+| | `RamasMoore` 🆕 | Directed edge extensions, short traces and the exclusion of premature returns. |
+| | `ChoquesMoore` 🆕 | Disjointness and uniqueness in the two short rooted trees of the Moore bound. |
+| | `CuentaMoore` 🆕 | Counting paths in the rooted trees gives the vertex and edge upper counts. |
+| | `SumaMoore` 🆕 | A finite double count over the darts of the graph and a lower bound for vertex volume. |
+| | `MediaMoore` 🆕 | Growth of extension counts from minimum degree at least two and average degree at least three. |
+| | `CotaMoore` 🆕 | The two non-strict Moore bounds for a finite nonempty simple graph with minimum degree at least two and average degree at least three. |
 | `Combinatorics.Words` | `SuffixPrefixAvoidance` 🆕 | Zakharov (2026): suffix-prefix avoiding word sets satisfy `\|A\|·\|B\| ≤ q^(2n)/(e n)` (closes `suffix_prefix_avoidance_bound` of formal-conjectures). |
 | `Combinatorics.Zarankiewicz` | `LimitedAugmentedThree` 🆕 | Limited augmented Zarankiewicz number: `z_L(m, 3) = m + 3 + ⌊(m − 2)/2⌋` for all m ≥ 3 (answers Open Problem 1 of arXiv:2608.06050); 🦉 the admissibility lemmas for every width (label lemma, blocks lemma, vertical pairs, one full row, distance form, endpoint bound) in Isabelle (`Isabelle/AFP/Limited_Augmented_Zarankiewicz`, submitted to the AFP). |
 | `Combinatorics.Zarankiewicz.Weighted` | `WeightedRelayFusion` 🆕 | Relay inequality (a two-edge block is PSD iff `\|p\| ≤ 2c\|l\|` and `p l ≥ 0`; the paid block has rank one) and star fusion (PSD path of rank two, rank one at the endpoint, rank-one deficit on the leaves) for weighted displays in the 5×4 second-order Zarankiewicz problem ([doi:10.5281/zenodo.24889243](https://doi.org/10.5281/zenodo.24889243)) |
