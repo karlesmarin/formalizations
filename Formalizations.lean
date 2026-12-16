@@ -260,6 +260,15 @@ public import Formalizations.Combinatorics.SimpleGraph.MultiplicityGirth.CubrirP
 public import Formalizations.Combinatorics.SimpleGraph.MultiplicityGirth.CinturaPareja
 public import Formalizations.Combinatorics.SimpleGraph.MultiplicityGirth.MinimosPareja
 public import Formalizations.Combinatorics.SimpleGraph.MultiplicityGirth.UnionPareja
+public import Formalizations.Combinatorics.SimpleGraph.MultiplicityGirth.NodosTheta
+public import Formalizations.Combinatorics.SimpleGraph.MultiplicityGirth.GrafoTheta
+public import Formalizations.Combinatorics.SimpleGraph.MultiplicityGirth.RecorridoTheta
+public import Formalizations.Combinatorics.SimpleGraph.MultiplicityGirth.CircuitosTheta
+public import Formalizations.Combinatorics.SimpleGraph.MultiplicityGirth.CarasTheta
+public import Formalizations.Combinatorics.SimpleGraph.MultiplicityGirth.DosBrazosTheta
+public import Formalizations.Combinatorics.SimpleGraph.MultiplicityGirth.CinturaTheta
+public import Formalizations.Combinatorics.SimpleGraph.MultiplicityGirth.OptimoTheta
+public import Formalizations.Combinatorics.SimpleGraph.MultiplicityGirth.CorolarioBT
 public import Formalizations.Combinatorics.Choose.Singmaster
 public import Formalizations.Combinatorics.Choose.MiddleBinomialDivisors
 public import Formalizations.Combinatorics.Choose.MiddleBinomialDensity

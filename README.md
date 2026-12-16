@@ -10,7 +10,7 @@ results.
 - ✅ No `sorry`, no `native_decide`, no new axioms (the only exceptions are the comparator challenges
   `FormalizationsTest/Comparator/Challenge*.lean`: they state the trusted statements with `sorry` by design, are not
   part of any build target, and `lake comparator` checks the solutions against them).
-  All 6079 main results depend only on the standard axioms
+  All 6105 main results depend only on the standard axioms
   (`propext`, `Classical.choice`, `Quot.sound`), checked by `scripts/check_axioms.sh` on every push (CI).
   The choice-free core of `SetTheory.Ordinal.Gentzen` depends on `propext` alone.
 - 🔬 Most files are the machine-checked core of a research note: the identities and finite certificates a paper
@@ -554,6 +554,15 @@ commitment; Lake does not enforce it.
 | | `CinturaPareja` 🆕 | The girth bound for both optimal witnesses. |
 | | `MinimosPareja` 🆕 | The two minima exist and their four parity formulas hold for every h at least two. |
 | | `UnionPareja` 🆕 | Equivalence with the exact edge unions of two Hamilton paths or cycles, and their least orders at every girth at least three. |
+| | `NodosTheta` 🆕 | Distinct vertex levels and edges of the theta graph. |
+| | `GrafoTheta` 🆕 | Numbering vertices and counting edges and vertices in the theta graph. |
+| | `RecorridoTheta` 🆕 | Paths along each arm and connectivity. |
+| | `CircuitosTheta` 🆕 | Edge-disjoint arms and a simple circuit from any pair. |
+| | `CarasTheta` 🆕 | Faces, cycle rank and Euler counts for a combinatorial drawing of the theta graph. |
+| | `DosBrazosTheta` 🆕 | Two whole arms in any cycle of the theta graph. |
+| | `CinturaTheta` 🆕 | Exact even girth of a theta graph with equal length arms. |
+| | `OptimoTheta` 🆕 | A drawing attaining the normalized planar cost at each positive rank. |
+| | `CorolarioBT` 🆕 | The Bollobás–Thomason bound for Hamilton cycles, its exact equality criterion and the midpoint identity. |
 | `Combinatorics.Words` | `SuffixPrefixAvoidance` 🆕 | Zakharov (2026): suffix-prefix avoiding word sets satisfy `\|A\|·\|B\| ≤ q^(2n)/(e n)` (closes `suffix_prefix_avoidance_bound` of formal-conjectures). |
 | `Combinatorics.Zarankiewicz` | `LimitedAugmentedThree` 🆕 | Limited augmented Zarankiewicz number: `z_L(m, 3) = m + 3 + ⌊(m − 2)/2⌋` for all m ≥ 3 (answers Open Problem 1 of arXiv:2608.06050); 🦉 the admissibility lemmas for every width (label lemma, blocks lemma, vertical pairs, one full row, distance form, endpoint bound) in Isabelle (`Isabelle/AFP/Limited_Augmented_Zarankiewicz`, submitted to the AFP). |
 | `Combinatorics.Zarankiewicz.Weighted` | `WeightedRelayFusion` 🆕 | Relay inequality (a two-edge block is PSD iff `\|p\| ≤ 2c\|l\|` and `p l ≥ 0`; the paid block has rank one) and star fusion (PSD path of rank two, rank one at the endpoint, rank-one deficit on the leaves) for weighted displays in the 5×4 second-order Zarankiewicz problem ([doi:10.5281/zenodo.24889243](https://doi.org/10.5281/zenodo.24889243)) |
