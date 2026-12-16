@@ -10,7 +10,7 @@ results.
 - ✅ No `sorry`, no `native_decide`, no new axioms (the only exceptions are the comparator challenges
   `FormalizationsTest/Comparator/Challenge*.lean`: they state the trusted statements with `sorry` by design, are not
   part of any build target, and `lake comparator` checks the solutions against them).
-  All 6236 main results depend only on the standard axioms
+  All 6284 main results depend only on the standard axioms
   (`propext`, `Classical.choice`, `Quot.sound`), checked by `scripts/check_axioms.sh` on every push (CI).
   The choice-free core of `SetTheory.Ordinal.Gentzen` depends on `propext` alone.
 - 🔬 Most files are the machine-checked core of a research note: the identities and finite certificates a paper
@@ -603,6 +603,21 @@ commitment; Lake does not enforce it.
 | | `FilasRacionales` 🆕 | A rational left inverse for the active constraint rows. |
 | | `OptimoRacional` 🆕 | Rational optima and unconditional scaled prices for finite cycle systems. |
 | | `PendienteMinima` 🆕 | The least real price determines the slope of a finite nonempty family. |
+| | `MultigrafoBinario` 🆕 | Binary incidence constraints for labelled edges, including loops and parallel edges. |
+| | `SoporteMultigrafo` 🆕 | Parity and supports of incidence solutions. |
+| | `LecturaSimple` 🆕 | Recovery of rank, girth and length in the simple case. |
+| | `EtiquetasCodigo` 🆕 | The weighted incidence representation of a simple graph. |
+| | `AristasUnitarias` 🆕 | Distance at least three excludes loops and parallel unit edges. |
+| | `ParidadContraccion` 🆕 | Restoring binary labels across an edge contraction. |
+| | `ContraerCero` 🆕 | Contraction of an edge of weight zero preserves the weighted constraints. |
+| | `BosqueCeros` 🆕 | Zero-weight edges form a forest and can all be contracted. |
+| | `ParidadSubdivision` 🆕 | Subdividing a weighted edge enforces equal labels on its pieces. |
+| | `SubdividirPeso` 🆕 | Subdivision preserves total length and distance, and decreases the remaining excess weight. |
+| | `RealizarLongitud` 🆕 | Realization of integer lengths in a simple graph and exact equality with the catalog minimum. |
+| | `PrecioCatalogo` 🆕 | The optimal catalog price is the reciprocal of the metric systole. |
+| | `MaximoSistole` 🆕 | Attainment of the metric systole and the minimum real cost. |
+| | `TraslacionGrafica` 🆕 | The discrete translation law for minimum graph lengths. |
+| | `PeriodicidadCodigo` 🆕 | The complete period, ceiling bounds, exact multiples and bounded periodic excess of binary cycle code lengths. |
 | `Combinatorics.Words` | `SuffixPrefixAvoidance` 🆕 | Zakharov (2026): suffix-prefix avoiding word sets satisfy `\|A\|·\|B\| ≤ q^(2n)/(e n)` (closes `suffix_prefix_avoidance_bound` of formal-conjectures). |
 | `Combinatorics.Zarankiewicz` | `LimitedAugmentedThree` 🆕 | Limited augmented Zarankiewicz number: `z_L(m, 3) = m + 3 + ⌊(m − 2)/2⌋` for all m ≥ 3 (answers Open Problem 1 of arXiv:2608.06050); 🦉 the admissibility lemmas for every width (label lemma, blocks lemma, vertical pairs, one full row, distance form, endpoint bound) in Isabelle (`Isabelle/AFP/Limited_Augmented_Zarankiewicz`, submitted to the AFP). |
 | `Combinatorics.Zarankiewicz.Weighted` | `WeightedRelayFusion` 🆕 | Relay inequality (a two-edge block is PSD iff `\|p\| ≤ 2c\|l\|` and `p l ≥ 0`; the paid block has rank one) and star fusion (PSD path of rank two, rank one at the endpoint, rank-one deficit on the leaves) for weighted displays in the 5×4 second-order Zarankiewicz problem ([doi:10.5281/zenodo.24889243](https://doi.org/10.5281/zenodo.24889243)) |
