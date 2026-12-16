@@ -10,7 +10,7 @@ results.
 - ✅ No `sorry`, no `native_decide`, no new axioms (the only exceptions are the comparator challenges
   `FormalizationsTest/Comparator/Challenge*.lean`: they state the trusted statements with `sorry` by design, are not
   part of any build target, and `lake comparator` checks the solutions against them).
-  All 6105 main results depend only on the standard axioms
+  All 6141 main results depend only on the standard axioms
   (`propext`, `Classical.choice`, `Quot.sound`), checked by `scripts/check_axioms.sh` on every push (CI).
   The choice-free core of `SetTheory.Ordinal.Gentzen` depends on `propext` alone.
 - 🔬 Most files are the machine-checked core of a research note: the identities and finite certificates a paper
@@ -563,6 +563,19 @@ commitment; Lake does not enforce it.
 | | `CinturaTheta` 🆕 | Exact even girth of a theta graph with equal length arms. |
 | | `OptimoTheta` 🆕 | A drawing attaining the normalized planar cost at each positive rank. |
 | | `CorolarioBT` 🆕 | The Bollobás–Thomason bound for Hamilton cycles, its exact equality criterion and the midpoint identity. |
+| | `ComparacionPlanar` 🆕 | An explicit simple bipartite graph for the planar comparison. |
+| | `RangoComparacion` 🆕 | Cycle rank and girth of the bipartite comparison graph. |
+| | `CosteComparacion` 🆕 | Uniform weights, a strict cost comparison and exclusion of a face drawing. |
+| | `RecorteCoste` 🆕 | Capping weights at one preserves feasibility and weakly decreases cost. |
+| | `MinimoCoste` 🆕 | Compactness and existence of a minimum on a fixed graph. |
+| | `LongitudPositiva` 🆕 | Existence and elementary estimates for the minimum code length. |
+| | `LongitudUno` 🆕 | The exact rank-one length and a one-step bound. |
+| | `ExtremoAristas` 🆕 | Extremal edge counts for girth, including connected witnesses. |
+| | `ArbolLongitud` 🆕 | Trimming edges while retaining connectedness and the desired rank. |
+| | `FormulaExtremal` 🆕 | Exact expression for the length in terms of the extremal edge count. |
+| | `NucleoReal` 🆕 | Clipping a finite constraint system and existence of a real optimum. |
+| | `EscalaReal` 🆕 | Rescaling a feasible point and turning a rational price into a certificate. |
+| | `LimpiarPesos` 🆕 | Clearing denominators converts a rational optimum into an exact integer certificate. |
 | `Combinatorics.Words` | `SuffixPrefixAvoidance` 🆕 | Zakharov (2026): suffix-prefix avoiding word sets satisfy `\|A\|·\|B\| ≤ q^(2n)/(e n)` (closes `suffix_prefix_avoidance_bound` of formal-conjectures). |
 | `Combinatorics.Zarankiewicz` | `LimitedAugmentedThree` 🆕 | Limited augmented Zarankiewicz number: `z_L(m, 3) = m + 3 + ⌊(m − 2)/2⌋` for all m ≥ 3 (answers Open Problem 1 of arXiv:2608.06050); 🦉 the admissibility lemmas for every width (label lemma, blocks lemma, vertical pairs, one full row, distance form, endpoint bound) in Isabelle (`Isabelle/AFP/Limited_Augmented_Zarankiewicz`, submitted to the AFP). |
 | `Combinatorics.Zarankiewicz.Weighted` | `WeightedRelayFusion` 🆕 | Relay inequality (a two-edge block is PSD iff `\|p\| ≤ 2c\|l\|` and `p l ≥ 0`; the paid block has rank one) and star fusion (PSD path of rank two, rank one at the endpoint, rank-one deficit on the leaves) for weighted displays in the 5×4 second-order Zarankiewicz problem ([doi:10.5281/zenodo.24889243](https://doi.org/10.5281/zenodo.24889243)) |
