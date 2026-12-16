@@ -79,6 +79,10 @@ public import Formalizations.Combinatorics.SimpleGraph.OrientedIncMatrix
 public import Formalizations.Combinatorics.SimpleGraph.TripartiteTuran
 public import Formalizations.Combinatorics.SimpleGraph.Panarboreal
 public import Formalizations.Combinatorics.SimpleGraph.JohnsonBound
+public import Formalizations.Combinatorics.SimpleGraph.MultiplicityGirth.Incidencia
+public import Formalizations.Combinatorics.SimpleGraph.MultiplicityGirth.BettiVariable
+public import Formalizations.Combinatorics.SimpleGraph.MultiplicityGirth.CostePlanar
+public import Formalizations.Combinatorics.SimpleGraph.MultiplicityGirth.BrazosTheta
 public import Formalizations.Combinatorics.Choose.Singmaster
 public import Formalizations.Combinatorics.Choose.MiddleBinomialDivisors
 public import Formalizations.Combinatorics.Choose.MiddleBinomialDensity

@@ -1,0 +1,6 @@
+chapter Formalizations
+
+session Cor_BT = "HOL" +
+  options [timeout = 600, document = false]
+  theories
+    Cor_BT

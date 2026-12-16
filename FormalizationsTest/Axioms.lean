@@ -5585,3 +5585,16 @@ import Formalizations
 #print axioms GHUX.Defect.defect_sufficient
 #print axioms GHUX.Defect.complement_eq
 #print axioms GHUX.Defect.exists_factor
+#print axioms Multiplicidad.Betti.nullity_le
+#print axioms Multiplicidad.Betti.incidence_bound
+#print axioms Multiplicidad.Betti.trail_parity
+#print axioms Multiplicidad.Betti.hamilton_paths
+#print axioms Multiplicidad.Betti.hamilton_cycles
+#print axioms Multiplicidad.Planar.face_lower
+#print axioms Multiplicidad.Planar.double_count
+#print axioms Multiplicidad.Planar.planar_cost
+#print axioms Multiplicidad.Planar.planar_girth
+#print axioms Multiplicidad.Planar.variable_girth
+#print axioms Multiplicidad.Planar.theta_weight
+#print axioms Multiplicidad.Planar.theta_optimum
+#print axioms Multiplicidad.Planar.theta_even

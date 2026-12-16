@@ -237,3 +237,4 @@
 "Isabelle/GHUX/time/GHU_Time_Audit.thy" = "Physics/GHUX"
 "Isabelle/DucciZeno/Ducci_Zeno.thy" = "Dynamics"
 "Isabelle/DucciZeno/Ducci_Zeno_General.thy" = "Dynamics"
+"Isabelle/MultiplicityGirth/Cor_BT.thy" = "Combinatorics/SimpleGraph/MultiplicityGirth"
