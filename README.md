@@ -10,7 +10,7 @@ results.
 - ✅ No `sorry`, no `native_decide`, no new axioms (the only exceptions are the comparator challenges
   `FormalizationsTest/Comparator/Challenge*.lean`: they state the trusted statements with `sorry` by design, are not
   part of any build target, and `lake comparator` checks the solutions against them).
-  All 6177 main results depend only on the standard axioms
+  All 6236 main results depend only on the standard axioms
   (`propext`, `Classical.choice`, `Quot.sound`), checked by `scripts/check_axioms.sh` on every push (CI).
   The choice-free core of `SetTheory.Ordinal.Gentzen` depends on `propext` alone.
 - 🔬 Most files are the machine-checked core of a research note: the identities and finite certificates a paper
@@ -586,6 +586,23 @@ commitment; Lake does not enforce it.
 | | `PrecioSistolico` 🆕 | The reciprocal systole as the infimum of connected graph costs. |
 | | `TechoCodigo` 🆕 | The ceiling bound, rank-one price and strict planar gap. |
 | | `SistoleDieciocho` 🆕 | The order estimate for sixteen to eighteen paths assuming only the rank-six scalar bound. |
+| | `RestriccionesGrafo` 🆕 | The family of cycle constraints and its finite size. |
+| | `PreciosGrafo` 🆕 | Identification of graph prices with the real cycle system. |
+| | `SoportesPares` 🆕 | Even supports counted by the rank of the binary cycle space. |
+| | `MinimoSinPuentes` 🆕 | A minimum has a bridgeless realization. |
+| | `GradosNucleo` 🆕 | Branch vertices and degree excess at fixed rank. |
+| | `CadenasNucleo` 🆕 | Cycles are constant along each chain of degree-two vertices. |
+| | `IncidenciasCadena` 🆕 | Incidence counts of the chains at their branch vertices. |
+| | `NumeroCadenas` 🆕 | At most three times the rank minus three chains. |
+| | `CocientePesos` 🆕 | Compressing weights along chains and a section for lifting them. |
+| | `ProgramaReducido` 🆕 | Feasibility and cost for a compressed cycle system. |
+| | `CatalogoNucleos` 🆕 | Finiteness of the family of realizable cycle systems. |
+| | `LongitudReducida` 🆕 | The nonempty finite catalog and its lower bounds for cost and length. |
+| | `PerturbacionNucleo` 🆕 | Feasible perturbations of the active constraint system. |
+| | `CaraExtrema` 🆕 | An extreme point of the compact optimal face with no nonzero active direction. |
+| | `FilasRacionales` 🆕 | A rational left inverse for the active constraint rows. |
+| | `OptimoRacional` 🆕 | Rational optima and unconditional scaled prices for finite cycle systems. |
+| | `PendienteMinima` 🆕 | The least real price determines the slope of a finite nonempty family. |
 | `Combinatorics.Words` | `SuffixPrefixAvoidance` 🆕 | Zakharov (2026): suffix-prefix avoiding word sets satisfy `\|A\|·\|B\| ≤ q^(2n)/(e n)` (closes `suffix_prefix_avoidance_bound` of formal-conjectures). |
 | `Combinatorics.Zarankiewicz` | `LimitedAugmentedThree` 🆕 | Limited augmented Zarankiewicz number: `z_L(m, 3) = m + 3 + ⌊(m − 2)/2⌋` for all m ≥ 3 (answers Open Problem 1 of arXiv:2608.06050); 🦉 the admissibility lemmas for every width (label lemma, blocks lemma, vertical pairs, one full row, distance form, endpoint bound) in Isabelle (`Isabelle/AFP/Limited_Augmented_Zarankiewicz`, submitted to the AFP). |
 | `Combinatorics.Zarankiewicz.Weighted` | `WeightedRelayFusion` 🆕 | Relay inequality (a two-edge block is PSD iff `\|p\| ≤ 2c\|l\|` and `p l ≥ 0`; the paid block has rank one) and star fusion (PSD path of rank two, rank one at the endpoint, rank-one deficit on the leaves) for weighted displays in the 5×4 second-order Zarankiewicz problem ([doi:10.5281/zenodo.24889243](https://doi.org/10.5281/zenodo.24889243)) |
