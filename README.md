@@ -10,7 +10,7 @@ results.
 - ✅ No `sorry`, no `native_decide`, no new axioms (the only exceptions are the comparator challenges
   `FormalizationsTest/Comparator/Challenge*.lean`: they state the trusted statements with `sorry` by design, are not
   part of any build target, and `lake comparator` checks the solutions against them).
-  All 5872 main results depend only on the standard axioms
+  All 5907 main results depend only on the standard axioms
   (`propext`, `Classical.choice`, `Quot.sound`), checked by `scripts/check_axioms.sh` on every push (CI).
   The choice-free core of `SetTheory.Ordinal.Gentzen` depends on `propext` alone.
 - 🔬 Most files are the machine-checked core of a research note: the identities and finite certificates a paper
@@ -476,6 +476,19 @@ commitment; Lake does not enforce it.
 | | `FamiliasPlenas` 🆕 | A full-rank binary family of at least sixteen five-bit rows has no nontrivial ternary linear annihilator. |
 | | `CeldasCompletas` 🆕 | All binary and ternary coefficient pairs on five coordinates are covered by the checked finite classification. |
 | | `CoberturaDoble` 🆕 | Six nonzero binary words give coverage at most two on parities representable by ternary linear forms on the prescribed rows. |
+| | `CifrasCinco` 🆕 | Evaluation of a five-coordinate linear form using binary or ternary digits. |
+| | `CincoColumnas` 🆕 | Selecting independent columns preserves rows and admits coordinate representatives of their linear combinations. |
+| | `ProyeccionCinco` 🆕 | The projected family has full binary rank and retains the cardinality of the original set of rows. |
+| | `ColumnasTernarias` 🆕 | Ternary independence of the selected columns and representation of all parity columns. |
+| | `SeisFilas` 🆕 | Six nonzero binary row combinations cover every column at most twice under the rank and cardinality assumptions. |
+| | `FilasCerradas` 🆕 | A binary row family of size at least sixteen and rank at most four exhausts its span. |
+| | `IncidenciaSignos` 🆕 | Rank lower bound for signed incidence over any field by propagation along walks in a spanning component. |
+| | `CambiosCuota` 🆕 | Binary differences of equal-quota rows have rank at most the cycle rank over each field used in the reduction. |
+| | `LongitudFilas` 🆕 | Weight lower bounds for nonempty even subgraphs imply the systolic bound from six bounded-coverage words. |
+| | `CasosFilas` 🆕 | At rank five, equal-quota rows force either the required cost lower bound or closure of their differences under addition. |
+| | `FamiliasCerradas` 🆕 | Peeling minimal nonempty members from a binary family closed under addition with balanced intersections. |
+| | `CosteCinco` 🆕 | For at least sixteen distinct equal-quota rows on a variable graph of cycle rank five, the number of edges is at least three times the girth parameter. |
+| | `UnaEntrada18` 🆕 | The quantitative error bound and asymptotic formula for sixteen to eighteen Hamilton paths follow from the connected rank-six inequality alone. |
 | `Combinatorics.Words` | `SuffixPrefixAvoidance` 🆕 | Zakharov (2026): suffix-prefix avoiding word sets satisfy `\|A\|·\|B\| ≤ q^(2n)/(e n)` (closes `suffix_prefix_avoidance_bound` of formal-conjectures). |
 | `Combinatorics.Zarankiewicz` | `LimitedAugmentedThree` 🆕 | Limited augmented Zarankiewicz number: `z_L(m, 3) = m + 3 + ⌊(m − 2)/2⌋` for all m ≥ 3 (answers Open Problem 1 of arXiv:2608.06050); 🦉 the admissibility lemmas for every width (label lemma, blocks lemma, vertical pairs, one full row, distance form, endpoint bound) in Isabelle (`Isabelle/AFP/Limited_Augmented_Zarankiewicz`, submitted to the AFP). |
 | `Combinatorics.Zarankiewicz.Weighted` | `WeightedRelayFusion` 🆕 | Relay inequality (a two-edge block is PSD iff `\|p\| ≤ 2c\|l\|` and `p l ≥ 0`; the paid block has rank one) and star fusion (PSD path of rank two, rank one at the endpoint, rank-one deficit on the leaves) for weighted displays in the 5×4 second-order Zarankiewicz problem ([doi:10.5281/zenodo.24889243](https://doi.org/10.5281/zenodo.24889243)) |
