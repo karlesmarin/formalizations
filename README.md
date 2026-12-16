@@ -10,7 +10,7 @@ results.
 - ✅ No `sorry`, no `native_decide`, no new axioms (the only exceptions are the comparator challenges
   `FormalizationsTest/Comparator/Challenge*.lean`: they state the trusted statements with `sorry` by design, are not
   part of any build target, and `lake comparator` checks the solutions against them).
-  All 6385 main results depend only on the standard axioms
+  All 6452 main results depend only on the standard axioms
   (`propext`, `Classical.choice`, `Quot.sound`), checked by `scripts/check_axioms.sh` on every push (CI).
   The choice-free core of `SetTheory.Ordinal.Gentzen` depends on `propext` alone.
 - 🔬 Most files are the machine-checked core of a research note: the identities and finite certificates a paper
@@ -648,6 +648,27 @@ commitment; Lake does not enforce it.
 | | `TestigoF14` 🆕 | A fourteen-vertex graph of girth six attaining the proposed upper bound for rank seven. |
 | | `TestigoBipartito` 🆕 | A complete bipartite graph as a length-sixteen rank-nine witness. |
 | | `TramoSistolico` 🆕 | Exact prices for the first six positive ranks and for rank eight. |
+| | `TrianguloSistole` 🆕 | Systolic lower bounds from triangles in ranks seven and nine. |
+| | `ComponenteCubica` 🆕 | Cubic component rank and the total size of a closed set of vertices. |
+| | `PartirCubica` 🆕 | The distance bound in two disjoint cubic parts of a graph. |
+| | `TransponerCubica` 🆕 | Individual wires under transposition in a binary incidence table. |
+| | `ComprobarRamas` 🆕 | Elementary branch checks for completing triangle-free cubic graphs. |
+| | `FilasCubicas` 🆕 | Permutation and edge insertion in partial adjacency matrices. |
+| | `GradoBits` 🆕 | Counting the three neighbours recorded by a row of bits. |
+| | `CambiarIndices` 🆕 | Relabelling a child in a table of branch certificates. |
+| | `EtiquetaCubica` 🆕 | Compatibility of a partial picture with a change of vertex labels. |
+| | `CrecerCubica` 🆕 | Extending a partial picture by a new label or a pivot edge. |
+| | `VecinosCubica` 🆕 | A missing neighbour supplies an open index in a cubic picture. |
+| | `AccesoCobertura` 🆕 | Finding a requested row in the verified branch table. |
+| | `RamaUniversal` 🆕 | Soundness of a full table of branches through its root. |
+| | `ComprobarCircuitos` 🆕 | Circuit certificate checks and a verified example on a square. |
+| | `ContarCircuitos` 🆕 | Edge capacities and occupancy counts for a list of circuits. |
+| | `ParidadCircuitos` 🆕 | Even incidence parity for each accepted closed walk. |
+| | `LeerCircuitos` 🆕 | Reading a circuit as a nonzero codeword in a partial picture. |
+| | `PrecioCobertura` 🆕 | Weighted price bound certified by a packing of circuits at a leaf. |
+| | `ControlesCubicos` 🆕 | Rejection of omitted branches, invalid maps, empty circuits and short lists. |
+| | `TablaDoce` 🆕 | Nineteen checked levels for the triangle-free cubic cases on twelve vertices. |
+| | `SistoleSiete` 🆕 | The sharp value 10/3 for the rank-seven systolic price. |
 | `Combinatorics.Words` | `SuffixPrefixAvoidance` 🆕 | Zakharov (2026): suffix-prefix avoiding word sets satisfy `\|A\|·\|B\| ≤ q^(2n)/(e n)` (closes `suffix_prefix_avoidance_bound` of formal-conjectures). |
 | `Combinatorics.Zarankiewicz` | `LimitedAugmentedThree` 🆕 | Limited augmented Zarankiewicz number: `z_L(m, 3) = m + 3 + ⌊(m − 2)/2⌋` for all m ≥ 3 (answers Open Problem 1 of arXiv:2608.06050); 🦉 the admissibility lemmas for every width (label lemma, blocks lemma, vertical pairs, one full row, distance form, endpoint bound) in Isabelle (`Isabelle/AFP/Limited_Augmented_Zarankiewicz`, submitted to the AFP). |
 | `Combinatorics.Zarankiewicz.Weighted` | `WeightedRelayFusion` 🆕 | Relay inequality (a two-edge block is PSD iff `\|p\| ≤ 2c\|l\|` and `p l ≥ 0`; the paid block has rank one) and star fusion (PSD path of rank two, rank one at the endpoint, rank-one deficit on the leaves) for weighted displays in the 5×4 second-order Zarankiewicz problem ([doi:10.5281/zenodo.24889243](https://doi.org/10.5281/zenodo.24889243)) |
