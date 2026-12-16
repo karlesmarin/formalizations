@@ -10,7 +10,7 @@ results.
 - ✅ No `sorry`, no `native_decide`, no new axioms (the only exceptions are the comparator challenges
   `FormalizationsTest/Comparator/Challenge*.lean`: they state the trusted statements with `sorry` by design, are not
   part of any build target, and `lake comparator` checks the solutions against them).
-  All 5758 main results depend only on the standard axioms
+  All 5834 main results depend only on the standard axioms
   (`propext`, `Classical.choice`, `Quot.sound`), checked by `scripts/check_axioms.sh` on every push (CI).
   The choice-free core of `SetTheory.Ordinal.Gentzen` depends on `propext` alone.
 - 🔬 Most files are the machine-checked core of a research note: the identities and finite certificates a paper
@@ -432,6 +432,37 @@ commitment; Lake does not enforce it.
 | | `Margen18` 🆕 | Using u=g−2 gives an order bound 4T≤3g²+104g+253 for g≥5 and k≤18, and 94 vertices at girth nine. |
 | | `Tapa18` 🆕 | Two actual Hamilton orders exhibit the required closing edges of a cap in the path union. |
 | | `CicloTapa18` 🆕 | The cap closes a simple cycle of length u+2. The reduced construction has girth exactly g for g≥5. |
+| | `MarcasCamino` 🆕 | Ordered marks on a finite integer interval determine disjoint stretches with a total length bound. |
+| | `IndicesCamino` 🆕 | Counting the positions of marked vertices along a Hamilton path. |
+| | `TramosCamino` 🆕 | Stretches outside the variable graph have the prescribed boundary and pairwise disjoint nonempty edge sets. |
+| | `TramosFamilia` 🆕 | Every such stretch is common to the path family. Their exact count and total length give the order inequality. |
+| | `DistanciaPar` 🆕 | Distances between ordered pairs of vertices used for the packing estimate. |
+| | `SeparacionTramos` 🆕 | Separation of oriented stretches follows from parity, girth and a surviving common edge. |
+| | `BolasOctavos` 🆕 | Disjointness of the diagonal band and the open balls on two shifted grids. |
+| | `PuntosArista` 🆕 | Coordinates of sample points along directed edges, in eighths of a unit. |
+| | `RayosArista` 🆕 | Counting samples along a cycle through a chosen nonbridge edge, without repeats. |
+| | `AreaBola` 🆕 | Each oriented ball contains at least four times the square of the positive part of g minus twice the stretch length. |
+| | `AreaBanda` 🆕 | Each section of the diagonal band contains at least 4g sampled points. |
+| | `AreaProducto` 🆕 | Counting on a finite product yields the exact packing inequality with the diagonal band removed. |
+| | `EmpaquetamientoExacto` 🆕 | The packing and order inequalities for Hamilton path families follow from girth without geometric inputs. |
+| | `Resultado18` 🆕 | The order estimate and asymptotic for 16 through 18 paths now require only the rank and sparsity hypotheses. |
+| | `ParejasFilas` 🆕 | Counting pairs of entries in a rectangle-free incidence array bounds the square of its size. |
+| | `AcordesCortos` 🆕 | Girth controls short traces with the same ends and prevents rectangles with a private edge. |
+| | `BloquesCamino` 🆕 | A consecutive path decomposition assigns bounded stretches to anchors, including the final incomplete block. |
+| | `AcordesCamino` 🆕 | Counting chords of a Hamilton path gives a quadratic bound on their number for order at most the square of the girth. |
+| | `OmisionesCuadraticas` 🆕 | Variable edges in at most eighteen Hamilton rows satisfy the explicit sparsity estimate in the quadratic regime. |
+| | `CentrosSoporte` 🆕 | Select separated centers covering each component of the nonisolated support. |
+| | `BolasCentros` 🆕 | Disjoint balls along incident cycles bound the number of centers in terms of the support size. |
+| | `LecturaBinaria` 🆕 | Binary edge labels can be recovered from vertex and ordered-center readings. |
+| | `RangoCentros` 🆕 | The covering and encoding bounds yield a uniform estimate on cycle rank, including disconnected graphs. |
+| | `ErrorCentros` 🆕 | Quantitative bootstrap estimates for the covering argument in the quadratic and linear regimes. |
+| | `DispersionCaminos` 🆕 | A finite Hamilton family with at least 3g variable edges yields the required lower bound without an external sparsity assumption. |
+| | `DosEntradas18` 🆕 | For 16 through 18 paths the main term and error follow from only the rank-five classification and rank-six inequality. |
+| | `RaizComun` 🆕 | Identifying one root in each connected component yields a connected graph and keeps distinct vertices within a component. |
+| | `AristasRaiz` 🆕 | Identification of the roots induces an edge bijection and preserves the cycle rank. |
+| | `CinturaRaiz` 🆕 | Parity in each component shows that identifying the roots cannot shorten the girth. |
+| | `SistoleConexa` 🆕 | The connected rank-six systolic inequality implies the unrestricted rank-six inequality. |
+| | `EntradasConexas` 🆕 | The lower error estimate and the asymptotic formula reduce to the rank-five law and the connected rank-six systolic inequality. |
 | `Combinatorics.Words` | `SuffixPrefixAvoidance` 🆕 | Zakharov (2026): suffix-prefix avoiding word sets satisfy `\|A\|·\|B\| ≤ q^(2n)/(e n)` (closes `suffix_prefix_avoidance_bound` of formal-conjectures). |
 | `Combinatorics.Zarankiewicz` | `LimitedAugmentedThree` 🆕 | Limited augmented Zarankiewicz number: `z_L(m, 3) = m + 3 + ⌊(m − 2)/2⌋` for all m ≥ 3 (answers Open Problem 1 of arXiv:2608.06050); 🦉 the admissibility lemmas for every width (label lemma, blocks lemma, vertical pairs, one full row, distance form, endpoint bound) in Isabelle (`Isabelle/AFP/Limited_Augmented_Zarankiewicz`, submitted to the AFP). |
 | `Combinatorics.Zarankiewicz.Weighted` | `WeightedRelayFusion` 🆕 | Relay inequality (a two-edge block is PSD iff `\|p\| ≤ 2c\|l\|` and `p l ≥ 0`; the paid block has rank one) and star fusion (PSD path of rank two, rank one at the endpoint, rank-one deficit on the leaves) for weighted displays in the 5×4 second-order Zarankiewicz problem ([doi:10.5281/zenodo.24889243](https://doi.org/10.5281/zenodo.24889243)) |
