@@ -10,7 +10,7 @@ results.
 - ✅ No `sorry`, no `native_decide`, no new axioms (the only exceptions are the comparator challenges
   `FormalizationsTest/Comparator/Challenge*.lean`: they state the trusted statements with `sorry` by design, are not
   part of any build target, and `lake comparator` checks the solutions against them).
-  All 5666 main results depend only on the standard axioms
+  All 5689 main results depend only on the standard axioms
   (`propext`, `Classical.choice`, `Quot.sound`), checked by `scripts/check_axioms.sh` on every push (CI).
   The choice-free core of `SetTheory.Ordinal.Gentzen` depends on `propext` alone.
 - 🔬 Most files are the machine-checked core of a research note: the identities and finite certificates a paper
@@ -400,6 +400,14 @@ commitment; Lake does not enforce it.
 | | `Montaje18` 🆕 | All eighteen extended vertex lists are permutations of the common population with the same endpoints and distinct sets of unoriented steps. |
 | | `OrdenHamilton` 🆕 | Permutations with common endpoints and distinct unoriented steps give distinct Hamilton path edge sets in their finite simple union graph. |
 | | `Caminos18` 🆕 | The extended construction admits eighteen distinct Hamilton paths with common endpoints and order 3g²/4 + O(g). This step computes the order and paths only. A girth bound is a separate requirement. |
+| | `Adyacencia18` 🆕 | A symmetric relation containing the connectors, arm chains and prescribed links contains every adjacency of the finite graph carrying the eighteen paths. |
+| | `CorteTramos` 🆕 | A cut certificate for every edge of a chain extends the lower bound on circuit length when the chain is added to a relation. |
+| | `CorteCintura` 🆕 | A bound on closed trails descends along injective maps and gives the corresponding bound on the extended girth of a simple graph. |
+| | `Brazos18` 🆕 | The six extended arms and both connectors have no short circuit when twice the arm length is at least the prescribed girth. |
+| | `Circulo18` 🆕 | Circular projection is nonexpanding on the arms and sends opposite endpoints of every transverse link to distance s − 3. |
+| | `Carriles18` 🆕 | Adding the transverse and long paths preserves the girth lower bound by disjoint interiors and circular separation. |
+| | `Marco18` 🆕 | The abstract relation certified by chain cuts covers the edges of every one of the eighteen Hamilton paths. |
+| | `Cintura18` 🆕 | For g ≥ 3 and k ≤ 18 the constructed graph has girth at least g. It attains an upper bound 4Tₖ(g) ≤ 3g² + 172g for the minimum order. |
 | `Combinatorics.Words` | `SuffixPrefixAvoidance` 🆕 | Zakharov (2026): suffix-prefix avoiding word sets satisfy `\|A\|·\|B\| ≤ q^(2n)/(e n)` (closes `suffix_prefix_avoidance_bound` of formal-conjectures). |
 | `Combinatorics.Zarankiewicz` | `LimitedAugmentedThree` 🆕 | Limited augmented Zarankiewicz number: `z_L(m, 3) = m + 3 + ⌊(m − 2)/2⌋` for all m ≥ 3 (answers Open Problem 1 of arXiv:2608.06050); 🦉 the admissibility lemmas for every width (label lemma, blocks lemma, vertical pairs, one full row, distance form, endpoint bound) in Isabelle (`Isabelle/AFP/Limited_Augmented_Zarankiewicz`, submitted to the AFP). |
 | `Combinatorics.Zarankiewicz.Weighted` | `WeightedRelayFusion` 🆕 | Relay inequality (a two-edge block is PSD iff `\|p\| ≤ 2c\|l\|` and `p l ≥ 0`; the paid block has rank one) and star fusion (PSD path of rank two, rank one at the endpoint, rank-one deficit on the leaves) for weighted displays in the 5×4 second-order Zarankiewicz problem ([doi:10.5281/zenodo.24889243](https://doi.org/10.5281/zenodo.24889243)) |

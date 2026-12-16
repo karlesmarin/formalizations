@@ -106,6 +106,14 @@ public import Formalizations.Combinatorics.SimpleGraph.MultiplicityGirth.Claves1
 public import Formalizations.Combinatorics.SimpleGraph.MultiplicityGirth.Montaje18
 public import Formalizations.Combinatorics.SimpleGraph.MultiplicityGirth.OrdenHamilton
 public import Formalizations.Combinatorics.SimpleGraph.MultiplicityGirth.Caminos18
+public import Formalizations.Combinatorics.SimpleGraph.MultiplicityGirth.Adyacencia18
+public import Formalizations.Combinatorics.SimpleGraph.MultiplicityGirth.CorteTramos
+public import Formalizations.Combinatorics.SimpleGraph.MultiplicityGirth.CorteCintura
+public import Formalizations.Combinatorics.SimpleGraph.MultiplicityGirth.Brazos18
+public import Formalizations.Combinatorics.SimpleGraph.MultiplicityGirth.Circulo18
+public import Formalizations.Combinatorics.SimpleGraph.MultiplicityGirth.Carriles18
+public import Formalizations.Combinatorics.SimpleGraph.MultiplicityGirth.Marco18
+public import Formalizations.Combinatorics.SimpleGraph.MultiplicityGirth.Cintura18
 public import Formalizations.Combinatorics.Choose.Singmaster
 public import Formalizations.Combinatorics.Choose.MiddleBinomialDivisors
 public import Formalizations.Combinatorics.Choose.MiddleBinomialDensity
