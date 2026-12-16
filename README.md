@@ -10,7 +10,7 @@ results.
 - ✅ No `sorry`, no `native_decide`, no new axioms (the only exceptions are the comparator challenges
   `FormalizationsTest/Comparator/Challenge*.lean`: they state the trusted statements with `sorry` by design, are not
   part of any build target, and `lake comparator` checks the solutions against them).
-  All 6351 main results depend only on the standard axioms
+  All 6385 main results depend only on the standard axioms
   (`propext`, `Classical.choice`, `Quot.sound`), checked by `scripts/check_axioms.sh` on every push (CI).
   The choice-free core of `SetTheory.Ordinal.Gentzen` depends on `propext` alone.
 - 🔬 Most files are the machine-checked core of a research note: the identities and finite certificates a paper
@@ -637,6 +637,17 @@ commitment; Lake does not enforce it.
 | | `EscisionCubica` 🆕 | Reducing a dense model to the cubic case by weight-preserving vertex splits. |
 | | `SistoleRangoSeis` 🆕 | The rank-three price and the Kennard–Wiemeler–Wilking upper bound for the rank-six systole. |
 | | `DieciochoCompleto` 🆕 | Unconditional estimates for 16 to 18 Hamilton paths, including the explicit error and construction. |
+| | `EscalaSistole` 🆕 | Integral certificates and scaling for the systolic price test. |
+| | `PrecioDosTres` 🆕 | Sharp rank-two and rank-three prices and a binary realization of the three active edge classes. |
+| | `RecurrenciaSistole` 🆕 | Recurrence from counting active stars and edge neighbourhoods. |
+| | `PreciosIntermedios` 🆕 | Lower estimates in ranks four, five and eight, with the exact rank-four value. |
+| | `PotencialesTabla` 🆕 | A distance certificate for weighted cycle inequalities by vertex potentials. |
+| | `TestigoMoebius` 🆕 | The eight-vertex Möbius ladder as a rank-five witness. |
+| | `TestigoPetersen` 🆕 | The Petersen graph as a rank-six witness. |
+| | `TestigoHeawood` 🆕 | The Heawood graph as a rank-eight witness. |
+| | `TestigoF14` 🆕 | A fourteen-vertex graph of girth six attaining the proposed upper bound for rank seven. |
+| | `TestigoBipartito` 🆕 | A complete bipartite graph as a length-sixteen rank-nine witness. |
+| | `TramoSistolico` 🆕 | Exact prices for the first six positive ranks and for rank eight. |
 | `Combinatorics.Words` | `SuffixPrefixAvoidance` 🆕 | Zakharov (2026): suffix-prefix avoiding word sets satisfy `\|A\|·\|B\| ≤ q^(2n)/(e n)` (closes `suffix_prefix_avoidance_bound` of formal-conjectures). |
 | `Combinatorics.Zarankiewicz` | `LimitedAugmentedThree` 🆕 | Limited augmented Zarankiewicz number: `z_L(m, 3) = m + 3 + ⌊(m − 2)/2⌋` for all m ≥ 3 (answers Open Problem 1 of arXiv:2608.06050); 🦉 the admissibility lemmas for every width (label lemma, blocks lemma, vertical pairs, one full row, distance form, endpoint bound) in Isabelle (`Isabelle/AFP/Limited_Augmented_Zarankiewicz`, submitted to the AFP). |
 | `Combinatorics.Zarankiewicz.Weighted` | `WeightedRelayFusion` 🆕 | Relay inequality (a two-edge block is PSD iff `\|p\| ≤ 2c\|l\|` and `p l ≥ 0`; the paid block has rank one) and star fusion (PSD path of rank two, rank one at the endpoint, rank-one deficit on the leaves) for weighted displays in the 5×4 second-order Zarankiewicz problem ([doi:10.5281/zenodo.24889243](https://doi.org/10.5281/zenodo.24889243)) |
