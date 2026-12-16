@@ -10,7 +10,7 @@ results.
 - ✅ No `sorry`, no `native_decide`, no new axioms (the only exceptions are the comparator challenges
   `FormalizationsTest/Comparator/Challenge*.lean`: they state the trusted statements with `sorry` by design, are not
   part of any build target, and `lake comparator` checks the solutions against them).
-  All 5918 main results depend only on the standard axioms
+  All 5944 main results depend only on the standard axioms
   (`propext`, `Classical.choice`, `Quot.sound`), checked by `scripts/check_axioms.sh` on every push (CI).
   The choice-free core of `SetTheory.Ordinal.Gentzen` depends on `propext` alone.
 - 🔬 Most files are the machine-checked core of a research note: the identities and finite certificates a paper
@@ -493,6 +493,15 @@ commitment; Lake does not enforce it.
 | | `PocasDiferencias` 🆕 | A lower bound for two paths from the quota, parity and vertex counts when the number of discrepancies is small. |
 | | `UmbralesPareja` 🆕 | Moore and area thresholds for the lower bound on the order of a pair of Hamilton paths. |
 | | `MuchasDiferencias` 🆕 | The arithmetic part of the order lower bound from the counting, area and Moore hypotheses. |
+| | `DenominadorNucleos` 🆕 | A common scale with ties and eventual periodicity for a finite set of kernels from their scaled optima. |
+| | `LongitudesSimples` 🆕 | Elementary size and rank bounds on simple graphs and the lower bound for the rank-four length at distance three. |
+| | `LongitudCuatro` 🆕 | The exact value eight at rank four and distance three for simple graphs. |
+| | `LongitudEnlaces` 🆕 | Positive link lengths, exceptional shortenings and their sum in the two-walk construction. |
+| | `PuertosAntipodas` 🆕 | Parity, symmetry and horizontal edges of the antipodal construction for two walks. |
+| | `BloquesAntipodas` 🆕 | Distinctness, length and permutation of the vertices of each row of the two-walk construction. |
+| | `TraslacionAntipodas` 🆕 | A translation traversal of antipodal links, including the first port and consecutive blocks. |
+| | `CentroAntipodas` 🆕 | The chain of the middle blocks in the translated antipodal construction. |
+| | `RecorridoAntipodas` 🆕 | The two rows of the antipodal construction visit the prescribed vertices by adjacent steps. |
 | `Combinatorics.Words` | `SuffixPrefixAvoidance` 🆕 | Zakharov (2026): suffix-prefix avoiding word sets satisfy `\|A\|·\|B\| ≤ q^(2n)/(e n)` (closes `suffix_prefix_avoidance_bound` of formal-conjectures). |
 | `Combinatorics.Zarankiewicz` | `LimitedAugmentedThree` 🆕 | Limited augmented Zarankiewicz number: `z_L(m, 3) = m + 3 + ⌊(m − 2)/2⌋` for all m ≥ 3 (answers Open Problem 1 of arXiv:2608.06050); 🦉 the admissibility lemmas for every width (label lemma, blocks lemma, vertical pairs, one full row, distance form, endpoint bound) in Isabelle (`Isabelle/AFP/Limited_Augmented_Zarankiewicz`, submitted to the AFP). |
 | `Combinatorics.Zarankiewicz.Weighted` | `WeightedRelayFusion` 🆕 | Relay inequality (a two-edge block is PSD iff `\|p\| ≤ 2c\|l\|` and `p l ≥ 0`; the paid block has rank one) and star fusion (PSD path of rank two, rank one at the endpoint, rank-one deficit on the leaves) for weighted displays in the 5×4 second-order Zarankiewicz problem ([doi:10.5281/zenodo.24889243](https://doi.org/10.5281/zenodo.24889243)) |
