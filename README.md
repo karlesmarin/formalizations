@@ -10,7 +10,7 @@ results.
 - ✅ No `sorry`, no `native_decide`, no new axioms (the only exceptions are the comparator challenges
   `FormalizationsTest/Comparator/Challenge*.lean`: they state the trusted statements with `sorry` by design, are not
   part of any build target, and `lake comparator` checks the solutions against them).
-  All 5689 main results depend only on the standard axioms
+  All 5758 main results depend only on the standard axioms
   (`propext`, `Classical.choice`, `Quot.sound`), checked by `scripts/check_axioms.sh` on every push (CI).
   The choice-free core of `SetTheory.Ordinal.Gentzen` depends on `propext` alone.
 - 🔬 Most files are the machine-checked core of a research note: the identities and finite certificates a paper
@@ -408,6 +408,30 @@ commitment; Lake does not enforce it.
 | | `Carriles18` 🆕 | Adding the transverse and long paths preserves the girth lower bound by disjoint interiors and circular separation. |
 | | `Marco18` 🆕 | The abstract relation certified by chain cuts covers the edges of every one of the eighteen Hamilton paths. |
 | | `Cintura18` 🆕 | For g ≥ 3 and k ≤ 18 the constructed graph has girth at least g. It attains an upper bound 4Tₖ(g) ≤ 3g² + 172g for the minimum order. |
+| | `RangoAsintotico` 🆕 | Assuming the metric graph sparsity inequality, the rank is bounded in the linear edge regime and has an explicit estimate in the quadratic regime. |
+| | `OrdenInferior` 🆕 | The counting and packing inequalities imply an explicit lower bound with error 49g√g on four times the order. |
+| | `RangoUnion` 🆕 | Rank, order and girth estimates pass from Hamilton path families to the simple union graph. |
+| | `DatosInferiores` 🆕 | A finite Hamilton family induces the degree quotas and counting data that enter the lower bound. |
+| | `ErrorAsintotico` 🆕 | Under the sparsity, edge and packing hypotheses, the minimum order for 16 through 18 paths differs from 3g²/4 by O(g^(3/2)). |
+| | `PasoEmpaquetamiento` 🆕 | Metric separation and the area hypotheses imply the length deficit inequality used in the packing estimate. |
+| | `CuotaPar` 🆕 | Under a fixed incidence quota, parity-preserving changes force the intersection of two even changes to be even. |
+| | `ParSaturado` 🆕 | Saturating the cycle-space cardinality bound realizes every even change as a difference from the chosen path. |
+| | `RangoSaturado` 🆕 | A saturated family with the same degree quotas requires at least b times the girth in variable edges. In rank four this covers families of at least sixteen paths. |
+| | `Subdivision33` 🆕 | A grid of subdivided branches admits private edges. The branch endpoints are recorded. |
+| | `Interiores33` 🆕 | Interior vertices and incident edges in a subdivided grid. |
+| | `Firma33` 🆕 | Along a subdivided grid, parity forces the difference of paths once the exterior and the first edges are fixed. |
+| | `Tablero33` 🆕 | With fixed exterior, the possible Hamilton path signatures in a subdivided 3 by 3 bipartite graph number at most six. |
+| | `Rectangulos33` 🆕 | Rectangle flips supply distinct even changes in the subdivided grid. |
+| | `RangoCinco33` 🆕 | At rank five, the exterior and signature counts exclude the subdivided bipartite grid. |
+| | `RangoSubgrafo` 🆕 | A finite graph of cycle rank at least b contains a spanning subgraph of rank exactly b. |
+| | `Triangulos5` 🆕 | Private edges of the ten branches of a subdivided complete graph on five vertices force cycle rank at least six. |
+| | `AristasMinimas` 🆕 | Sixteen or more paths force at least three times the girth in variable edges under the stated rank-five and rank-six inputs. |
+| | `Casos18` 🆕 | The rank laws, sparsity and packing imply the order estimate and the asymptotic for 16 through 18 paths. |
+| | `MargenCruces18` 🆕 | A separating potential with a one-unit toll across the two triples of arms rules out cycles shorter than u+2 after the short links are added. |
+| | `MargenLargos18` 🆕 | The ends of each long link are nonadjacent in the base graph. The resulting separation yields the same u+2 bound. |
+| | `Margen18` 🆕 | Using u=g−2 gives an order bound 4T≤3g²+104g+253 for g≥5 and k≤18, and 94 vertices at girth nine. |
+| | `Tapa18` 🆕 | Two actual Hamilton orders exhibit the required closing edges of a cap in the path union. |
+| | `CicloTapa18` 🆕 | The cap closes a simple cycle of length u+2. The reduced construction has girth exactly g for g≥5. |
 | `Combinatorics.Words` | `SuffixPrefixAvoidance` 🆕 | Zakharov (2026): suffix-prefix avoiding word sets satisfy `\|A\|·\|B\| ≤ q^(2n)/(e n)` (closes `suffix_prefix_avoidance_bound` of formal-conjectures). |
 | `Combinatorics.Zarankiewicz` | `LimitedAugmentedThree` 🆕 | Limited augmented Zarankiewicz number: `z_L(m, 3) = m + 3 + ⌊(m − 2)/2⌋` for all m ≥ 3 (answers Open Problem 1 of arXiv:2608.06050); 🦉 the admissibility lemmas for every width (label lemma, blocks lemma, vertical pairs, one full row, distance form, endpoint bound) in Isabelle (`Isabelle/AFP/Limited_Augmented_Zarankiewicz`, submitted to the AFP). |
 | `Combinatorics.Zarankiewicz.Weighted` | `WeightedRelayFusion` 🆕 | Relay inequality (a two-edge block is PSD iff `\|p\| ≤ 2c\|l\|` and `p l ≥ 0`; the paid block has rank one) and star fusion (PSD path of rank two, rank one at the endpoint, rank-one deficit on the leaves) for weighted displays in the 5×4 second-order Zarankiewicz problem ([doi:10.5281/zenodo.24889243](https://doi.org/10.5281/zenodo.24889243)) |
