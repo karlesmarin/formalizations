@@ -10,7 +10,7 @@ results.
 - ✅ No `sorry`, no `native_decide`, no new axioms (the only exceptions are the comparator challenges
   `FormalizationsTest/Comparator/Challenge*.lean`: they state the trusted statements with `sorry` by design, are not
   part of any build target, and `lake comparator` checks the solutions against them).
-  All 6452 main results depend only on the standard axioms
+  All 6504 main results depend only on the standard axioms
   (`propext`, `Classical.choice`, `Quot.sound`), checked by `scripts/check_axioms.sh` on every push (CI).
   The choice-free core of `SetTheory.Ordinal.Gentzen` depends on `propext` alone.
 - 🔬 Most files are the machine-checked core of a research note: the identities and finite certificates a paper
@@ -669,6 +669,33 @@ commitment; Lake does not enforce it.
 | | `ControlesCubicos` 🆕 | Rejection of omitted branches, invalid maps, empty circuits and short lists. |
 | | `TablaDoce` 🆕 | Nineteen checked levels for the triangle-free cubic cases on twelve vertices. |
 | | `SistoleSiete` 🆕 | The sharp value 10/3 for the rank-seven systolic price. |
+| | `TablaDieciseis24` 🆕 | Circuit packing certificates for all 801 leaves of the cubic tree on sixteen vertices. |
+| | `TablaDieciseis23P0` 🆕 | Cubic table certificates on sixteen vertices at 23 edges, block 0. |
+| | `TablaDieciseis23P1` 🆕 | Cubic table certificates on sixteen vertices at 23 edges, block 1. |
+| | `TablaDieciseis23P2` 🆕 | Cubic table certificates on sixteen vertices at 23 edges, block 2. |
+| | `TablaDieciseis23P3` 🆕 | Cubic table certificates on sixteen vertices at 23 edges, block 3. |
+| | `TablaDieciseis22P0` 🆕 | Cubic table certificates on sixteen vertices at 22 edges, block 0. |
+| | `TablaDieciseis22P1` 🆕 | Cubic table certificates on sixteen vertices at 22 edges, block 1. |
+| | `TablaDieciseis22P2` 🆕 | Cubic table certificates on sixteen vertices at 22 edges, block 2. |
+| | `TablaDieciseis22P3` 🆕 | Cubic table certificates on sixteen vertices at 22 edges, block 3. |
+| | `TablaDieciseis22P4` 🆕 | Cubic table certificates on sixteen vertices at 22 edges, block 4. |
+| | `TablaDieciseis22P5` 🆕 | Cubic table certificates on sixteen vertices at 22 edges, block 5. |
+| | `TablaDieciseis22P6` 🆕 | Cubic table certificates on sixteen vertices at 22 edges, block 6. |
+| | `TablaDieciseis22P7` 🆕 | Cubic table certificates on sixteen vertices at 22 edges, block 7. |
+| | `TablaDieciseis21P0` 🆕 | Cubic table certificates on sixteen vertices at 21 edges, block 0. |
+| | `TablaDieciseis21P1` 🆕 | Cubic table certificates on sixteen vertices at 21 edges, block 1. |
+| | `TablaDieciseis21P2` 🆕 | Cubic table certificates on sixteen vertices at 21 edges, block 2. |
+| | `TablaDieciseis21P3` 🆕 | Cubic table certificates on sixteen vertices at 21 edges, block 3. |
+| | `TablaDieciseis20P0` 🆕 | Cubic table certificates on sixteen vertices at 20 edges, block 0. |
+| | `TablaDieciseis20P1` 🆕 | Cubic table certificates on sixteen vertices at 20 edges, block 1. |
+| | `TablaDieciseis20P2` 🆕 | Cubic table certificates on sixteen vertices at 20 edges, block 2. |
+| | `TablaDieciseis20P3` 🆕 | Cubic table certificates on sixteen vertices at 20 edges, block 3. |
+| | `TablaDieciseis19P0` 🆕 | Cubic table certificates on sixteen vertices at 19 edges, block 0. |
+| | `TablaDieciseis19P1` 🆕 | Cubic table certificates on sixteen vertices at 19 edges, block 1. |
+| | `TablaDieciseis18` 🆕 | Cubic table certificates on sixteen vertices at 18 edges. |
+| | `TablaDieciseisInicio` 🆕 | Root certificate and initial levels of the cubic tree on sixteen vertices. |
+| | `SistoleNueve` 🆕 | The lower bound for all rank-nine supports and the sharp systolic price of four. |
+| | `TablaSistole` 🆕 | The systolic price inequality, attainment and all sharp values for ranks one through nine. |
 | `Combinatorics.Words` | `SuffixPrefixAvoidance` 🆕 | Zakharov (2026): suffix-prefix avoiding word sets satisfy `\|A\|·\|B\| ≤ q^(2n)/(e n)` (closes `suffix_prefix_avoidance_bound` of formal-conjectures). |
 | `Combinatorics.Zarankiewicz` | `LimitedAugmentedThree` 🆕 | Limited augmented Zarankiewicz number: `z_L(m, 3) = m + 3 + ⌊(m − 2)/2⌋` for all m ≥ 3 (answers Open Problem 1 of arXiv:2608.06050); 🦉 the admissibility lemmas for every width (label lemma, blocks lemma, vertical pairs, one full row, distance form, endpoint bound) in Isabelle (`Isabelle/AFP/Limited_Augmented_Zarankiewicz`, submitted to the AFP). |
 | `Combinatorics.Zarankiewicz.Weighted` | `WeightedRelayFusion` 🆕 | Relay inequality (a two-edge block is PSD iff `\|p\| ≤ 2c\|l\|` and `p l ≥ 0`; the paid block has rank one) and star fusion (PSD path of rank two, rank one at the endpoint, rank-one deficit on the leaves) for weighted displays in the 5×4 second-order Zarankiewicz problem ([doi:10.5281/zenodo.24889243](https://doi.org/10.5281/zenodo.24889243)) |
