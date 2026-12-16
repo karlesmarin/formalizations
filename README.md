@@ -10,7 +10,7 @@ results.
 - ✅ No `sorry`, no `native_decide`, no new axioms (the only exceptions are the comparator challenges
   `FormalizationsTest/Comparator/Challenge*.lean`: they state the trusted statements with `sorry` by design, are not
   part of any build target, and `lake comparator` checks the solutions against them).
-  All 5969 main results depend only on the standard axioms
+  All 6079 main results depend only on the standard axioms
   (`propext`, `Classical.choice`, `Quot.sound`), checked by `scripts/check_axioms.sh` on every push (CI).
   The choice-free core of `SetTheory.Ordinal.Gentzen` depends on `propext` alone.
 - 🔬 Most files are the machine-checked core of a research note: the identities and finite certificates a paper
@@ -511,6 +511,49 @@ commitment; Lake does not enforce it.
 | | `SumaMoore` 🆕 | A finite double count over the darts of the graph and a lower bound for vertex volume. |
 | | `MediaMoore` 🆕 | Growth of extension counts from minimum degree at least two and average degree at least three. |
 | | `CotaMoore` 🆕 | The two non-strict Moore bounds for a finite nonempty simple graph with minimum degree at least two and average degree at least three. |
+| | `GrafoDensoPareja` 🆕 | The dense branch from the Moore bound for the union graph. |
+| | `AbrirCiclo` 🆕 | Opening one Hamilton cycle and the parity properties of path and cycle differences. |
+| | `DatosPareja` 🆕 | Common formulation of an ordered pair of Hamilton paths or cycles. |
+| | `DiferenciasPareja` 🆕 | Even differences, radius and the lower bound in the dense branch. |
+| | `MarcasPareja` 🆕 | Marked vertices, free incidences and exclusion of bridges. |
+| | `EnlacesPareja` 🆕 | Link data and separation of endpoints. |
+| | `PuertosPositivos` 🆕 | Incidences at positive ports and injectivity. |
+| | `DiscosPuertos` 🆕 | Disjoint discs around distinct ports. |
+| | `AreaPuertos` 🆕 | Embedding and area bound for the system of ports. |
+| | `DesdoblarPuertos` 🆕 | Splitting the ports and counting the projected edges. |
+| | `ProyectarPuertos` 🆕 | Projection of traces and preservation of the girth lower bound. |
+| | `IncidenciasPuertos` 🆕 | Stars, counts and supports of port incidences. |
+| | `EmparejarColores` 🆕 | Pairing edges of the two colors. |
+| | `GradosPuertos` 🆕 | Regularity and girth of the auxiliary graph. |
+| | `EnlacesNulos` 🆕 | Counts including links of length zero. |
+| | `SeparacionNulos` 🆕 | Separation and distinct ports of zero links. |
+| | `EmpaquetarPareja` 🆕 | Packing argument in the large-radius case. |
+| | `CirculoUnico` 🆕 | The unique alternating circle in the small-radius case. |
+| | `DistanciaCircular` 🆕 | Circular distance and the antipodal gap. |
+| | `ArcosUnicos` 🆕 | Arcs and distinct variable edges. |
+| | `PosicionesEnlaces` 🆕 | Positions of links, antipodal bounds and total length. |
+| | `VecinosEnlaces` 🆕 | Neighbouring links and their paired endpoints. |
+| | `CobroCircular` 🆕 | Cyclic shifts and the local charging inequality. |
+| | `CargosPareja` 🆕 | The summed charging inequality on the circle. |
+| | `AlternarCirculo` 🆕 | Alternation and opposite colors on the circle. |
+| | `ParMonocromo` 🆕 | Exclusion of a monochromatic pair. |
+| | `EnlacesRectos` 🆕 | Characterization and counting of straight links. |
+| | `RectosVecinos` 🆕 | Separation of neighbouring straight links. |
+| | `SaturarCirculo` 🆕 | Saturation and gaps on the alternating circle. |
+| | `CosteRectos` 🆕 | Cost of bent links and the parity correction. |
+| | `InferiorPareja` 🆕 | The unconditional lower bounds for two Hamilton paths or two Hamilton cycles at every feasible order and girth at least three. |
+| | `AristasTablero` 🆕 | Even edge subsets and reduction of the girth bound to a frame. |
+| | `IndicesTablero` 🆕 | Distinct rim and rail indices and disjointness of the two edge families. |
+| | `EnlaceEntero` 🆕 | Every occupied strand runs between both end ports. |
+| | `ExtremosActivos` 🆕 | Active endpoints and incident rims in the witness. |
+| | `CosteTablero` 🆕 | Counting the cost of the selected rim and rail edges. |
+| | `RecorrerPuertos` 🆕 | Traversing nonempty consecutive ports in the rim. |
+| | `AvanceCircular` 🆕 | Counting new ports along a circular traversal. |
+| | `CeroUnoTablero` 🆕 | Lower bounds for edge sets using zero links or one link. |
+| | `CubrirPuertos` 🆕 | Minimum rim cost and the additional cost forced by port coverage. |
+| | `CinturaPareja` 🆕 | The girth bound for both optimal witnesses. |
+| | `MinimosPareja` 🆕 | The two minima exist and their four parity formulas hold for every h at least two. |
+| | `UnionPareja` 🆕 | Equivalence with the exact edge unions of two Hamilton paths or cycles, and their least orders at every girth at least three. |
 | `Combinatorics.Words` | `SuffixPrefixAvoidance` 🆕 | Zakharov (2026): suffix-prefix avoiding word sets satisfy `\|A\|·\|B\| ≤ q^(2n)/(e n)` (closes `suffix_prefix_avoidance_bound` of formal-conjectures). |
 | `Combinatorics.Zarankiewicz` | `LimitedAugmentedThree` 🆕 | Limited augmented Zarankiewicz number: `z_L(m, 3) = m + 3 + ⌊(m − 2)/2⌋` for all m ≥ 3 (answers Open Problem 1 of arXiv:2608.06050); 🦉 the admissibility lemmas for every width (label lemma, blocks lemma, vertical pairs, one full row, distance form, endpoint bound) in Isabelle (`Isabelle/AFP/Limited_Augmented_Zarankiewicz`, submitted to the AFP). |
 | `Combinatorics.Zarankiewicz.Weighted` | `WeightedRelayFusion` 🆕 | Relay inequality (a two-edge block is PSD iff `\|p\| ≤ 2c\|l\|` and `p l ≥ 0`; the paid block has rank one) and star fusion (PSD path of rank two, rank one at the endpoint, rank-one deficit on the leaves) for weighted displays in the 5×4 second-order Zarankiewicz problem ([doi:10.5281/zenodo.24889243](https://doi.org/10.5281/zenodo.24889243)) |
