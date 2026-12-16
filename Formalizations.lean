@@ -195,6 +195,10 @@ public import Formalizations.Combinatorics.SimpleGraph.MultiplicityGirth.CasosFi
 public import Formalizations.Combinatorics.SimpleGraph.MultiplicityGirth.FamiliasCerradas
 public import Formalizations.Combinatorics.SimpleGraph.MultiplicityGirth.CosteCinco
 public import Formalizations.Combinatorics.SimpleGraph.MultiplicityGirth.UnaEntrada18
+public import Formalizations.Combinatorics.SimpleGraph.MultiplicityGirth.OrdenPareja
+public import Formalizations.Combinatorics.SimpleGraph.MultiplicityGirth.PocasDiferencias
+public import Formalizations.Combinatorics.SimpleGraph.MultiplicityGirth.UmbralesPareja
+public import Formalizations.Combinatorics.SimpleGraph.MultiplicityGirth.MuchasDiferencias
 public import Formalizations.Combinatorics.Choose.Singmaster
 public import Formalizations.Combinatorics.Choose.MiddleBinomialDivisors
 public import Formalizations.Combinatorics.Choose.MiddleBinomialDensity

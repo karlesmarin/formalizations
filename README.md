@@ -10,7 +10,7 @@ results.
 - ✅ No `sorry`, no `native_decide`, no new axioms (the only exceptions are the comparator challenges
   `FormalizationsTest/Comparator/Challenge*.lean`: they state the trusted statements with `sorry` by design, are not
   part of any build target, and `lake comparator` checks the solutions against them).
-  All 5907 main results depend only on the standard axioms
+  All 5918 main results depend only on the standard axioms
   (`propext`, `Classical.choice`, `Quot.sound`), checked by `scripts/check_axioms.sh` on every push (CI).
   The choice-free core of `SetTheory.Ordinal.Gentzen` depends on `propext` alone.
 - 🔬 Most files are the machine-checked core of a research note: the identities and finite certificates a paper
@@ -489,6 +489,10 @@ commitment; Lake does not enforce it.
 | | `FamiliasCerradas` 🆕 | Peeling minimal nonempty members from a binary family closed under addition with balanced intersections. |
 | | `CosteCinco` 🆕 | For at least sixteen distinct equal-quota rows on a variable graph of cycle rank five, the number of edges is at least three times the girth parameter. |
 | | `UnaEntrada18` 🆕 | The quantitative error bound and asymptotic formula for sixteen to eighteen Hamilton paths follow from the connected rank-six inequality alone. |
+| | `OrdenPareja` 🆕 | Four arithmetic cases for the minimum order formula and the order count of the proposed construction given its path lengths. |
+| | `PocasDiferencias` 🆕 | A lower bound for two paths from the quota, parity and vertex counts when the number of discrepancies is small. |
+| | `UmbralesPareja` 🆕 | Moore and area thresholds for the lower bound on the order of a pair of Hamilton paths. |
+| | `MuchasDiferencias` 🆕 | The arithmetic part of the order lower bound from the counting, area and Moore hypotheses. |
 | `Combinatorics.Words` | `SuffixPrefixAvoidance` 🆕 | Zakharov (2026): suffix-prefix avoiding word sets satisfy `\|A\|·\|B\| ≤ q^(2n)/(e n)` (closes `suffix_prefix_avoidance_bound` of formal-conjectures). |
 | `Combinatorics.Zarankiewicz` | `LimitedAugmentedThree` 🆕 | Limited augmented Zarankiewicz number: `z_L(m, 3) = m + 3 + ⌊(m − 2)/2⌋` for all m ≥ 3 (answers Open Problem 1 of arXiv:2608.06050); 🦉 the admissibility lemmas for every width (label lemma, blocks lemma, vertical pairs, one full row, distance form, endpoint bound) in Isabelle (`Isabelle/AFP/Limited_Augmented_Zarankiewicz`, submitted to the AFP). |
 | `Combinatorics.Zarankiewicz.Weighted` | `WeightedRelayFusion` 🆕 | Relay inequality (a two-edge block is PSD iff `\|p\| ≤ 2c\|l\|` and `p l ≥ 0`; the paid block has rank one) and star fusion (PSD path of rank two, rank one at the endpoint, rank-one deficit on the leaves) for weighted displays in the 5×4 second-order Zarankiewicz problem ([doi:10.5281/zenodo.24889243](https://doi.org/10.5281/zenodo.24889243)) |

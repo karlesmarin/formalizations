@@ -5916,3 +5916,14 @@ import Formalizations
 #print axioms Multiplicidad.Inferior.min_edges_connected
 #print axioms Multiplicidad.Inferior.error_one_input
 #print axioms Multiplicidad.Inferior.asymptotic_one_input
+#print axioms Multiplicidad.Pareja.even_value
+#print axioms Multiplicidad.Pareja.odd_value
+#print axioms Multiplicidad.Pareja.construction_order
+#print axioms Multiplicidad.Pareja.toll_spec
+#print axioms Multiplicidad.Pareja.charge_bound
+#print axioms Multiplicidad.Pareja.few_differences
+#print axioms Multiplicidad.Pareja.moore_value
+#print axioms Multiplicidad.Pareja.sparse_thresholds
+#print axioms Multiplicidad.Pareja.packed_polynomial
+#print axioms Multiplicidad.Pareja.many_sparse
+#print axioms Multiplicidad.Pareja.order_lower
