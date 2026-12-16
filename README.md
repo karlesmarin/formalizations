@@ -10,7 +10,7 @@ results.
 - ✅ No `sorry`, no `native_decide`, no new axioms (the only exceptions are the comparator challenges
   `FormalizationsTest/Comparator/Challenge*.lean`: they state the trusted statements with `sorry` by design, are not
   part of any build target, and `lake comparator` checks the solutions against them).
-  All 5589 main results depend only on the standard axioms
+  All 5666 main results depend only on the standard axioms
   (`propext`, `Classical.choice`, `Quot.sound`), checked by `scripts/check_axioms.sh` on every push (CI).
   The choice-free core of `SetTheory.Ordinal.Gentzen` depends on `propext` alone.
 - 🔬 Most files are the machine-checked core of a research note: the identities and finite certificates a paper
@@ -377,6 +377,29 @@ commitment; Lake does not enforce it.
 | | `BettiVariable` 🆕 | For Hamilton paths with common endpoints, or Hamilton cycles, the number of distinct unoriented edge sets is bounded by 2^b for the Betti number of the graph of variable edges. |
 | | `CostePlanar` 🆕 | A combinatorial plane drawing with componentwise Euler counts and facial circuits gives the lower bound (b + 1)/2 for fractional cost and the corresponding edge bound at a given girth. |
 | | `BrazosTheta` 🆕 | The optimal fractional cost of b + 1 parallel arms is (b + 1)/2. Equal integral arm lengths attain the even-girth bound in the arm model. |
+| | `CuotaVariable` 🆕 | Hamilton paths with fixed endpoints and Hamilton cycles give integral quotas on the variable graph. Each quota is one or two and strictly below the local degree. Missing edges give a global size bound. |
+| | `CuotasFirmadas` 🆕 | A signed binary 3 × 3 table with fixed row and column quotas has at most six patterns, or three when the first column is fixed. Both bounds are sharp. Exterior choices give a conditional bound on the total. |
+| | `Empaquetamiento` 🆕 | Separation inequalities give disjoint regions away from a diagonal band. Given the measure bounds, packing and Cauchy yield order estimates, including the two-walk case. |
+| | `Semilla18` 🆕 | Eighteen distinct undirected Hamilton path edge sets on a 16-vertex core, verified by explicit vertex orders with common endpoints. |
+| | `Periodos18` 🆕 | Permutations of four ports give exact periods six for endpoint pairings and twelve for individual labels in the arm extension. |
+| | `Recorridos18` 🆕 | Explicit alternating walks in a pair of extended arms have the required adjacencies and endpoints for every admissible length. |
+| | `Cobertura18` 🆕 | For both choices on each of two extended arms, the walks and reserved endpoints cover exactly the required vertices, without repetition. |
+| | `Orden18` 🆕 | The least admissible arm length yields 3g² ≤ 4n ≤ 3g² + 172g for the prescribed count. Circular distance bounds the length of a projected walk with one short link. |
+| | `OrdenDeCamino` 🆕 | A nonrepeating vertex list is determined by its starting vertex and its undirected consecutive pairs. |
+| | `Sustituir` 🆕 | Replacing undirected edges by ordered segments preserves specified adjacencies and endpoints, counts the inserted vertices and allows recovery when their labels are fresh. |
+| | `CodigosEnteros` 🆕 | A lower slope bound and an integral step inequality force eventual equality on each residue class. A separate identity gives the corresponding step of the binary Griesmer sum. |
+| | `CinturaPar` 🆕 | A finite simple graph has girth at least g exactly when every nonempty edge set with zero binary boundary contains at least g edges. Each edge of such a set lies on a cycle within the set. |
+| | `CuotasGlobales` 🆕 | Counting incidences on the support of the variable graph bounds the number of quota-one vertices. Given their pairing into stretches and endpoints, this yields the stretch and order formulas. |
+| | `Enlaces18` 🆕 | Arbitrary nonnegative integer weights on the links of a pair of extended arms give an exact traversal count independent of both local choices. |
+| | `Intercalar18` 🆕 | Inserting a list of vertices for each directed step transports adjacency and endpoints. Visit counts split into old vertices and inserted interiors. |
+| | `Etiquetas18` 🆕 | The endpoint labels of the core are preserved in both arm orientations. Removing them from each pair of routes leaves precisely the fresh sites. |
+| | `Interior18` 🆕 | Inserting subdivided long and transverse links gives each pair of arm interiors a visit count independent of its two selection bits. |
+| | `Poblacion18` 🆕 | The common list of core, arm and link vertices has the exact prescribed length for the least admissible extension. |
+| | `Disjuntos18` 🆕 | Core vertices, fresh arm sites and all link interiors occupy pairwise disjoint labels in the common vertex list. |
+| | `Claves18` 🆕 | Each of the eighteen core selections splits into five old links, the retained edges and six uniquely identified replacement edges. |
+| | `Montaje18` 🆕 | All eighteen extended vertex lists are permutations of the common population with the same endpoints and distinct sets of unoriented steps. |
+| | `OrdenHamilton` 🆕 | Permutations with common endpoints and distinct unoriented steps give distinct Hamilton path edge sets in their finite simple union graph. |
+| | `Caminos18` 🆕 | The extended construction admits eighteen distinct Hamilton paths with common endpoints and order 3g²/4 + O(g). This step computes the order and paths only. A girth bound is a separate requirement. |
 | `Combinatorics.Words` | `SuffixPrefixAvoidance` 🆕 | Zakharov (2026): suffix-prefix avoiding word sets satisfy `\|A\|·\|B\| ≤ q^(2n)/(e n)` (closes `suffix_prefix_avoidance_bound` of formal-conjectures). |
 | `Combinatorics.Zarankiewicz` | `LimitedAugmentedThree` 🆕 | Limited augmented Zarankiewicz number: `z_L(m, 3) = m + 3 + ⌊(m − 2)/2⌋` for all m ≥ 3 (answers Open Problem 1 of arXiv:2608.06050); 🦉 the admissibility lemmas for every width (label lemma, blocks lemma, vertical pairs, one full row, distance form, endpoint bound) in Isabelle (`Isabelle/AFP/Limited_Augmented_Zarankiewicz`, submitted to the AFP). |
 | `Combinatorics.Zarankiewicz.Weighted` | `WeightedRelayFusion` 🆕 | Relay inequality (a two-edge block is PSD iff `\|p\| ≤ 2c\|l\|` and `p l ≥ 0`; the paid block has rank one) and star fusion (PSD path of rank two, rank one at the endpoint, rank-one deficit on the leaves) for weighted displays in the 5×4 second-order Zarankiewicz problem ([doi:10.5281/zenodo.24889243](https://doi.org/10.5281/zenodo.24889243)) |
