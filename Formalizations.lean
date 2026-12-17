@@ -1149,6 +1149,10 @@ public import Formalizations.Dynamics.Ducci.DucciIVDistribution
 public import Formalizations.Dynamics.Ducci.DucciIVProp90
 public import Formalizations.Dynamics.Ducci.DucciIVCert30
 public import Formalizations.Dynamics.Ducci.DucciIVSeparate
+public import Formalizations.Dynamics.Ducci.DucciIVSeparateProduct
+public import Formalizations.Dynamics.Ducci.DucciIVRows
+public import Formalizations.Dynamics.Ducci.DucciIVLocalRule
+public import Formalizations.Dynamics.Ducci.DucciIVClosure
 public import Formalizations.Dynamics.Ducci.DucciIVWitnesses18
 public import Formalizations.Dynamics.Ducci.DucciSymmetric
 public import Formalizations.Dynamics.Ducci.DucciIIISaturation
