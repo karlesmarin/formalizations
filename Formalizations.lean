@@ -1154,6 +1154,8 @@ public import Formalizations.Dynamics.Ducci.DucciIVRows
 public import Formalizations.Dynamics.Ducci.DucciIVLocalRule
 public import Formalizations.Dynamics.Ducci.DucciIVClosure
 public import Formalizations.Dynamics.Ducci.DucciIVWitnesses18
+public import Formalizations.Dynamics.Ducci.DucciIV90Bridge
+public import Formalizations.Dynamics.Ducci.DucciIV90Finite
 public import Formalizations.Dynamics.Ducci.DucciSymmetric
 public import Formalizations.Dynamics.Ducci.DucciIIISaturation
 public import Formalizations.Dynamics.Ducci.DucciIIIModWirsing
