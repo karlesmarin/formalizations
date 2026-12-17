@@ -1,8 +1,44 @@
-import Mathlib
+/-
+Copyright (c) 2026 Carles Marín. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Carles Marín, (AI assistant)
+-/
+module
 
-/- The ambient multiplicative lattice is written additively. Apply separately
-   to D.filter (fun d => q ∣ d), i d = q ^ v_q(I_d), M = q ^ k.
-   The restriction is essential for the constant functional at 3. -/
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Algebra.Group.Subgroup.Basic
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Data.Nat.ModEq
+public import Mathlib.Data.Nat.Prime.Basic
+public import Mathlib.RingTheory.Coprime.Basic
+public import Mathlib.Tactic.Linarith
+
+/-!
+# Ducci IV: from separating rows to one integral form with exact orders
+
+The step behind the sufficiency of the theorem on odd profiles: out of one separating row per
+length, with the divisibility of the chosen orders, a single integral form has the prescribed order
+on every subgroup of the family at once (`rows`), and the same holds after transferring the
+construction along a map of families (`transfer`).
+
+The ambient multiplicative lattice is written additively. Apply separately to
+`D.filter (fun d => q ∣ d)`, `i d = q ^ v_q(I_d)`, `M = q ^ k`. The restriction is essential for
+the constant functional at 3.
+
+## Main results
+
+* `DucciIVRows.rows`: one form with the exact order `i c` on every `S c`
+* `DucciIVRows.transfer`: the same across a family of families
+
+## References
+
+* C. Marín, *The shifts that survive. From closure at the divisors to Ducci's problem at full
+  length*, preprint (2026), no DOI yet; theorem on odd profiles, the construction of the proof.
+-/
+
+@[expose] public section
+
 namespace DucciIVRows
 
 variable {G : Type*} [AddCommGroup G]
