@@ -1036,6 +1036,7 @@ public import Formalizations.Dynamics.Ducci.DucciRatioOrder
 public import Formalizations.Dynamics.Ducci.DucciRatios
 public import Formalizations.Dynamics.Ducci.DucciRecombine
 public import Formalizations.Dynamics.Ducci.DucciReduce
+public import Formalizations.Dynamics.Ducci.DucciReductionLaw
 public import Formalizations.Dynamics.Ducci.DucciReturn
 public import Formalizations.Dynamics.Ducci.DucciReversal
 public import Formalizations.Dynamics.Ducci.DucciShiftCriteria
