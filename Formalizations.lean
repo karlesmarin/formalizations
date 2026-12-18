@@ -1167,6 +1167,16 @@ public import Formalizations.Dynamics.Ducci.DucciIIIModdropMinus
 public import Formalizations.Dynamics.Ducci.DucciIIIOddInvert
 public import Formalizations.Dynamics.Ducci.DucciIIIPalTail
 public import Formalizations.Dynamics.Ducci.DucciIIIBoxesDual
+public import Formalizations.Dynamics.Ducci.DucciIIReduction
+public import Formalizations.Dynamics.Ducci.DucciIVLoss30
+public import Formalizations.Dynamics.Ducci.DucciIVLines
+public import Formalizations.Dynamics.Ducci.DucciIVCharacters
+public import Formalizations.Dynamics.Ducci.DucciVSymbols
+public import Formalizations.Dynamics.Ducci.DucciVGood
+public import Formalizations.Dynamics.Ducci.DucciVHeight
+public import Formalizations.Dynamics.Ducci.DucciVIFive
+public import Formalizations.Dynamics.Ducci.DucciVIHeight
+public import Formalizations.Dynamics.Ducci.DucciVIIUnits
 public import Formalizations.GHUX.WindowNulls
 public import Formalizations.GHUX.DipoleConverse
 public import Formalizations.GHUX.CurrentTriangle

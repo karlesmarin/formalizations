@@ -10,7 +10,7 @@ results.
 - ✅ No `sorry`, no `native_decide`, no new axioms (the only exceptions are the comparator challenges
   `FormalizationsTest/Comparator/Challenge*.lean`: they state the trusted statements with `sorry` by design, are not
   part of any build target, and `lake comparator` checks the solutions against them).
-  All 6504 main results depend only on the standard axioms
+  All 6623 main results depend only on the standard axioms
   (`propext`, `Classical.choice`, `Quot.sound`), checked by `scripts/check_axioms.sh` on every push (CI).
   The choice-free core of `SetTheory.Ordinal.Gentzen` depends on `propext` alone.
 - 🔬 Most files are the machine-checked core of a research note: the identities and finite certificates a paper
@@ -816,7 +816,7 @@ commitment; Lake does not enforce it.
 | | `DucciVProfile` 🆕 | Ducci V: the four conditions on a list of ten indices, and their reduction to covering relations of the divisor lattice. |
 | | `DucciVFilas` 🆕 | Ducci V: every list satisfying the four conditions is recovered from three rows of values in `ℚ/ℤ` by the spectral rule. |
 | | `DucciIVIndex` 🆕 | Ducci IV: realised shifts are the multiples of `Iₙ`, and `b ∣ n` implies `I_b ∣ Iₙ`. |
-| | `DucciVUltimo` 🆕 | Ducci V: the endings of a profile: `I₉₀ = m · 2^δ · 3^ε` with `m = lcm (I₁₈, I₃₀, I₄₅)`, `δ = 1` iff `m` odd, `ε = 1` iff `3 ∣ I₃₀` and `9 ∤ m`; profiles read as the lists satisfying the four conditions, not as realised by primes. |
+| | `DucciVUltimo` 🆕 | Ducci V: the endings of a profile: `I₉₀ = m · 2^δ · 3^ε` with `m = lcm (I₁₈, I₃₀, I₄₅)`, `δ = 1` only if `m` is odd, `ε = 1` only if `3 ∣ I₃₀` and `9 ∤ m`; profiles read as the lists satisfying the four conditions, not as realised by primes. |
 | | `DucciVCount` 🆕 | Ducci V: counts of the lists of ten indices satisfying the four conditions of the classification at 90: 5022 in all; by number of endings, 2520, 1053 and 99 proper profiles (3672). Combinatorial part only: that these lists are exactly the Ducci profiles, and their densities, are not formalized here. |
 | | `DucciIIIRead` 🆕 | Ducci III: the valuation of the order of an element `y` with `y^t = g^c` is `k - min(k, v_ℓ c)`, and over a finite family the maximum is `k` minus the minimum; group-theoretic core of the reading of the orders only. |
 | | `DucciIIITail` 🆕 | Ducci III: in proportions, the cut of the exponents at `L` has error at most `∑ 2φ(n)/φ(ℓ^L)` (counting bound of Ducci II plus a union bound); the densities and their identification with the measure are not formalized. |
@@ -834,7 +834,7 @@ commitment; Lake does not enforce it.
 | | `DucciIVLocal` 🆕 | Ducci IV: the local rule computed: `g`, `c`, `R`, `T`, `h_ℓ`, `M(n)`; `R = T = 0` at 45 (`M(90) = 2`), `R = 0`, `T = 1` at 231, `M(462) = 42`, the table of sizes; that the rule gives the maximum is not formalized. |
 | | `DucciIVDistribution` 🆕 | Ducci IV: the distribution relation `∏_{μ^t = 1} π(μ y) = π(y^t)` for `π(a) = 2 - a - a⁻¹` in a field with a primitive `t`-th root; the fibre forms over `U_{bt} → U_b` are not formalized. |
 | | `DucciIVProp90` 🆕 | Ducci IV: the exact arithmetic of the proposition on length 90: `D_ρ` in closed form, the odd factors, `Δ - P₉₀ = 1293115/4209313680441173075314783924518912`, `1 - P₉₀/Δ ≈ 2.4576263·10⁻²⁷`, the mean of the table of classes; the identification with densities of primes is not formalized. |
-| | `DucciIVCert30` 🆕 | Ducci IV: at `p = 3394404961` the strong closure holds at all five proper divisors of 30 (`I_3 = I_5 = I_6 = I_10 = I_15 = 1`, from the returns by `DucciFourier.rel`), with the four modular residues of the table; the exclusion of nontrivial shifts at 30 is not formalized. |
+| | `DucciIVCert30` 🆕 | Ducci IV: at `p = 3394404961` the strong closure holds at all five proper divisors of 30 (`I_3 = I_5 = I_6 = I_10 = I_15 = 1`, from the returns by `DucciFourier.rel`), with the four modular residues of the table; the exclusion of nontrivial shifts at 30 is proved in `DucciIVLoss30`. |
 | | `DucciIVSeparate` 🆕 | Ducci IV: local pieces of the separation lemma (parity, fibre sums, `g(1)`, `g(2)`) and the table of `g` modulo 15 (the table at fifteen); general `d` by CRT not formalized. |
 | | `DucciIVWitnesses18` 🆕 | Ducci IV: two witnesses at length 18 (`p = 24412249`: `I_18 = 6`; `p = 149662153`: `I_18 = 2`, both with `I_3 = I_6 = I_9 = 1`) by returns and exclusion relations; two further witnesses in extension fields not formalized. |
 | | `DucciSymmetric` 🆕 | Ducci closure: Proposition on the symmetric operator W = D^2 H^-1 (constraints, shifts for h odd, first return for h even), in an abstract finite commutative group with the reversal automorphism as hypothesis. |
@@ -846,6 +846,16 @@ commitment; Lake does not enforce it.
 | | `DucciIIIOddInvert` 🆕 | Ducci III: N(k) = k + Σ_j max(k − c_j, 0) on k ≥ 1 determines the multiset of defects, and base-q expansions not ending in the digit q − 1 are unique; hence, assuming that the even digits sit exactly at the positions N(k) (the parity characterisation, taken as a hypothesis), the digits determine the defects. The digit formula for D_f(q) and the parity computation are not formalized. |
 | | `DucciIIIPalTail` 🆕 | Ducci III: the geometric-series identities behind the tail rules of the dyadic word law, summed term by term: assuming the step rule P δ_h = 2Q^{e−h} δ_e for h > e (taken as a hypothesis), Σ_{h≥L} 2^{L−h−1} P δ_h = 2Q^{e−L+1}/(2Q−1) δ_e; and for bounded vectors δ_j, Σ_{h≥L} 2^{L−h−1} Σ_{j=c}^{h−1} Q^{j−h} δ_j = (T_L + Σ_{j=c}^{L−1} Q^{j−L+1} δ_j)/(2Q−1). The step rules, the exchange of P with the infinite sum, the laws δ_h and the marginal formulas are not formalized. |
 | | `DucciIIIBoxesDual` 🆕 | Ducci III: the double orthogonal of a subgroup of (Z/m)^r, and the consequence that q times the whole group lies in L when the orthogonal of L is killed by q. The Galois part of the finite description of the image is not formalized. |
+| | `DucciIIReduction` 🆕 | Ducci II. Scaling preserves the number of shifts and multiplies the index by the ramification factor. At length six the first times modulo 3 and 9 are 6 and 18 despite equal shifts. |
+| | `DucciIVLoss30` 🆕 | Ducci IV. At p = 3394404961, every return at length 30 has shift divisible by 30. The five proper admissible divisors have index one. |
+| | `DucciIVLines` 🆕 | Ducci IV. A single linear form avoids zero on a finite family of nonzero vectors of rank at least its size minus one in characteristic different from two. |
+| | `DucciIVCharacters` 🆕 | Ducci IV. The character argument for the unique active subgroup killed by the projection, under the group and support hypotheses in the prime-order lines lemma. |
+| | `DucciVSymbols` 🆕 | Ducci V. The conductor-45 cyclotomic polynomial, the nine distribution identities, reflection, nonvanishing and doubling. |
+| | `DucciVGood` 🆕 | Ducci V. Common exponents of the symmetric Fourier coordinates at 6, 9, 18, 30, 45 and 90. |
+| | `DucciVHeight` 🆕 | Ducci V. The local maxima and the necessary profile conditions for every prime not dividing 90, including the obstruction to one proposed list. |
+| | `DucciVIFive` 🆕 | Ducci VI. The scalar 5 and the rows at the two proper lengths control the row at 30 or 90 up to a factor of two. |
+| | `DucciVIHeight` 🆕 | Ducci VI. Exact ternary heights at 30 and 90 and a single modular power test for the last factor three. |
+| | `DucciVIIUnits` 🆕 | Ducci VII. Prime-to-p torsion in the small cyclotomic components and the extra scalar 5 when the order-five and order-ten components are combined. |
 | `Dynamics.Ducci.DucciI` | `Core` 🆕 | Ducci I: lifting step and iterated Frobenius core identity (auxiliary). |
 | | `Cyc` 🆕 | Ducci I: `D^((p^f-1)p^(l-1)) = H^(-p^(l-1))` on the cyclic part of `ℤ_{p^l}^n`; `H`-closedness. |
 | | `Stab` 🆕 | Ducci I: the images of `D` on tuples stabilize at `n Ω(m)` and equal the cyclic part (auxiliary). |
