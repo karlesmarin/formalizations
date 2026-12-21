@@ -6632,3 +6632,15 @@ import Formalizations
 #print axioms DucciVIIUnits.eight_criterion
 #print axioms DucciVIIUnits.lifts_five
 #print axioms DucciVIIUnits.ten_criterion
+#print axioms TwistedSchur.minor_eq_atom
+#print axioms TwistedSchur.det_sum_atom
+#print axioms TwistedSchur.det_reduced_eq_zero
+#print axioms TwistedSchur.card_exposed_le_catalan
+#print axioms TwistedSchur.card_uniquelyExposed_le_catalan
+#print axioms TwistedSchur.card_exposed_le_two_pow_classes
+#print axioms TwistedSchur.two_mul_sub_two_le_t
+#print axioms TwistedSchur.exists_isotropic
+#print axioms TwistedSchur.exists_reflection
+#print axioms TwistedSchur.det_reduced_eq_zero_of_reflects
+#print axioms TwistedSchur.det_reduced_identically_zero_iff
+#print axioms TwistedSchur.identically_zero_field_independent

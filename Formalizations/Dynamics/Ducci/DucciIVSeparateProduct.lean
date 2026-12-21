@@ -306,7 +306,7 @@ theorem gprod15_total_zero (y : ZMod 1) :
   have hp : ([compGm 3 1 (one_dvd 3) false 1, compGm 5 1 (one_dvd 5) false 1] : List Comp).Pairwise
       (fun a b => a.m.Coprime b.m) := by
     simp only [List.pairwise_cons, List.mem_cons, List.not_mem_nil, or_false, forall_eq, compGm,
-      List.Pairwise.nil, and_true, forall_const]
+      List.Pairwise.nil, and_true]
     exact ⟨by decide, fun _ h => h.elim⟩
   have hz : ∃ c ∈ ([compGm 3 1 (one_dvd 3) false 1, compGm 5 1 (one_dvd 5) false 1] : List Comp),
       ∀ y, fibre c.he c.f y = 0 :=

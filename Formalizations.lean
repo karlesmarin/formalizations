@@ -457,6 +457,7 @@ public import Formalizations.Combinatorics.Caballero.AngularTent
 public import Formalizations.Combinatorics.Caballero.AngularStripCells
 public import Formalizations.Combinatorics.Caballero.AngularK6Remark
 public import Formalizations.Combinatorics.Caballero.AngularK6Examples
+public import Formalizations.Combinatorics.TwistedSchur.OrbitCatalan
 public import Formalizations.FieldTheory.Finite.CartierOperator
 public import Formalizations.FieldTheory.Finite.OddPowerVandermonde
 public import Formalizations.FieldTheory.Finite.PolynomialCoprimality
@@ -489,6 +490,8 @@ public import Formalizations.LinearAlgebra.Eigenspace.JointInvolutions
 public import Formalizations.LinearAlgebra.PointwiseProductSpan
 public import Formalizations.LinearAlgebra.RootSystem.PHeight
 public import Formalizations.LinearAlgebra.RationalSOS.Franja
+public import Formalizations.LinearAlgebra.TwistedSchur.ReciprocalPairs
+public import Formalizations.LinearAlgebra.TwistedSchur.VanishingCriterion
 public import Formalizations.MusicTheory.AllPairsEvenness
 public import Formalizations.MusicTheory.CRTCharacters
 public import Formalizations.MusicTheory.CircleOfFifths

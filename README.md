@@ -10,7 +10,7 @@ results.
 - ✅ No `sorry`, no `native_decide`, no new axioms (the only exceptions are the comparator challenges
   `FormalizationsTest/Comparator/Challenge*.lean`: they state the trusted statements with `sorry` by design, are not
   part of any build target, and `lake comparator` checks the solutions against them).
-  All 6623 main results depend only on the standard axioms
+  All 6635 main results depend only on the standard axioms
   (`propext`, `Classical.choice`, `Quot.sound`), checked by `scripts/check_axioms.sh` on every push (CI).
   The choice-free core of `SetTheory.Ordinal.Gentzen` depends on `propext` alone.
 - 🔬 Most files are the machine-checked core of a research note: the identities and finite certificates a paper
@@ -696,6 +696,7 @@ commitment; Lake does not enforce it.
 | | `TablaDieciseisInicio` 🆕 | Root certificate and initial levels of the cubic tree on sixteen vertices. |
 | | `SistoleNueve` 🆕 | The lower bound for all rank-nine supports and the sharp systolic price of four. |
 | | `TablaSistole` 🆕 | The systolic price inequality, attainment and all sharp values for ranks one through nine. |
+| `Combinatorics.TwistedSchur` | `OrbitCatalan` 🆕 | at most Catalan r optimal sets for 2r pairs with distinct sums; at most 2^(s-1) for the adjacent pairs of s residue classes; Catalan r sets need 2r-2 classes |
 | `Combinatorics.Words` | `SuffixPrefixAvoidance` 🆕 | Zakharov (2026): suffix-prefix avoiding word sets satisfy `\|A\|·\|B\| ≤ q^(2n)/(e n)` (closes `suffix_prefix_avoidance_bound` of formal-conjectures). |
 | `Combinatorics.Zarankiewicz` | `LimitedAugmentedThree` 🆕 | Limited augmented Zarankiewicz number: `z_L(m, 3) = m + 3 + ⌊(m − 2)/2⌋` for all m ≥ 3 (answers Open Problem 1 of arXiv:2608.06050); 🦉 the admissibility lemmas for every width (label lemma, blocks lemma, vertical pairs, one full row, distance form, endpoint bound) in Isabelle (`Isabelle/AFP/Limited_Augmented_Zarankiewicz`, submitted to the AFP). |
 | `Combinatorics.Zarankiewicz.Weighted` | `WeightedRelayFusion` 🆕 | Relay inequality (a two-edge block is PSD iff `\|p\| ≤ 2c\|l\|` and `p l ≥ 0`; the paid block has rank one) and star fusion (PSD path of rank two, rank one at the endpoint, rank-one deficit on the leaves) for weighted displays in the 5×4 second-order Zarankiewicz problem ([doi:10.5281/zenodo.24889243](https://doi.org/10.5281/zenodo.24889243)) |
@@ -924,6 +925,8 @@ commitment; Lake does not enforce it.
 | | `SchurRank` 🆕 | Rank of a block matrix through its Schur complement, and the PSD rank certificate A ≻ 0, zero Schur complement ⇒ PSD of rank \|A\| (`Matrix.rank_fromBlocks_of_isUnit₁₁`, `Matrix.posSemidef_rank_of_schur_eq_zero`). |
 | | `BiquadraticOrthogonal` 🆕 | Orthogonal change of variables in the biquadratic form P_H: P_H(x, Dy) = P_{DᵀHD}(x, y) and transport of sums of squares of bilinear forms, including signed-graph switching (`BiquadraticSOS.P_mulVec_orthogonal`, `BiquadraticSOS.sos_transport`). |
 | | `IntOrthonormal` 🆕 | Integer vectors of norm one are ±e_i, and the columns of an integer matrix with AᵀA = I are signed unit vectors in distinct rows (`IntOrthonormal.eq_single_of_dotProduct_self_eq_one`, `IntOrthonormal.columns_of_transpose_mul_self`). |
+| `LinearAlgebra.TwistedSchur` | `ReciprocalPairs` 🆕 | the two by two minor of a reciprocal pair of rows is a product of three binomials; the determinant of the sum of these minors is the square of the reduced determinant; a reflection with exactly two fixed pairs makes it zero |
+| | `VanishingCriterion` 🆕 | the reduced determinant of the adjacent pairs of the residue classes vanishes identically over an infinite field, of any characteristic, if and only if the set of ends has a reflection symmetry whose centre is the sum of an adjacent pair |
 | `Logic` | `SynapseGate` 🆕 | Decision rule of the SYNAPSE receipt: acceptance and rejection characterised, monotone under ablation, bounded impossibility for indistinguishable views (`SynapseGate.decidir_aceptada_iff`, `SynapseGate.monotonia`, `SynapseGate.indistinguibles_no_aceptan`). |
 | `MachineLearning` | `TransformersCausalReference` 🆕 | Transformers part I: prefix causality of the corrected per-query gate (gate, projection, chunking); the numerical routines of the reference code are not formalized. |
 | | `TransformersKVWindow` 🆕 | Transformers part I: continuous quantile [(1-f)+f N^(1-g)]^(1/(1-g)) (N^f at g = 1) of the power family and the discrete first-index quantile; large-N asymptotics not formalized. |
