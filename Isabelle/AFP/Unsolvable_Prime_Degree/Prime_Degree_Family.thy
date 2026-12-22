@@ -19,6 +19,20 @@ text \<open>For a prime \<open>p \<ge> 5\<close> put \<open>k = (p - 3) div 2\<c
   complex roots sum to \<open>-2c < 0\<close>, so not all of them are real. Since non-real roots come in conjugate
   pairs, exactly two are non-real, and the criterion applies.\<close>
 
+text \<open>\<^bold>\<open>Origin.\<close> The polynomial is a particular case of a classical construction, credited to Brauer:
+  take a positive even integer \<open>m\<close> and even integers \<open>n\<^sub>1 < \<dots> < n\<^bsub>p-2\<^esub>\<close>, and perturb
+  $g(x) = (x^2+m)(x-n_1)\cdots(x-n_{p-2})$ by a small constant. See Example 4.17 and its footnote
+  in Milne's notes \<^cite>\<open>"Milne-FT"\<close>, which prove the variant $g - 2/l$ with \<open>l\<close> odd and large, and refer to
+  Jacobson \<^cite>\<open>"Jacobson1964"\<close> (p.~107, not consulted by us) for $g - 2$ with \<open>m\<close> large. Here
+  \<open>n\<^sub>i\<close> are the even integers from \<open>-2k\<close> to \<open>2k\<close> and \<open>m = 2(k+1)\<^sup>3\<close>, both explicit. No novelty is
+  claimed; the contribution is the formalisation.\<close>
+
+locale brauer_family
+begin
+
+text \<open>\<open>fam_k p\<close> is the number \<open>k\<close> of pairs of roots \<open>\<plusminus>2i\<close>, and \<open>fam p\<close> is the polynomial $f_p$.
+  \<open>famC p\<close> and \<open>famR p\<close> are the same polynomial with complex and real coefficients.\<close>
+
 definition fam_k :: "nat \<Rightarrow> nat" where "fam_k p = (p - 3) div 2"
 
 definition fam :: "nat \<Rightarrow> int poly" where
@@ -29,38 +43,11 @@ definition famC :: "nat \<Rightarrow> complex poly" where "famC p = map_poly of_
 
 definition famR :: "nat \<Rightarrow> real poly" where "famR p = map_poly of_int (fam p)"
 
-subsection \<open>Auxiliary lemmas on the coefficients\<close>
 
-
-lemma ex_Suc1: "1 \<le> j \<Longrightarrow> \<exists>j'. j = Suc j'"
-  by (cases j) auto
-
-lemma ex_Suc2: "2 \<le> j \<Longrightarrow> \<exists>j'. j = Suc (Suc j')"
-  by (cases j) (use ex_Suc1 in auto)
-
-lemma prod_Suc_1: "(\<Prod>i\<in>{1..Suc n}. f i) = (\<Prod>i\<in>{1..n}. f i) * (f (Suc n) :: 'a::comm_monoid_mult)"
-  by (simp add: atLeastAtMostSuc_conv mult.commute)
-
-lemma sum_Suc_1: "(\<Sum>i\<in>{1..Suc n}. f i) = (\<Sum>i\<in>{1..n}. f i) + (f (Suc n) :: 'a::comm_monoid_add)"
-  by (simp add: atLeastAtMostSuc_conv add.commute)
-
-lemma coeff_quad_0: "coeff (q * [:b, 0, 1:]) 0 = b * coeff (q :: 'a::comm_ring_1 poly) 0"
-  by (simp add: mult_pCons_right)
-
-lemma coeff_quad_1: "coeff (q * [:b, 0, 1:]) 1 = b * coeff (q :: 'a::comm_ring_1 poly) 1"
-  by (simp add: mult_pCons_right coeff_pCons)
-
-lemma coeff_quad_2: "coeff (q * [:b, 0, 1:]) (Suc (Suc j))
-    = coeff (q :: 'a::comm_ring_1 poly) j + b * coeff q (Suc (Suc j))"
-  by (simp add: mult_pCons_right coeff_pCons)
-
-lemma coeff_lin_0: "coeff ([:b, 1:] * q) 0 = b * coeff (q :: 'a::comm_ring_1 poly) 0"
-  by (simp add: mult_pCons_left)
-
-lemma coeff_lin_Suc: "coeff ([:b, 1:] * q) (Suc j) = coeff (q :: 'a::comm_ring_1 poly) j + b * coeff q (Suc j)"
-  by (simp add: mult_pCons_left coeff_pCons)
 
 subsection \<open>The even product\<close>
+
+text \<open>\<open>famG n\<close> is the product $\prod_{i=1}^{n}(x^2-4i^2)$.\<close>
 
 definition famG :: "nat \<Rightarrow> int poly" where
   "famG n = (\<Prod>i\<in>{1..n}. [:- (4 * int i ^ 2), 0, 1:])"
@@ -68,7 +55,7 @@ definition famG :: "nat \<Rightarrow> int poly" where
 lemma famG_0 [simp]: "famG 0 = 1" by (simp add: famG_def)
 
 lemma famG_Suc: "famG (Suc n) = famG n * [:- (4 * int (Suc n) ^ 2), 0, 1:]"
-  by (simp add: famG_def prod_Suc_1)
+  by (simp add: famG_def)
 
 lemma famG_props:
   "(\<forall>j>2*n. coeff (famG n) j = 0) \<and> coeff (famG n) (2*n) = 1
@@ -92,26 +79,27 @@ next
   have p1: "\<forall>j>2*Suc n. coeff (famG (Suc n)) j = 0"
   proof (intro allI impI)
     fix j assume j: "2 * Suc n < j"
-    obtain j' where jj: "j = Suc (Suc j')" using ex_Suc2[of j] j by auto
+    have "j = Suc (Suc (j - 2))" using j by simp
+    then obtain j' where jj: "j = Suc (Suc j')" by blast
     have "coeff (famG n) j' = 0" using A j jj by simp
     moreover have "coeff (famG n) (Suc (Suc j')) = 0" using A j jj by simp
-    ultimately show "coeff (famG (Suc n)) j = 0" by (simp add: step jj coeff_quad_2)
+    ultimately show "coeff (famG (Suc n)) j = 0" by (simp add: step jj)
   qed
   have p2: "coeff (famG (Suc n)) (2 * Suc n) = 1"
   proof -
     have "2 * Suc n = Suc (Suc (2*n))" by simp
-    then show ?thesis using A B by (simp add: step coeff_quad_2)
+    then show ?thesis using A B by (simp add: step)
   qed
   have p3: "\<forall>j. coeff (famG (Suc n)) (2*j+1) = 0"
   proof
     fix j show "coeff (famG (Suc n)) (2*j+1) = 0"
     proof (cases j)
       case 0
-      then show ?thesis using C[of 0] by (simp add: step coeff_quad_1)
+      then show ?thesis using C[of 0] by (simp add: step)
     next
       case (Suc j')
       have "2*j+1 = Suc (Suc (2*j'+1))" using Suc by simp
-      then show ?thesis using C[of j'] C[of j] Suc by (simp add: step coeff_quad_2)
+      then show ?thesis using C[of j'] C[of j] Suc by (simp add: step)
     qed
   qed
   have p4: "\<forall>m. Suc n = Suc m \<longrightarrow> coeff (famG (Suc n)) (2*m) = - (\<Sum>i\<in>{1..Suc n}. 4 * int i ^ 2)"
@@ -124,7 +112,7 @@ next
       have "coeff (famG (Suc n)) (2*m) = b"
       proof -
         have "coeff (famG (Suc n)) (2*m) = coeff (famG n * [:b, 0, 1:]) (2*m)" by (simp only: step)
-        also have "\<dots> = b * coeff (famG n) 0" using mn 0 by (simp add: coeff_quad_0)
+        also have "\<dots> = b * coeff (famG n) 0" using mn 0 by (simp)
         also have "\<dots> = b" using 0 by simp
         finally show ?thesis .
       qed
@@ -135,7 +123,7 @@ next
       have "2 * n = Suc (Suc (2*n'))" using Suc by simp
       moreover have "coeff (famG n) (2*n') = - (\<Sum>i\<in>{1..n}. 4 * int i ^ 2)" using D Suc by blast
       ultimately show ?thesis
-        using B mn by (simp add: step coeff_quad_2 sum_Suc_1 b_def)
+        using B mn by (simp add: step b_def)
     qed
   qed
   have p5: "\<forall>j. j \<noteq> 2 * Suc n \<longrightarrow> even (coeff (famG (Suc n)) j)"
@@ -144,18 +132,18 @@ next
     show "even (coeff (famG (Suc n)) j)"
     proof (cases j)
       case 0
-      then show ?thesis using even_b by (simp add: step coeff_quad_0)
+      then show ?thesis using even_b by (simp add: step)
     next
       case (Suc j1)
       show ?thesis
       proof (cases j1)
         case 0
-        then show ?thesis using Suc even_b by (simp add: step coeff_quad_1)
+        then show ?thesis using Suc even_b by (simp add: step)
       next
         case (Suc j2)
         have "j2 \<noteq> 2 * n" using j Suc \<open>j = Suc j1\<close> by simp
         then have "even (coeff (famG n) j2)" using E by blast
-        then show ?thesis using \<open>j = Suc j1\<close> Suc even_b by (simp add: step coeff_quad_2)
+        then show ?thesis using \<open>j = Suc j1\<close> Suc even_b by (simp add: step)
       qed
     qed
   qed
@@ -163,7 +151,7 @@ next
 qed
 
 lemma sum_squares_formula: "3 * (\<Sum>i\<in>{1..n}. 4 * int i ^ 2) = 2 * int n * (int n + 1) * (2 * int n + 1)"
-  by (induction n) (auto simp: sum_Suc_1 algebra_simps power2_eq_square)
+  by (induction n) (auto simp: algebra_simps power2_eq_square)
 
 
 lemma fam_k_eq: assumes "odd p" "3 \<le> p" shows "p = 2 * fam_k p + 3"
@@ -196,11 +184,13 @@ proof -
   show "\<forall>j>p. coeff (fam p) j = 0"
   proof (intro allI impI)
     fix j assume j: "p < j"
-    obtain j1 where j1: "j = Suc j1" using ex_Suc1[of j] j by auto
-    obtain j2 where j2: "j1 = Suc (Suc j2)" using ex_Suc2[of j1] j j1 pk by auto
+    have "j = Suc (j - 1)" using j by simp
+    then obtain j1 where j1: "j = Suc j1" by blast
+    have "j1 = Suc (Suc (j1 - 2))" using j j1 pk by simp
+    then obtain j2 where j2: "j1 = Suc (Suc j2)" by blast
     have "coeff (famG k) j2 = 0" "coeff (famG k) (Suc (Suc j2)) = 0" using A j j1 j2 pk by auto
     then show "coeff (fam p) j = 0"
-      by (simp add: j1 j2 coeff_fam_Suc coeff_quad_2 k_def[symmetric] C_def[symmetric])
+      by (simp add: j1 j2 coeff_fam_Suc k_def[symmetric] C_def[symmetric])
   qed
   show "coeff (fam p) p = 1"
   proof -
@@ -208,7 +198,7 @@ proof -
       by (rule arg_cong[where f = "coeff (fam p)"]) (simp add: pk)
     have "coeff (famG k) (Suc (Suc (2*k))) = 0" using A by simp
     then have "coeff (fam p) (Suc (Suc (Suc (2*k)))) = 1" using B
-      by (simp add: coeff_fam_Suc coeff_quad_2 k_def[symmetric] C_def[symmetric])
+      by (simp add: coeff_fam_Suc k_def[symmetric] C_def[symmetric])
     then show ?thesis using e by simp
   qed
   show "\<forall>j<p. even (coeff (fam p) j)"
@@ -224,20 +214,20 @@ proof -
       proof (cases j1)
         case 0
         then show ?thesis using Suc even_C
-          by (simp add: coeff_fam_Suc coeff_quad_0 k_def[symmetric] C_def[symmetric])
+          by (simp add: coeff_fam_Suc k_def[symmetric] C_def[symmetric])
       next
         case (Suc j2)
         show ?thesis
         proof (cases j2)
           case 0
           then show ?thesis using \<open>j = Suc j1\<close> Suc even_C
-            by (simp add: coeff_fam_Suc coeff_quad_1 k_def[symmetric] C_def[symmetric])
+            by (simp add: coeff_fam_Suc k_def[symmetric] C_def[symmetric])
         next
           case (Suc j3)
           have "j3 \<noteq> 2 * k" using j pk \<open>j = Suc j1\<close> \<open>j1 = Suc j2\<close> Suc by simp
           then have "even (coeff (famG k) j3)" by (rule E)
           then show ?thesis using \<open>j = Suc j1\<close> \<open>j1 = Suc j2\<close> Suc even_C
-            by (simp add: coeff_fam_Suc coeff_quad_2 k_def[symmetric] C_def[symmetric])
+            by (simp add: coeff_fam_Suc k_def[symmetric] C_def[symmetric])
         qed
       qed
     qed
@@ -266,9 +256,9 @@ proof -
   qed
   have g3: "coeff (famG k) (Suc (Suc (2*m))) = 1" using B km by simp
   show "coeff (fam p) (p - 1) = 0"
-    using g1 g2 by (subst e1) (simp add: coeff_fam_Suc coeff_quad_2 k_def[symmetric] C_def[symmetric])
+    using g1 g2 by (subst e1) (simp add: coeff_fam_Suc k_def[symmetric] C_def[symmetric])
   show "coeff (fam p) (p - 2) = 2 * (int (fam_k p) + 1) ^ 3 - (\<Sum>i\<in>{1..fam_k p}. 4 * int i ^ 2)"
-    using D g3 km by (subst e2) (simp add: coeff_fam_Suc coeff_quad_2 k_def[symmetric] C_def[symmetric])
+    using D g3 km by (subst e2) (simp add: coeff_fam_Suc k_def[symmetric] C_def[symmetric])
 qed
 
 subsection \<open>Degree and coefficients\<close>
@@ -287,9 +277,6 @@ lemma lead_coeff_fam:
 lemma coeff_fam_even:
   assumes "odd p" "3 \<le> p" "i < p" shows "2 dvd coeff (fam p) i"
   using fam_top(3)[OF assms(1,2)] assms(3) by blast
-
-lemma coeff_fam_0: "coeff (fam p) 0 = -2"
-  by (rule coeff_fam_zero)
 
 subsection \<open>Irreducibility\<close>
 
@@ -373,7 +360,7 @@ next
     have c2: "\<not> (2::int)^2 dvd coeff (fam p) 0"
     proof -
       have "\<not> (4::int) dvd -2" by presburger
-      then show ?thesis unfolding coeff_fam_0 by simp
+      then show ?thesis unfolding coeff_fam_zero by simp
     qed
     show False
       by (rule Quintic_Example.eisenstein_no_factor[of 2 "fam p" a b, OF _ eq l2 mid c2 dga dgb]) simp
@@ -407,13 +394,17 @@ subsection \<open>Real roots\<close>
 lemma poly_famG: "poly (famG n) x = (\<Prod>i\<in>{1..n}. x^2 - 4 * int i ^ 2)"
   unfolding famG_def poly_prod by (rule prod.cong) (simp_all add: power2_eq_square)
 
-definition gz :: "nat \<Rightarrow> int \<Rightarrow> int" where
-  "gz k x = x * (x^2 + 2 * (int k + 1)^3) * (\<Prod>i\<in>{1..k}. x^2 - 4 * int i ^ 2)"
+text \<open>\<open>brauer_g k x\<close> is the value at the integer \<open>x\<close> of the polynomial $g$ of the construction,
+  $g(x) = x\,(x^2+2(k+1)^3)\prod_{i=1}^{k}(x^2-4i^2)$, so that $f_p(x) = g(x) - 2$. Its sign at the odd
+  integers gives the real roots.\<close>
 
-lemma poly_fam: "poly (fam p) x = gz (fam_k p) x - 2"
-  by (simp add: fam_alt poly_famG gz_def algebra_simps power2_eq_square)
+definition brauer_g :: "nat \<Rightarrow> int \<Rightarrow> int" where
+  "brauer_g k x = x * (x^2 + 2 * (int k + 1)^3) * (\<Prod>i\<in>{1..k}. x^2 - 4 * int i ^ 2)"
 
-lemma gz_odd: "gz k (-x) = - gz k x" by (simp add: gz_def)
+lemma poly_fam: "poly (fam p) x = brauer_g (fam_k p) x - 2"
+  by (simp add: fam_alt poly_famG brauer_g_def algebra_simps power2_eq_square)
+
+lemma brauer_g_odd: "brauer_g k (-x) = - brauer_g k x" by (simp add: brauer_g_def)
 
 lemma sign_odd_prod:
   assumes "m \<le> n"
@@ -450,7 +441,7 @@ proof -
     ultimately have neg: "0 < - g (Suc (m+d))" by simp
     have eq: "(-1::int)^(Suc d) * (\<Prod>i\<in>{1..m+Suc d}. g i)
         = ((-1)^d * (\<Prod>i\<in>{1..m+d}. g i)) * (- g (Suc (m+d)))"
-      by (simp add: prod_Suc_1)
+      by (simp)
     have "0 < ((-1::int)^d * (\<Prod>i\<in>{1..m+d}. g i)) * (- g (Suc (m+d)))"
       by (rule mult_pos_pos[OF Suc.IH neg])
     then show ?case using eq by simp
@@ -458,8 +449,8 @@ proof -
   then show ?thesis using n g_def by simp
 qed
 
-lemma gz_sign:
-  assumes "m \<le> k" shows "3 \<le> (-1::int)^(k - m) * gz k (2 * int m + 1)"
+lemma brauer_g_sign:
+  assumes "m \<le> k" shows "3 \<le> (-1::int)^(k - m) * brauer_g k (2 * int m + 1)"
 proof -
   define x where "x = 2 * int m + 1"
   define u where "u = (-1::int)^(k - m) * (\<Prod>i\<in>{1..k}. x^2 - 4 * int i ^ 2)"
@@ -476,8 +467,8 @@ proof -
     then have h: "x^2 + 2 * (int k + 1)^3 \<le> x * (x^2 + 2 * (int k + 1)^3)" by simp
     show ?thesis by (rule order_trans[OF y3 h])
   qed
-  have "(-1::int)^(k-m) * gz k x = (x * (x^2 + 2 * (int k + 1)^3)) * u"
-    unfolding gz_def u_def by (simp add: algebra_simps)
+  have "(-1::int)^(k-m) * brauer_g k x = (x * (x^2 + 2 * (int k + 1)^3)) * u"
+    unfolding brauer_g_def u_def by (simp add: algebra_simps)
   moreover have "3 \<le> (x * (x^2 + 2 * (int k + 1)^3)) * u"
   proof -
     have "3 * 1 \<le> (x * (x^2 + 2 * (int k + 1)^3)) * u"
@@ -487,24 +478,24 @@ proof -
   ultimately show ?thesis unfolding x_def by simp
 qed
 
-lemma gz_abs3:
-  assumes "m \<le> k" shows "3 \<le> \<bar>gz k (2 * int m + 1)\<bar>"
+lemma brauer_g_abs3:
+  assumes "m \<le> k" shows "3 \<le> \<bar>brauer_g k (2 * int m + 1)\<bar>"
 proof -
-  have "3 \<le> \<bar>(-1::int)^(k - m) * gz k (2 * int m + 1)\<bar>"
-    using gz_sign[OF assms] by (rule order_trans) (rule abs_ge_self)
+  have "3 \<le> \<bar>(-1::int)^(k - m) * brauer_g k (2 * int m + 1)\<bar>"
+    using brauer_g_sign[OF assms] by (rule order_trans) (rule abs_ge_self)
   then show ?thesis by (simp add: abs_mult)
 qed
 
-lemma gz_alt:
-  assumes "m < k" shows "gz k (2 * int m + 1) * gz k (2 * int (Suc m) + 1) < 0"
+lemma brauer_g_alt:
+  assumes "m < k" shows "brauer_g k (2 * int m + 1) * brauer_g k (2 * int (Suc m) + 1) < 0"
 proof -
   define u where "u = (-1::int)^(k - Suc m)"
   have e: "k - m = Suc (k - Suc m)" using assms by arith
-  have s1: "3 \<le> (-u) * gz k (2 * int m + 1)" using gz_sign[of m k] assms e u_def by simp
-  have s2: "3 \<le> u * gz k (2 * int (Suc m) + 1)" using gz_sign[of "Suc m" k] assms u_def by simp
+  have s1: "3 \<le> (-u) * brauer_g k (2 * int m + 1)" using brauer_g_sign[of m k] assms e u_def by simp
+  have s2: "3 \<le> u * brauer_g k (2 * int (Suc m) + 1)" using brauer_g_sign[of "Suc m" k] assms u_def by simp
   have uu: "u * u = 1" unfolding u_def by (simp flip: power_mult_distrib)
-  define a where "a = gz k (2 * int m + 1)"
-  define b where "b = gz k (2 * int (Suc m) + 1)"
+  define a where "a = brauer_g k (2 * int m + 1)"
+  define b where "b = brauer_g k (2 * int (Suc m) + 1)"
   have "3 * 3 \<le> ((-u) * a) * (u * b)"
     by (rule mult_mono) (use s1 s2 in \<open>simp add: a_def b_def; linarith\<close>)+
   then have h9: "9 \<le> ((-u) * a) * (u * b)" by simp
@@ -536,9 +527,9 @@ proof -
   qed
 qed
 
-lemma gz_consec:
+lemma brauer_g_consec:
   assumes "j \<le> 2 * k" and T: "t = 2 * int j - (2 * int k + 1)"
-  shows "gz k t * gz k (t + 2) < 0 \<and> 3 \<le> \<bar>gz k t\<bar> \<and> 3 \<le> \<bar>gz k (t + 2)\<bar>"
+  shows "brauer_g k t * brauer_g k (t + 2) < 0 \<and> 3 \<le> \<bar>brauer_g k t\<bar> \<and> 3 \<le> \<bar>brauer_g k (t + 2)\<bar>"
 proof -
   consider "k < j" | "j = k" | "j < k" by linarith
   then show ?thesis
@@ -549,19 +540,19 @@ proof -
     have ij: "int j = int k + 1 + int m" using jm by simp
     have t1: "t = 2 * int m + 1" using ij T by linarith
     have t2: "t + 2 = 2 * int (Suc m) + 1" using ij T by simp
-    have e1: "gz k t = gz k (2 * int m + 1)" by (simp only: t1)
-    have e2: "gz k (t + 2) = gz k (2 * int (Suc m) + 1)" by (simp only: t2)
-    show ?thesis unfolding e1 e2 using gz_alt[OF mk] gz_abs3[of m k] gz_abs3[of "Suc m" k] mk by simp
+    have e1: "brauer_g k t = brauer_g k (2 * int m + 1)" by (simp only: t1)
+    have e2: "brauer_g k (t + 2) = brauer_g k (2 * int (Suc m) + 1)" by (simp only: t2)
+    show ?thesis unfolding e1 e2 using brauer_g_alt[OF mk] brauer_g_abs3[of m k] brauer_g_abs3[of "Suc m" k] mk by simp
   next
     case 2
     have t1: "t = - 1" using 2 T by simp
     have t2: "t + 2 = 1" using t1 by simp
-    have h3: "3 \<le> \<bar>gz k 1\<bar>" using gz_abs3[of 0 k] by simp
-    have od: "gz k (-1) = - gz k 1" using gz_odd[of k 1] by simp
-    have e1: "gz k t = - gz k 1" using od by (simp only: t1)
-    have e2: "gz k (t + 2) = gz k 1" by (simp only: t2)
-    have "3 * 3 \<le> \<bar>gz k 1\<bar> * \<bar>gz k 1\<bar>" by (rule mult_mono) (use h3 in linarith)+
-    then have "9 \<le> gz k 1 * gz k 1" using abs_mult_self_eq[of "gz k 1"] by simp
+    have h3: "3 \<le> \<bar>brauer_g k 1\<bar>" using brauer_g_abs3[of 0 k] by simp
+    have od: "brauer_g k (-1) = - brauer_g k 1" using brauer_g_odd[of k 1] by simp
+    have e1: "brauer_g k t = - brauer_g k 1" using od by (simp only: t1)
+    have e2: "brauer_g k (t + 2) = brauer_g k 1" by (simp only: t2)
+    have "3 * 3 \<le> \<bar>brauer_g k 1\<bar> * \<bar>brauer_g k 1\<bar>" by (rule mult_mono) (use h3 in linarith)+
+    then have "9 \<le> brauer_g k 1 * brauer_g k 1" using abs_mult_self_eq[of "brauer_g k 1"] by simp
     then show ?thesis unfolding e1 e2 using h3 by simp
   next
     case 3
@@ -571,11 +562,11 @@ proof -
     have ik: "int k = int j + 1 + int m" using km by simp
     have t1: "t = - (2 * int (Suc m) + 1)" using ik T by simp
     have t2: "t + 2 = - (2 * int m + 1)" using ik T by simp
-    have e1: "gz k t = - gz k (2 * int (Suc m) + 1)" using gz_odd[of k "2 * int (Suc m) + 1"]
+    have e1: "brauer_g k t = - brauer_g k (2 * int (Suc m) + 1)" using brauer_g_odd[of k "2 * int (Suc m) + 1"]
       by (simp only: t1)
-    have e2: "gz k (t + 2) = - gz k (2 * int m + 1)" using gz_odd[of k "2 * int m + 1"]
+    have e2: "brauer_g k (t + 2) = - brauer_g k (2 * int m + 1)" using brauer_g_odd[of k "2 * int m + 1"]
       by (simp only: t2)
-    show ?thesis unfolding e1 e2 using gz_alt[OF mk] gz_abs3[of m k] gz_abs3[of "Suc m" k] mk2
+    show ?thesis unfolding e1 e2 using brauer_g_alt[OF mk] brauer_g_abs3[of m k] brauer_g_abs3[of "Suc m" k] mk2
       by (simp add: mult.commute)
   qed
 qed
@@ -585,18 +576,15 @@ lemma fam_consec_poly:
   shows "poly (fam p) (2 * int j - (2 * int (fam_k p) + 1))
        * poly (fam p) (2 * int j - (2 * int (fam_k p) + 1) + 2) < 0"
 proof -
-  have c: "gz (fam_k p) (2 * int j - (2 * int (fam_k p) + 1)) * gz (fam_k p) (2 * int j - (2 * int (fam_k p) + 1) + 2) < 0
-    \<and> 3 \<le> \<bar>gz (fam_k p) (2 * int j - (2 * int (fam_k p) + 1))\<bar>
-    \<and> 3 \<le> \<bar>gz (fam_k p) (2 * int j - (2 * int (fam_k p) + 1) + 2)\<bar>"
-    by (rule gz_consec[OF assms refl])
+  have c: "brauer_g (fam_k p) (2 * int j - (2 * int (fam_k p) + 1)) * brauer_g (fam_k p) (2 * int j - (2 * int (fam_k p) + 1) + 2) < 0
+    \<and> 3 \<le> \<bar>brauer_g (fam_k p) (2 * int j - (2 * int (fam_k p) + 1))\<bar>
+    \<and> 3 \<le> \<bar>brauer_g (fam_k p) (2 * int j - (2 * int (fam_k p) + 1) + 2)\<bar>"
+    by (rule brauer_g_consec[OF assms refl])
   show ?thesis unfolding poly_fam by (rule ineq_prod) (use c in blast)+
 qed
 
 lemma poly_map_of_int: "poly (map_poly of_int q :: 'a::comm_ring_1 poly) (of_int x) = of_int (poly q x)"
   by (induction q rule: pCons_induct) (simp_all add: map_poly_pCons)
-
-lemma famR_eval: "poly (famR p) (of_int x) = of_int (poly (fam p) x)"
-  unfolding famR_def by (rule poly_map_of_int)
 
 lemma coeff_famR: "coeff (famR p) i = of_int (coeff (fam p) i)"
   by (simp add: famR_def coeff_map_poly)
@@ -609,23 +597,6 @@ proof
   assume "famR p = 0"
   then have "coeff (famR p) p = 0" by simp
   then show False using fam_top(2)[OF assms] by (simp add: coeff_famR)
-qed
-
-lemma root_between:
-  fixes P :: "real poly" and a b :: real
-  assumes "a < b" "poly P a * poly P b < 0"
-  shows "\<exists>x. a < x \<and> x < b \<and> poly P x = 0"
-proof -
-  have "(0 < poly P a \<and> poly P b < 0) \<or> (poly P a < 0 \<and> 0 < poly P b)"
-    using assms(2) by (simp add: mult_less_0_iff)
-  then show ?thesis
-  proof
-    assume "0 < poly P a \<and> poly P b < 0"
-    then show ?thesis using poly_IVT_neg[OF assms(1)] by blast
-  next
-    assume "poly P a < 0 \<and> 0 < poly P b"
-    then show ?thesis using poly_IVT_pos[OF assms(1)] by blast
-  qed
 qed
 
 lemma famR_real_roots_ge:
@@ -657,8 +628,8 @@ proof -
         by simp
       have t2: "(of_int (tt j) + 2 :: real) = of_int (tt j + 2)" by simp
       have hr: "poly (famR p) (of_int (tt j)) * poly (famR p) (of_int (tt j) + 2) < 0"
-        unfolding t2 famR_eval by (rule hh)
-      from root_between[OF _ hr] obtain x where "of_int (tt j) < x" "x < of_int (tt j) + 2"
+        unfolding t2 famR_def poly_map_of_int by (rule hh)
+      from poly_IVT[OF _ hr] obtain x where "of_int (tt j) < x" "x < of_int (tt j) + 2"
         "poly (famR p) x = 0" by auto
       then show ?thesis by blast
     qed blast
@@ -733,9 +704,9 @@ next
   proof (intro allI impI)
     fix j assume j: "Suc n < j"
     then obtain j' where jj: "j = Suc j'" by (cases j) auto
-    show "coeff ([:- a, 1:] * q) j = 0" using j jj I1 by (simp add: coeff_lin_Suc)
+    show "coeff ([:- a, 1:] * q) j = 0" using j jj I1 by (simp)
   qed
-  have c2: "coeff ([:- a, 1:] * q) (Suc n) = 1" using I1 I2 by (simp add: coeff_lin_Suc)
+  have c2: "coeff ([:- a, 1:] * q) (Suc n) = 1" using I1 I2 by (simp)
   have c3: "\<forall>m. Suc n = Suc m \<longrightarrow> coeff ([:- a, 1:] * q) m = - (a + s)"
   proof (intro allI impI)
     fix m assume "Suc n = Suc m"
@@ -744,10 +715,10 @@ next
     proof (cases n)
       case 0
       then have "s = 0" using insert unfolding s_def n_def by simp
-      then show ?thesis using mn 0 I2 by (simp add: coeff_lin_0)
+      then show ?thesis using mn 0 I2 by (simp)
     next
       case (Suc j)
-      then show ?thesis using mn I3[of j] I2 by (simp add: coeff_lin_Suc)
+      then show ?thesis using mn I3[of j] I2 by (simp)
     qed
   qed
   have c4: "\<forall>m. Suc n = Suc (Suc m) \<longrightarrow> 2 * coeff ([:- a, 1:] * q) m = (a + s)^2 - (a^2 + s2)"
@@ -759,12 +730,12 @@ next
       case 0
       have "coeff q 0 = - s" using I3[of 0] mn 0 by simp
       moreover have "s^2 = s2" using I5 mn 0 by simp
-      ultimately show ?thesis using 0 by (simp add: coeff_lin_0 algebra_simps power2_eq_square)
+      ultimately show ?thesis using 0 by (simp add: algebra_simps power2_eq_square)
     next
       case (Suc j)
       have "2 * coeff q j = s^2 - s2" using I4[of j] mn Suc by simp
       moreover have "coeff q (Suc j) = - s" using I3[of "Suc j"] mn Suc by simp
-      ultimately show ?thesis using Suc by (simp add: coeff_lin_Suc algebra_simps power2_eq_square)
+      ultimately show ?thesis using Suc by (simp add: algebra_simps power2_eq_square)
     qed
   qed
   have c5: "Suc n \<le> 1 \<longrightarrow> (a + s)^2 = a^2 + s2"
@@ -804,7 +775,7 @@ proof -
     by (rule irreducible_over_Rats_rsquarefree[OF famC_poly_over_Rats irreducible_over_Rats_famC[OF assms]])
   show "rsquarefree (famC p)" by (rule rsf)
   show "card {z. poly (famC p) z = 0} = p"
-    using card_roots_eq_degree[OF famC_degree(3)[OF assms] rsf] famC_degree(1)[OF assms] by simp
+    using card_roots_eq_degree_alg_closed[OF famC_degree(3)[OF assms] rsf] famC_degree(1)[OF assms] by simp
   show "finite {z. poly (famC p) z = 0}" using famC_degree(3)[OF assms] poly_roots_finite by blast
 qed
 
@@ -847,7 +818,8 @@ proof (rule ccontr)
     by (rule complex_poly_decompose_rsquarefree[OF famC_roots(1)[OF assms]])
   have prodP: "famC p = (\<Prod>z\<in>Z. [:- z, 1:])"
     using decomp famC_degree(2)[OF assms] unfolding Z_def by simp
-  obtain m where pm: "p = Suc (Suc m)" using ex_Suc2[of p] assms(2) by auto
+  have "p = Suc (Suc (p - 2))" using assms(2) by simp
+  then obtain m where pm: "p = Suc (Suc m)" by blast
   have i1: "p - 1 = Suc m" and i2: "p - 2 = m" using pm by simp_all
   define cc where "cc = 2 * (int (fam_k p) + 1) ^ 3 - (\<Sum>i\<in>{1..fam_k p}. 4 * int i ^ 2)"
   have a1: "coeff (famC p) (Suc m) = 0"
@@ -876,12 +848,12 @@ proof (rule ccontr)
   proof -
     from that have "z \<in> of_real ` R" by (simp only: eqZ)
     then obtain r where r: "z = of_real r" by auto
-    have h: "z^2 = of_real (r^2)" using r by (simp add: of_real_power)
+    have h: "z^2 = of_real (r^2)" using r by simp
     have "Re (z^2) = r^2" unfolding h by (rule Re_complex_of_real)
     then show "0 \<le> Re (z^2)" by simp
   qed
   have "0 \<le> (\<Sum>z\<in>Z. Re (z^2))" by (rule sum_nonneg) (use nn in blast)
-  then have re2: "0 \<le> Re (\<Sum>z\<in>Z. z^2)" by (simp add: Re_sum)
+  then have re2: "0 \<le> Re (\<Sum>z\<in>Z. z^2)" by simp
   have "0 < real_of_int cc" using ccpos by simp
   with re1 re2 show False by linarith
 qed
@@ -949,5 +921,7 @@ proof -
         [OF famC_poly_over_Rats irreducible_over_Rats_famC[OF odd assms(2)]
             famC_degree(1)[OF odd assms(2)] assms(1) assms(2) famC_two_nonreal_roots[OF assms]])
 qed
+
+end
 
 end

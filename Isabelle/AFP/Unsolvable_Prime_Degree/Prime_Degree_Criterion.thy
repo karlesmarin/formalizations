@@ -13,6 +13,7 @@ begin
 text \<open>We prove the classical criterion: an irreducible polynomial over \<open>\<rat>\<close> of prime degree
   \<open>p \<ge> 5\<close> with exactly two non-real roots has a non-solvable Galois group, hence is not solvable by
   radicals. The example quintic of @{session Unsolvable_Quintic} is an instance with \<open>p = 5\<close>.
+  The criterion and this argument are classical, see Proposition 4.16 of Milne's notes \<^cite>\<open>"Milne-FT"\<close>.
   Complex conjugation transposes the two non-real roots and irreducibility makes the Galois action
   transitive. The group-theoretic step, valid for every prime \<open>p \<ge> 5\<close>, is the following lemma
   of @{session "HOL-New_Algebra"}:
@@ -68,22 +69,6 @@ proof (unfold rsquarefree_roots, intro allI notI)
   ultimately show False using rsf unfolding rsquarefree_roots by blast
 qed
 
-lemma card_roots_eq_degree:
-  fixes P :: "complex poly"
-  assumes "P \<noteq> 0" and "rsquarefree P"
-  shows "card {z. poly P z = 0} = degree P"
-proof -
-  have decomp: "smult (lead_coeff P) (\<Prod>z | poly P z = 0. [:- z, 1:]) = P"
-    using assms(2) by (rule complex_poly_decompose_rsquarefree)
-  have lead: "lead_coeff P \<noteq> 0" using assms(1) by simp
-  have "degree P = degree (\<Prod>z | poly P z = 0. [:- z, 1:])"
-    by (metis decomp degree_smult_eq lead)
-  also have "\<dots> = (\<Sum>z | poly P z = 0. degree [:- z, 1:])"
-    by (simp add: degree_prod_eq_sum_degree)
-  also have "\<dots> = card {z. poly P z = 0}" by simp
-  finally show ?thesis by simp
-qed
-
 text \<open>For a polynomial with real coefficients, two non-real roots form one conjugate pair.\<close>
 lemma two_nonreal_roots_conj_pair:
   fixes P :: "complex poly"
@@ -120,7 +105,7 @@ proof -
     using complex_subfield_Rats by (simp add: complex_subfield_iff_subfield)
   have rsf: "rsquarefree P" by (rule irreducible_over_Rats_rsquarefree[OF P irr])
   have finX: "finite X" unfolding X_def using P0 poly_roots_finite by blast
-  have cardX: "card X = p" unfolding X_def using card_roots_eq_degree[OF P0 rsf] deg by simp
+  have cardX: "card X = p" unfolding X_def using card_roots_eq_degree_alg_closed[OF P0 rsf] deg by simp
   have FK: "(\<rat> :: complex set) \<subseteq> K" unfolding K_def using subset_generate_field by blast
   have XK: "X \<subseteq> K" unfolding K_def using subset_generate_field by blast
   have sfK: "Subfield K" unfolding K_def by (rule subfield_generate_field)
@@ -152,7 +137,7 @@ proof -
       using GA.hom_closed by auto
     moreover have "finite (transformations.Sym X)"
       by (metis GA.mem_UnitsD finX finite_PiE finite_subset subsetI)
-    ultimately show ?thesis by (metis inj_on_finite finite_subset)
+    ultimately show ?thesis by (metis inj_on_finite)
   qed
   have trans: "\<exists>s\<in>X. GA.orbit s = X"
   proof -
