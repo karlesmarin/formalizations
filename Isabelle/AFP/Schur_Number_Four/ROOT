@@ -7,3 +7,4 @@ session Schur_Number_Four = HOL +
     Schur_Number_Four
   document_files
     "root.tex"
+    "root.bib"

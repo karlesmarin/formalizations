@@ -14,7 +14,7 @@ text \<open>A goal \<open>\<lbrakk>C\<^sub>1; \<dots>; C\<^sub>n\<rbrakk> \<Long
   that Isabelle generates from the goal; if it is missing, that DIMACS file is written and the method fails.
 
   Only RUP steps are accepted.  Each step is turned into a resolution chain and replayed by the kernel with the
-  clause representation of \<open>HOL/Tools/sat.ML\<close> (Weber and Amjad), forwards: a first pass over integers computes
+  clause representation of \<open>HOL/Tools/sat.ML\<close> \<^cite>\<open>"WeberAmjad2009"\<close>, forwards: a first pass over integers computes
   which derived clauses are needed and the step that uses each one last, and the replay drops every clause theorem
   right after its last use.  Nothing outside the kernel is trusted: the SAT solver, the proof file and its parser
   can only make the method fail.

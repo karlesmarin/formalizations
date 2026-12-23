@@ -10,7 +10,7 @@ begin
 
 text \<open>A colouring \<open>f\<close> of \<open>{1..n}\<close> with \<open>k\<close> colours is Schur-free if no \<open>a + b = c\<close> in that range has
   \<open>f a = f b = f c\<close>.  Baumert found by computer that the largest \<open>n\<close> with a Schur-free 4-colouring is 44
-  (S. W. Golomb and L. D. Baumert, Backtrack Programming, J. ACM 12 (1965), 516--524).
+  \<^cite>\<open>"GolombBaumert1965"\<close>.
 
   Upper bound: colour swaps, proved in HOL, take any Schur-free 4-colouring of \<open>{1..45}\<close> to one whose colours
   appear for the first time in the order 0, 1, 2, 3: \<open>f 1 = 0\<close>, \<open>f 2 = 1\<close> and \<open>f k = 2\<close> for the first \<open>k\<close>
@@ -35,20 +35,23 @@ ML \<open>LRAT_Solver.dir := Resources.master_directory \<^theory>\<close>
 
 subsection \<open>Colour symmetry and the upper bound\<close>
 
-definition sw :: "nat \<Rightarrow> nat \<Rightarrow> nat \<Rightarrow> nat" where
-  "sw x y c = (if c = x then y else if c = y then x else c)"
+text \<open>\<open>swap_colours x y\<close> exchanges the colours \<open>x\<close> and \<open>y\<close> and fixes the others; composing a
+  colouring with it keeps it Schur-free.\<close>
 
-lemma sw_eq_iff: "sw x y a = sw x y b \<longleftrightarrow> a = b"
-  unfolding sw_def by auto
+definition swap_colours :: "nat \<Rightarrow> nat \<Rightarrow> nat \<Rightarrow> nat" where
+  "swap_colours x y c = (if c = x then y else if c = y then x else c)"
 
-lemma sw_less: "c < k \<Longrightarrow> x < k \<Longrightarrow> y < k \<Longrightarrow> sw x y c < k"
-  unfolding sw_def by auto
+lemma swap_colours_eq_iff: "swap_colours x y a = swap_colours x y b \<longleftrightarrow> a = b"
+  unfolding swap_colours_def by auto
+
+lemma swap_colours_less: "c < k \<Longrightarrow> x < k \<Longrightarrow> y < k \<Longrightarrow> swap_colours x y c < k"
+  unfolding swap_colours_def by auto
 
 lemma schur_free_sw:
   assumes sf: "schur_free k n f" and x: "x < k" and y: "y < k"
-  shows "schur_free k n (sw x y \<circ> f)"
-  unfolding schur_free_def comp_def sw_eq_iff
-  using schur_free_range[OF sf] schur_free_trip[OF sf] sw_less[OF _ x y] by blast
+  shows "schur_free k n (swap_colours x y \<circ> f)"
+  unfolding schur_free_def comp_def swap_colours_eq_iff
+  using schur_free_range[OF sf] schur_free_trip[OF sf] swap_colours_less[OF _ x y] by blast
 
 lemma recolour:
   assumes sh: "schur_free 4 45 h" and h1: "h 1 = 0" and h2: "h 2 = 1"
@@ -57,11 +60,11 @@ lemma recolour:
   shows "\<exists>g. schur_free 4 45 g \<and> g 1 = 0 \<and> g 2 = 1 \<and> g k = 2 \<and> (\<forall>i. 3 \<le> i \<longrightarrow> i < k \<longrightarrow> g i = 0 \<or> g i = 1)"
 proof -
   have x: "h k < 4" using schur_free_range[OF sh] k by simp
-  define g where "g = sw 2 (h k) \<circ> h"
+  define g where "g = swap_colours 2 (h k) \<circ> h"
   have "schur_free 4 45 g" unfolding g_def by (rule schur_free_sw[OF sh _ x]) simp
-  moreover have "g 1 = 0" "g 2 = 1" "g k = 2" unfolding g_def comp_def sw_def using h1 h2 hk by auto
+  moreover have "g 1 = 0" "g 2 = 1" "g k = 2" unfolding g_def comp_def swap_colours_def using h1 h2 hk by auto
   moreover have "\<forall>i. 3 \<le> i \<longrightarrow> i < k \<longrightarrow> g i = 0 \<or> g i = 1"
-    unfolding g_def comp_def sw_def using low hk by fastforce
+    unfolding g_def comp_def swap_colours_def using low hk by fastforce
   ultimately show ?thesis by blast
 qed
 
@@ -174,16 +177,16 @@ proof
   assume "\<exists>f. schur_free 4 45 f"
   then obtain f where sf: "schur_free 4 45 f" ..
   have f1: "f 1 < 4" by (rule schur_free_range[OF sf]) simp_all
-  define g where "g = sw 0 (f 1) \<circ> f"
+  define g where "g = swap_colours 0 (f 1) \<circ> f"
   have sg: "schur_free 4 45 g" unfolding g_def by (rule schur_free_sw[OF sf _ f1]) simp
-  have g1: "g 1 = 0" unfolding g_def comp_def sw_def by simp
+  have g1: "g 1 = 0" unfolding g_def comp_def swap_colours_def by simp
   have "\<not> (g 1 = g 1 \<and> g 1 = g (1 + 1))" by (rule schur_free_trip[OF sg]) simp_all
   then have g2: "g 2 \<noteq> 0" using g1 by (simp add: numeral_2_eq_2)
   have g2r: "g 2 < 4" by (rule schur_free_range[OF sg]) simp_all
-  define h where "h = sw 1 (g 2) \<circ> g"
+  define h where "h = swap_colours 1 (g 2) \<circ> g"
   have sh: "schur_free 4 45 h" unfolding h_def by (rule schur_free_sw[OF sg _ g2r]) simp
-  have h1: "h 1 = 0" unfolding h_def comp_def sw_def using g1 g2 by simp
-  have h2: "h 2 = 1" unfolding h_def comp_def sw_def by simp
+  have h1: "h 1 = 0" unfolding h_def comp_def swap_colours_def using g1 g2 by simp
+  have h2: "h 2 = 1" unfolding h_def comp_def swap_colours_def by simp
   show False
   proof (cases "h 3 = 0 \<or> h 3 = 1")
     case False
@@ -233,8 +236,11 @@ qed
 
 subsection \<open>Lower bound: a witness\<close>
 
-definition w44 :: "nat \<Rightarrow> nat" where
-  "w44 i = [0, 0, 2, 0, 3, 2, 3, 1, 2, 0, 1, 1, 1, 3, 0, 3, 1, 2, 2, 0, 3, 2, 3, 3, 0, 3, 0, 2, 2, 1, 1, 2, 0, 1, 0,
+text \<open>\<open>witness_colouring_44\<close> is an explicit Schur-free 4-colouring of \<open>{1..44}\<close>, given as the list of
+  its values; it proves the lower bound.\<close>
+
+definition witness_colouring_44 :: "nat \<Rightarrow> nat" where
+  "witness_colouring_44 i = [0, 0, 2, 0, 3, 2, 3, 1, 2, 0, 1, 1, 1, 3, 0, 3, 1, 2, 2, 0, 3, 2, 3, 3, 0, 3, 0, 2, 2, 1, 1, 2, 0, 1, 0,
             1, 0, 2, 1, 3, 2, 3, 0, 2, 0] ! i"
 
 lemma schur_free_lists:
@@ -264,8 +270,8 @@ next
   qed
 qed
 
-theorem schur4_lower: "schur_free 4 44 w44"
-  unfolding schur_free_lists w44_def by code_simp
+theorem schur4_lower: "schur_free 4 44 witness_colouring_44"
+  unfolding schur_free_lists witness_colouring_44_def by code_simp
 
 theorem schur_number_4: "(\<exists>f. schur_free 4 44 f) \<and> \<not> (\<exists>f. schur_free 4 45 f)"
   using schur4_lower schur4_upper by blast

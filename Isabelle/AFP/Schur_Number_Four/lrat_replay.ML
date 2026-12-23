@@ -63,9 +63,9 @@ fun plan n (tab : int list Inttab.table) empty =
     val last = fold (fn s => fold (fn m => Inttab.update (m, s)) (the (Inttab.lookup tab s))) steps Inttab.empty
   in (steps, last) end;
 
-fun replay ctxt atom_table orig n proof = replay_raw ctxt atom_table (CNF.clause2raw_thm ctxt o orig) n proof
+fun replay ctxt atom_table orig n proof = replay_raw atom_table (CNF.clause2raw_thm ctxt o orig) n proof
 (* raw0 i: the RAW theorem of original clause i («[¬l1, …, ¬lk] ⊢ False») *)
-and replay_raw ctxt atom_table raw0 n (tab, empty) =
+and replay_raw atom_table raw0 n (tab, empty) =
   let
     fun index_of_literal chyp =
       (case (HOLogic.dest_Trueprop o Thm.term_of) chyp of
@@ -78,7 +78,7 @@ and replay_raw ctxt atom_table raw0 n (tab, empty) =
         val hyps = sort (lit_ord o apply2 fst)
           (map_filter (fn ch => Option.map (rpair ch) (index_of_literal ch)) (Thm.chyps_of raw))
       in (raw, hyps) end
-    val (steps, last) = plan n tab empty
+    val (steps, _) = plan n tab empty
     val live = Unsynchronized.ref (Inttab.empty : (thm * (int * cterm) list) Inttab.table)
     fun get m =
       (case Inttab.lookup (!live) m of
@@ -86,21 +86,6 @@ and replay_raw ctxt atom_table raw0 n (tab, empty) =
       | NONE =>
           if m < n then let val c = raw_of m in live := Inttab.update (m, c) (!live); c end
           else raise THM ("LRAT_Replay: clause " ^ string_of_int m ^ " used after release", 0, []))
-    fun step s =
-      let
-        val chain = the (Inttab.lookup tab s)
-        val c = (case map get chain of c0 :: cs => fold (fn c' => fn acc => resolve acc c') cs c0
-                   | [] => raise THM ("LRAT_Replay: empty chain", 0, []))
-        (* With proof terms on, Thm.implies_intr walks the WHOLE proof term of the clause
-           (Proofterm.gen_implies_intr_proof / abshyp), which contains the whole derivation history:
-           quadratic or worse.  Boxing each derived clause (Thm.close_derivation makes a PThm node
-           applied to its hyps) stops that walk at the box: every later step only sees a pointer. *)
-        val c = if Proofterm.any_proofs_enabled () then apfst (Thm.close_derivation \<^here>) c else c
-        val _ = live := Inttab.update (s, c) (!live)
-        val _ = peak_live := Int.max (!peak_live, Inttab.size (!live))
-        val _ = List.app (fn m => if Inttab.lookup last m = SOME s then live := Inttab.delete_safe m (!live) else ())
-          (distinct (op =) chain)
-      in () end
     val _ = (counter := 0; peak_live := 0)
     (* Parallel replay: steps grouped by level (1 + the highest level of the derived clauses they use);
        the steps of one level are independent and are resolved with Par_List.map (theorems are immutable values,
@@ -165,6 +150,8 @@ and replay_raw ctxt atom_table raw0 n (tab, empty) =
             val ch = Array.sub (chains, p)
             val c = (case map get_d ch of c0 :: cs => fold (fn c' => fn acc => resolve acc c') cs c0
                        | [] => raise THM ("LRAT_Replay: empty chain", 0, []))
+            (* With proof terms on, Thm.implies_intr walks the whole proof term of the clause, which contains the
+               whole derivation history.  Boxing each derived clause (Thm.close_derivation) stops that walk. *)
             val c = if Proofterm.any_proofs_enabled () then apfst (Thm.close_derivation \<^here>) c else c
           in
             put (n + p) c;
