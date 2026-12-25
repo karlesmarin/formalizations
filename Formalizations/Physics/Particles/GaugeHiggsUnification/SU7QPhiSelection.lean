@@ -11,6 +11,7 @@ public import Mathlib.Algebra.Order.Ring.Abs
 public import Mathlib.Data.Finset.Lattice.Fold
 public import Mathlib.Data.Fintype.Basic
 public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
 
 /-!
 # The selection rule for the charge of the breaking scalar is a half-line
@@ -88,5 +89,32 @@ theorem isGreatest_failSet {ι : Type*} [Fintype ι] [Nonempty ι] (A : ι → �
     rw [hqn]
     exact (div_le_self (abs_nonneg _) (by exact_mod_cast hn1)).trans
       (Finset.le_sup' (fun j => |A j|) (Finset.mem_univ j))
+
+/-- A vanishing charge is never protected: the hypothesis `A ≠ 0` cannot be dropped. -/
+theorem fails_zero (q : ℚ) : Fails 0 q := ⟨0, by simp⟩
+
+/-- Half-integer charges `a = m / 2`, `l = L / 2`, `A = 3 a + l`: at `q = 3/2` protection fails iff
+`3 ∣ 2 l`, whatever `m` is. -/
+theorem fails_three_halves_iff (m L : ℤ) :
+    Fails (3 * ((m : ℚ) / 2) + (L : ℚ) / 2) (3 / 2) ↔ 3 ∣ L := by
+  have h : (3 * ((m : ℚ) / 2) + (L : ℚ) / 2) / (3 / 2) = ((3 * m + L : ℤ) : ℚ) / 3 := by
+    push_cast; ring
+  unfold Fails
+  rw [h]
+  constructor
+  · rintro ⟨k, hk⟩
+    rw [div_eq_iff (by norm_num : (3 : ℚ) ≠ 0)] at hk
+    have : 3 * m + L = k * 3 := by exact_mod_cast hk
+    omega
+  · rintro ⟨c, hc⟩
+    refine ⟨m + c, ?_⟩
+    rw [hc]
+    push_cast
+    ring
+
+/-- `q = 3/2` protects every generation iff no `2 l_j` is divisible by `3`. -/
+theorem protects_three_halves_iff {ι : Type*} (m L : ι → ℤ) :
+    (∀ j, ¬ Fails (3 * ((m j : ℚ) / 2) + (L j : ℚ) / 2) (3 / 2)) ↔ ∀ j, ¬ 3 ∣ L j :=
+  forall_congr' fun j => not_congr (fails_three_halves_iff (m j) (L j))
 
 end GaugeHiggsUnification.SU7QPhi
