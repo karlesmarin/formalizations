@@ -67,6 +67,7 @@ public import Formalizations.Combinatorics.SimpleGraph.MatchingPolynomial.Forest
 public import Formalizations.Combinatorics.SimpleGraph.MatchingPolynomial.GodsilGutman
 public import Formalizations.Combinatorics.SimpleGraph.MatchingPolynomial.HeilmannLieb
 public import Formalizations.Combinatorics.SimpleGraph.MatchingPolynomial.HeilmannLiebBound
+public import Formalizations.Combinatorics.SimpleGraph.MatchingPolynomial.LogConcave
 public import Formalizations.Combinatorics.SimpleGraph.MatchingPolynomial.MatchingSum
 public import Formalizations.Combinatorics.SimpleGraph.MatchingPolynomial.PathTree
 public import Formalizations.Combinatorics.SimpleGraph.MatchingPolynomial.RamanujanBound
@@ -547,8 +548,11 @@ public import Formalizations.NumberTheory.NumericalSemigroup.HalfSystems
 public import Formalizations.NumberTheory.NumericalSemigroup.FamilyMoments
 public import Formalizations.NumberTheory.OrderOfTwo
 public import Formalizations.NumberTheory.PrescribedMoments.Biquanimous
+public import Formalizations.NumberTheory.PrescribedMoments.ColumnThree
 public import Formalizations.NumberTheory.PrescribedMoments.CubicModels
 public import Formalizations.NumberTheory.PrescribedMoments.DegreeCount
+public import Formalizations.NumberTheory.PrescribedMoments.ModularDimension
+public import Formalizations.NumberTheory.PrescribedMoments.NewtonWaring
 public import Formalizations.NumberTheory.SymplecticCharacterOrders.Arithmetic
 public import Formalizations.NumberTheory.SymplecticCharacterOrders.LinearCoefficient
 public import Formalizations.NumberTheory.SymplecticCharacterOrders.Multipliers
