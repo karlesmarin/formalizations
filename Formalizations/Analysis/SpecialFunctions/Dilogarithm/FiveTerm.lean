@@ -248,4 +248,20 @@ theorem rogersL_fiveterm {x y : ℝ} (hx : x ∈ Ioo (0 : ℝ) 1) (hy : y ∈ Io
   simp only [hG] at hGx
   linarith [hGx]
 
+/-- `L(1/2) = π²/12`. -/
+theorem rogersL_one_half : rogersL (1 / 2) = π ^ 2 / 12 := by
+  rw [rogersL, Li₂_one_half, show (1 : ℝ) - 1 / 2 = 1 / 2 by norm_num,
+    show Real.log (1 / 2) = -Real.log 2 by rw [one_div, Real.log_inv]]
+  ring
+
+/-- **`L(1/4) + 2 L(1/3) = π²/6`**: the five-term relation at `x = y = 1/2`. -/
+theorem rogersL_one_fourth_add_two_mul_rogersL_one_third :
+    rogersL (1 / 4) + 2 * rogersL (1 / 3) = π ^ 2 / 6 := by
+  have h := rogersL_fiveterm (x := 1 / 2) (y := 1 / 2) ⟨by norm_num, by norm_num⟩
+    ⟨by norm_num, by norm_num⟩
+  rw [show (1 / 2 : ℝ) * (1 / 2) = 1 / 4 by norm_num,
+    show (1 / 2 : ℝ) * (1 - 1 / 2) / (1 - 1 / 4) = 1 / 3 by norm_num,
+    rogersL_one_half] at h
+  linarith
+
 end Dilog
