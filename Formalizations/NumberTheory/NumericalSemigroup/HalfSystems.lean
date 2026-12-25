@@ -279,6 +279,48 @@ theorem moments_of_halfSystem (T : Finset K) (hT : (0 : K) ∉ T)
   rw [sum_congr rfl fun y hy => by rw [hw y hy, one_mul]]
   exact sum_QR_pow h2 hk hk2
 
+/-- Proposition `prop:semisistema` for an arbitrary `T`, which may contain `0`: the moments of
+positive degree do not see `0`, so the trichotomy holds for `T \ {0}`. -/
+theorem trichotomy_erase_zero (T : Finset K)
+    (hmom : ∀ k, 1 ≤ k → 2 * k < Fintype.card K - 1 → ∑ t ∈ T, t ^ (2 * k) = 0) :
+    T.erase 0 = ∅ ∨ T.erase 0 = univ.erase 0 ∨ ∀ a : K, a ≠ 0 → (a ∈ T ↔ -a ∉ T) := by
+  rcases trichotomy h2 (T.erase 0) (notMem_erase 0 T) (fun k hk hk2 =>
+    (sum_erase T (f := fun t : K => t ^ (2 * k)) (zero_pow (by omega))).trans
+      (hmom k hk hk2)) with h | h | h
+  · exact Or.inl h
+  · exact Or.inr (Or.inl h)
+  · refine Or.inr (Or.inr fun a ha => ?_)
+    have := h a ha
+    simpa [mem_erase, ha, neg_ne_zero.2 ha] using this
+
+omit h2 in
+/-- The size of a half-system is forced: `2 |T| = q - 1`. -/
+theorem two_mul_card_of_halfSystem (T : Finset K) (hT : (0 : K) ∉ T)
+    (hhalf : ∀ a : K, a ≠ 0 → (a ∈ T ↔ -a ∉ T)) : 2 * T.card = Fintype.card K - 1 := by
+  have hdis : Disjoint T (T.image Neg.neg) := by
+    rw [disjoint_left]
+    intro a ha ha'
+    obtain ⟨b, hb, rfl⟩ := mem_image.1 ha'
+    have hb0 : b ≠ 0 := fun h => hT (h ▸ hb)
+    exact (hhalf b hb0).1 hb ha
+  have hun : T ∪ T.image Neg.neg = univ.erase 0 := by
+    ext a
+    simp only [mem_union, mem_image, mem_erase, mem_univ, and_true]
+    constructor
+    · rintro (ha | ⟨b, hb, rfl⟩)
+      · exact fun h => hT (h ▸ ha)
+      · exact neg_ne_zero.2 fun h => hT (h ▸ hb)
+    · intro ha
+      by_cases h : a ∈ T
+      · exact Or.inl h
+      · refine Or.inr ⟨-a, ?_, neg_neg a⟩
+        by_contra h'
+        exact h ((hhalf a ha).2 h')
+  have := card_union_of_disjoint hdis
+  rw [hun, card_image_of_injective _ neg_injective, card_erase_of_mem (mem_univ _),
+    card_univ] at this
+  omega
+
 end FiniteField
 
 end HalfSystems
