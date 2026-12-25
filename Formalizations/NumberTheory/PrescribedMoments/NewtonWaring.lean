@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 Carles Marín. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Carles Marín
+Authors: Carles Marín, (AI assistant)
 -/
 module
 
@@ -20,20 +20,24 @@ For three numbers with `x + y + z = 0`, `e₂ = xy + yz + zx` and `e₃ = xyz`, 
 `s_{k+3} = -e₂ s_{k+1} + e₃ s_k`, with `s₀ = 3`, `s₁ = 0`, `s₂ = -2 e₂`. This file defines that
 recursion (`P3d.psum`) over any commutative ring, proves Waring's closed form
 `s_k = ∑_{2i+3j=k} (-1)^i c(i,j) e₂^i e₃^j` for `k ≥ 1` with every `c(i,j)` a positive integer,
-and concludes that in `ℤ[e₂, e₃]` **no monomial of weight `k` is missing** from `s_k`. Together with
-`P3d.card_degreePairs` this gives the degree of the quotient polynomial `Q_k`.
+and concludes that in `ℤ[e₂, e₃]` **no monomial of weight `k` is missing** from `s_k`.
+
+The polynomial `Q_k` of the paper is not defined here: the number of monomials of `s_k` is counted,
+and the step from that number to `deg Q_k + 1` is not formalized.
 
 ## Main results
 
 * `P3d.psum_eq_sum`: Waring's formula.
+* `P3d.waringCoeff_mul_factorial`: `c(i,j) i! j! = (2i + 3j) (i + j - 1)!`.
 * `P3d.sum_pow_eq_psum`: `x^k + y^k + z^k = psum e₂ e₃ k` when `x + y + z = 0`.
 * `P3d.support_psum`: the monomials of `psum e₂ e₃ k` are exactly the `e₂^i e₃^j`, `2i + 3j = k`.
-* `P3d.card_support_psum`: their number is `⌊k/6⌋ + 1 - [k ≡ 1 (mod 6)]`, i.e. `deg Q_k + 1`.
+* `P3d.card_support_psum`: their number is `⌊k/6⌋ + 1 - [k ≡ 1 (mod 6)]`.
 
 ## References
 
 * C. Marín, *Subsets of F_p with two prescribed moments, Part II: every exponent*, Zenodo (2026),
-  doi:10.5281/zenodo.22886543, Proposition `prop:grado` and equation `eq:waring`.
+  doi:10.5281/zenodo.22886543, Proposition `prop:grado` (the count of
+  monomials) and equation `eq:waring`.
 -/
 
 @[expose] public section
@@ -66,8 +70,37 @@ theorem sum_pow_eq_psum {x y z : R} (h : x + y + z = 0) (k : ℕ) :
       subst hz
       ring
 
-/-- The Waring coefficient `c(i,j) = (2i+3j) (i+j-1)! / (i! j!)`, written as a sum of binomials. -/
+/-- The Waring coefficient `c(i,j) = (2i+3j) (i+j-1)! / (i! j!)`, written as a sum of binomials; the
+equality with the quotient is `P3d.waringCoeff_mul_factorial`. -/
 def waringCoeff (i j : ℕ) : ℕ := 2 * (i + j - 1).choose j + 3 * (i + j - 1).choose i
+
+/-- The coefficient of Waring's formula in its usual form, for `i + j > 0`. -/
+theorem waringCoeff_mul_factorial {i j : ℕ} (h : 0 < i + j) :
+    waringCoeff i j * (i.factorial * j.factorial) = (2 * i + 3 * j) * (i + j - 1).factorial := by
+  unfold waringCoeff
+  rcases i with _ | a
+  · rcases j with _ | b
+    · omega
+    · simp [Nat.factorial_succ]
+      ring
+  · rcases j with _ | b
+    · simp [Nat.factorial_succ]
+      ring
+    · have e : a + 1 + (b + 1) - 1 = a + b + 1 := by omega
+      have h1 := Nat.add_choose_mul_factorial_mul_factorial a (b + 1)
+      have h2 := Nat.add_choose_mul_factorial_mul_factorial (a + 1) b
+      rw [← add_assoc] at h1
+      rw [show a + 1 + b = a + b + 1 by omega,
+        Nat.choose_symm_of_eq_add (show a + b + 1 = b + (a + 1) by omega)] at h2
+      rw [e]
+      have ha : (a + 1).factorial = (a + 1) * a.factorial := Nat.factorial_succ a
+      have hb : (b + 1).factorial = (b + 1) * b.factorial := Nat.factorial_succ b
+      calc (2 * (a + b + 1).choose (b + 1) + 3 * (a + b + 1).choose (a + 1)) *
+            ((a + 1).factorial * (b + 1).factorial)
+          = 2 * (a + 1) * ((a + b + 1).choose (b + 1) * a.factorial * (b + 1).factorial) +
+            3 * (b + 1) * ((a + b + 1).choose (a + 1) * (a + 1).factorial * b.factorial) := by
+            rw [ha, hb]; ring
+        _ = (2 * (a + 1) + 3 * (b + 1)) * (a + b + 1).factorial := by rw [h1, h2]; ring
 
 lemma waringCoeff_pos {i j : ℕ} (h : 0 < i + j) : 0 < waringCoeff i j := by
   unfold waringCoeff
@@ -258,8 +291,9 @@ theorem support_psum {k : ℕ} (hk : 1 ≤ k) :
     exact mul_ne_zero (pow_ne_zero _ (by norm_num)) (by exact_mod_cast this.ne')
 
 open MvPolynomial in
-/-- **Proposition `prop:grado`**: `s_k` has `⌊k/6⌋ + 1 - [k ≡ 1 (mod 6)]` monomials. They form
-the chain `e₂^{i₀+3t} e₃^{j₀-2t}`, so this number is `deg Q_k + 1`, `Q_k` in `u = e₂³/e₃²`. -/
+/-- The count behind Proposition `prop:grado`: `s_k` has `⌊k/6⌋ + 1 - [k ≡ 1 (mod 6)]` monomials. In
+the paper they form the chain `e₂^{i₀+3t} e₃^{j₀-2t}` and this number is `deg Q_k + 1`; neither `Q_k`
+nor that step is formalized. -/
 theorem card_support_psum {k : ℕ} (hk : 1 ≤ k) :
     (psum (X 0 : MvPolynomial (Fin 2) ℤ) (X 1) k).support.card =
       k / 6 + 1 - if k % 6 = 1 then 1 else 0 := by

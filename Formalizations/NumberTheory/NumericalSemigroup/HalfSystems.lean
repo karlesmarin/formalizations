@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 Carles Marín. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Carles Marín, Claude (AI assistant)
+Authors: Carles Marín, (AI assistant)
 -/
 module
 
@@ -27,6 +27,8 @@ The proof follows the note: group `T` by squares, `w(y) = #{t ∈ T | t² = y}`;
 * `HalfSystems.eq_zero_of_moments`: the Vandermonde step.
 * `HalfSystems.trichotomy`: the proposition.
 * `HalfSystems.moments_of_halfSystem`: the converse.
+* `HalfSystems.trichotomy_erase_zero`: the case of a set that may contain `0`.
+* `HalfSystems.two_mul_card_of_halfSystem`: a half-system has `(q - 1) / 2` elements.
 -/
 
 @[expose] public section
@@ -280,7 +282,7 @@ theorem moments_of_halfSystem (T : Finset K) (hT : (0 : K) ∉ T)
   exact sum_QR_pow h2 hk hk2
 
 /-- Proposition `prop:semisistema` for an arbitrary `T`, which may contain `0`: the moments of
-positive degree do not see `0`, so the trichotomy holds for `T \ {0}`. -/
+positive degree do not see `0`, so the trichotomy holds for `T \ {0}`. The characteristic is `≠ 2`. -/
 theorem trichotomy_erase_zero (T : Finset K)
     (hmom : ∀ k, 1 ≤ k → 2 * k < Fintype.card K - 1 → ∑ t ∈ T, t ^ (2 * k) = 0) :
     T.erase 0 = ∅ ∨ T.erase 0 = univ.erase 0 ∨ ∀ a : K, a ≠ 0 → (a ∈ T ↔ -a ∉ T) := by

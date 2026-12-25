@@ -10,7 +10,7 @@ results.
 - ✅ No `sorry`, no `native_decide`, no new axioms (the only exceptions are the comparator challenges
   `FormalizationsTest/Comparator/Challenge*.lean`: they state the trusted statements with `sorry` by design, are not
   part of any build target, and `lake comparator` checks the solutions against them).
-  All 6635 main results depend only on the standard axioms
+  All 6657 main results depend only on the standard axioms
   (`propext`, `Classical.choice`, `Quot.sound`), checked by `scripts/check_axioms.sh` on every push (CI).
   The choice-free core of `SetTheory.Ordinal.Gentzen` depends on `propext` alone.
 - 🔬 Most files are the machine-checked core of a research note: the identities and finite certificates a paper
@@ -269,7 +269,7 @@ commitment; Lake does not enforce it.
 | `Analysis.SpecialFunctions.Dilogarithm` | `Basic` 🆕 | The real dilogarithm `Li₂`: `Li₂ 1 = π²/6`, derivative, Euler's reflection, Landen's identity, duplication, values at `φ⁻²`, `φ⁻¹`, `−φ⁻¹`; the Rogers dilogarithm, `L(φ⁻²) = π²/15` |
 | | `Clausen` 🆕 | The Clausen function `Cl₂` and Catalan's constant `G = Cl₂(π/2)`; the Bernoulli parabola `∑ cos(nθ)/n²`; `Cl₂ > 0` on `(0, π)`; the two series never vanish together on `(0, 2π)` |
 | | `ComplexBoundary` 🆕 | The complex dilogarithm on the closed disk: boundary values `π²B₂(x) + i Cl₂(2πx)`, no zero on the circle, derivatives of the branches `Li₂ + 4π²A + 2πiB log`; a zero of the imaginary part inside the disk (O'Sullivan) |
-| | `FiveTerm` 🆕 | Abel's five-term relation for the Rogers dilogarithm |
+| | `FiveTerm` 🆕 | Abel's five-term relation for the Rogers dilogarithm, with `L(1/2) = π²/12` and `L(1/4) + 2 L(1/3) = π²/6` |
 | | `CircleFloor` 🆕 | The dilogarithm stays away from zero on the unit circle |
 | `Analysis.SpecialFunctions.Integrals` | `LogDivSelf` 🆕 | `∫₁ᴺ log x / x dx = (log N)² / 2` |
 | `Analysis.SpecialFunctions.Polylog` | `HausdorffFloor` 🆕 | The antipodal floor of Hausdorff-moment power series on the unit circle; \|Li_s z\| ≥ η(s) for real s > 0, attained at z = −1; 🦉 also in Isabelle (`Isabelle/AFP/Polylog_Antipodal_Floor`, submitted to the AFP) |
@@ -373,6 +373,7 @@ commitment; Lake does not enforce it.
 | | `ForestRealRooted` 🆕 | `μ(forest) = charpoly(A)`; Heilmann–Lieb: `μ(G)` is real-rooted for every finite graph |
 | | `HeilmannLieb` 🆕 | Interlacing: if `q` alternates at the simple roots of `p`, then `X p − q` is real-rooted and interlaced by `p` |
 | | `HeilmannLiebBound` 🆕 | Weighted Gershgorin (Collatz–Wielandt); Heilmann–Lieb bound: the roots of `μ(G)` lie in `[−2√(Δ−1), 2√(Δ−1)]` for maximum degree `≤ Δ`, `Δ ≥ 2` |
+| | `LogConcave` 🆕 | The matching numbers of a finite graph are log-concave (Heilmann–Lieb), from real-rootedness and Newton's inequality |
 | `Combinatorics.SimpleGraph.MultiplicityGirth` | `Incidencia` 🆕 | The number of binary zero-boundary edge sets is at most 2^(m + c − v), counting only incident vertices and components on the support. The proof uses the kernel of the transposed incidence matrix. |
 | | `BettiVariable` 🆕 | For Hamilton paths with common endpoints, or Hamilton cycles, the number of distinct unoriented edge sets is bounded by 2^b for the Betti number of the graph of variable edges. |
 | | `CostePlanar` 🆕 | A combinatorial plane drawing with componentwise Euler counts and facial circuits gives the lower bound (b + 1)/2 for fractional cost and the corresponding edge bound at a given girth. |
@@ -1000,10 +1001,13 @@ commitment; Lake does not enforce it.
 | | `GenusThree` 🆕 | The numerical semigroups of genus `3` have gap sets `{1,2,3}`, `{1,2,4}`, `{1,2,5}` or `{1,3,5}` (`⟨4,5,6,7⟩`, `⟨3,5,7⟩`, `⟨3,4⟩`, `⟨2,7⟩`) |
 | | `FourMoments` 🆕 | Proposition prop:n4 of Part II: no numerical semigroup S_T from a centred four-element spectrum with trivial stabiliser has genus 2 (Newton cascade M_2 = 0 => M_5 = 0). |
 | | `FamilyMoments` 🆕 | Odd power-sum moments M_3, M_5, M_7 of the half-system T_k in F_p (Part II, prop:familia). |
-| | `HalfSystems` 🆕 | Vanishing even moments characterise Gauss's half-systems |
+| | `HalfSystems` 🆕 | Vanishing even moments characterise Gauss's half-systems, also for sets that contain `0`; a half-system has `(q − 1)/2` elements |
 | `NumberTheory.PrescribedMoments` | `Biquanimous` 🆕 | Every 4-part partition of `n ≥ 3` splits into two halves of equal sum iff `n ∈ {3, 4, 6}`; counts of signed zero sums |
 | | `CubicModels` 🆕 | Nodes of the Cayley and Segre cubics; Newton's identities for `e₁ = e₃ = 0`; `(p−1)/2` and `(p−1)(p−3)/8` subsets of `ZMod p` of size 3 and 4 with both moments zero |
 | | `DegreeCount` 🆕 | `#{(a, b) ∣ 2a + 3b = k} = ⌊k/6⌋ + 1 − [k ≡ 1 mod 6]`; for `k ≥ 3` it is `1` iff `k ∈ {3, 4, 5, 7}` |
+| | `NewtonWaring` 🆕 | Waring's formula for the power sums of `x + y + z = 0`, and the count of monomials: `⌊k/6⌋ + 1 − [k ≡ 1 mod 6]`, none missing |
+| | `ColumnThree` 🆕 | Number of `3`-subsets of `𝔽_p` with `∑ t = ∑ t^k = 0`: formula for every `k` and `p > 3`, and the closed forms for `k = 4, 5, 6` |
+| | `ModularDimension` 🆕 | `dim M_{2k}(SL₂(ℤ)) = #{(a, b) ∣ 2a + 3b = k}`; for `k ≥ 3` it is `1` iff `k ∈ {3, 4, 5, 7}` |
 | `NumberTheory.Residues` | `ConsecutiveQuadratic` 🆕 | Erdős Problem 436: `Λ(2, 2) = 9`, runs of two quadratic residues (Lehmer–Lehmer 1962; closes a `sorry` of formal-conjectures). |
 | `NumberTheory.SymplecticCharacterOrders` | `Arithmetic` 🆕 | When `p ∣ ∑_{j≤m} j²` (`p ≥ 5`, `3`, `2`), the cases `q = p, 25, 27`; half period and doubling of the column lattices |
 | | `Multipliers` 🆕 | The rank of `[½(s(ℓu⁻¹c) − s(u⁻¹c))]` is `d − δ_ℓ`, given the rank of `[s(u⁻¹c)]` |
@@ -1318,7 +1322,7 @@ commitment; Lake does not enforce it.
 | | `EffectivePotentialAlgebra` 🆕 | Coefficients of the potential in `h r`; third and fourth logarithmic derivatives `c − 3ab + 2a³`, `d − 4ac − 3b² + 12a²b − 6a⁴`; `2 × 2` covariance pullback and minors |
 | | `LinearResponseIdentities` 🆕 | The two-pole linear response is independent of the quartic coupling; `(a + b)(a u² + b v²) − (a u + b v)² = a b (u − v)²` |
 | | `SU7ColourParity` 🆕 | `P₆ = diag(+,+,+,−,−,−,−)`: `P₆(i)P₆(j) = −1` iff exactly one index is a colour index; exactly `24` such components |
-| | `SU7QPhiSelection` 🆕 | An operator of charge `A ≠ 0` is unprotected by a vev of charge `q > 0` (`A / q ∈ ℤ`) iff `q = \|A\|/n`, `n ≥ 1`; over finitely many nonzero charges the failure set has maximum `max_j \|A_j\|`, so protection is a half-line |
+| | `SU7QPhiSelection` 🆕 | An operator of charge `A ≠ 0` is unprotected by a vev of charge `q > 0` iff `q = \|A\|/n`, `n ≥ 1`; charge `0` is never protected; `q = 3/2` protects iff no `2l_j` is divisible by `3` |
 | | `SU7RealPairing` 🆕 | With diagonal `±1` parities, `(i, j̄) ↦ (j, ī)` pairs the surviving components of the adjoint with equal chirality and opposite charges: no chiral state; on the paper's data `18/18` and `24/24` paired, controls `Sym² 7`, `Sym³ 7` leave `10` and `34` unpaired |
 | | `TwoThreeIndependence` 🆕 | `2^a 3^b = 1` with integer exponents forces `a = b = 0` (`2`- and `3`-adic valuations) |
 | `Physics.Particles.StandardModel.AxionCouplings` | `SpinPeriod` 🆕 | Periods `p a + q b + 2 r c ∈ t ℤ` iff `t ∣ p, q, 2r` (spin) versus `t ∣ p, q, r`; for the `q = 6` row of Choi–Forslund–Lam–Shao the spin condition is `18 K₂ + 24 K₃ + K₁ ≡ 0 (mod 36)` and forces `6 ∣ K₁` |

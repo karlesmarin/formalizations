@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 Carles Marín. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Carles Marín
+Authors: Carles Marín, (AI assistant)
 -/
 module
 
@@ -24,6 +24,10 @@ For a prime `p > 3` and every `k ≥ 1`, with `C` the number of `3`-subsets `T �
 
 where `s_k(a, b) = P3d.psum a b k`. The cases `k = 4, 5, 6` give the closed forms of the paper.
 
+The paper counts roots of the quotient polynomial `Q_k` and writes the first two terms with the brackets
+`[e₂ ∣ s_k]` and `[e₃ ∣ s_k]`; here the zeros of `s_k(u, u)` are counted and the brackets are `3 ∤ k` and
+`k` odd. `P3d.six_mul_card_five` asks for `p > 5`; the paper states the formula at `p = 5` as well.
+
 ## Main results
 
 * `P3d.six_mul_card_columnThree`: the general count.
@@ -34,7 +38,8 @@ where `s_k(a, b) = P3d.psum a b k`. The cases `k = 4, 5, 6` give the closed form
 
 * C. Marín, *Subsets of F_p with two prescribed moments, Part II: every exponent*, Zenodo (2026),
   doi:10.5281/zenodo.22886543, Theorem `thm:columna` (the counting formula), Theorem
-  `thm:formulas` (first two formulas) and Proposition `prop:n3k6`.
+  `thm:formulas` (first two formulas) and Proposition `prop:n3k6` (the count only: neither the
+  irreducibility nor the Galois group).
 -/
 
 @[expose] public section
@@ -378,7 +383,8 @@ lemma six_mul_card_e2 (hp3 : 3 < p) :
     rw [this]
     simp
 
-/-- The values `u ≠ 0` for which `Y³ + uY - u` has three roots and `s_k(u, u) = 0`. -/
+/-- The values `u ≠ 0` for which `Y³ + uY - u` has three roots and `s_k(u, u) = 0` (the paper uses the
+roots of `Q_k` instead). -/
 def splitRoots (p : ℕ) [Fact p.Prime] (k : ℕ) : Finset (ZMod p) :=
   {u | u ≠ 0 ∧ psum u u k = 0 ∧ #(cubicRoots u u) = 3}
 

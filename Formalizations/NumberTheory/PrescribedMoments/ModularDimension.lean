@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 Carles Marín. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Carles Marín
+Authors: Carles Marín, (AI assistant)
 -/
 module
 
@@ -12,9 +12,10 @@ public import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
 # The monomials of weight `k` count a space of modular forms
 
 `dim M_{2k}(SL₂(ℤ)) = #{(a, b) ∈ ℕ² | 2a + 3b = k}`: the number of monomials of the power sum
-`s_k` at `e₁ = 0` (that is, `deg Q_k + 1`) is the dimension of the space of modular forms of weight
+`s_k` at `e₁ = 0` is the dimension of the space of modular forms of weight
 `2k` and level one. It is Mathlib's dimension formula read through `P3d.card_degreePairs`; the
-substitution `e₂ = -3E₄`, `e₃ = 2E₆` itself is not formalized.
+substitution `e₂ = -3E₄`, `e₃ = 2E₆` and the equality of that number with `deg Q_k + 1` are not
+formalized.
 
 ## Main results
 

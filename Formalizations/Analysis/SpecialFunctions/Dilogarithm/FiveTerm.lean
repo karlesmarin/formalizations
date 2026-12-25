@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 Carles Marín. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Carles Marín
+Authors: Carles Marín, (AI assistant)
 -/
 module
 
@@ -23,12 +23,16 @@ constant, and its limit at `x → 0⁺` is `0`.
 * `Dilog.hasDerivAt_rogersL`: `L′(x) = -½ (log(1 - x)/x + log x/(1 - x))` on `(0, 1)`.
 * `Dilog.tendsto_rogersL_nhdsGT_zero`, `Dilog.continuousAt_rogersL`.
 * `Dilog.rogersL_fiveterm`: the five-term relation.
+* `Dilog.rogersL_one_half`: `L(1/2) = π²/12`.
+* `Dilog.rogersL_one_fourth_add_two_mul_rogersL_one_third`: `L(1/4) + 2 L(1/3) = π²/6`.
 
 ## References
 
 * L. Lewin, *Polylogarithms and Associated Functions*, North-Holland, 1981.
 * D. Zagier, *The dilogarithm function*, in *Frontiers in Number Theory, Physics, and Geometry II*,
   Springer, 2007, 3–65.
+* C. Marín, *The Pentagon, Machine-Checked: Abel's five-term relation for the dilogarithm in Lean 4*,
+  Zenodo (2026), doi:10.5281/zenodo.20682716, Section 4.
 -/
 
 @[expose] public section

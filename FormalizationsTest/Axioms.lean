@@ -6665,3 +6665,4 @@ import Formalizations
 #print axioms GaugeHiggsUnification.SU7QPhi.fails_zero
 #print axioms GaugeHiggsUnification.SU7QPhi.fails_three_halves_iff
 #print axioms GaugeHiggsUnification.SU7QPhi.protects_three_halves_iff
+#print axioms P3d.waringCoeff_mul_factorial

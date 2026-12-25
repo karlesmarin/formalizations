@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 Carles Marín. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Carles Marín, Claude (AI assistant)
+Authors: Carles Marín, (AI assistant)
 -/
 module
 
@@ -21,12 +21,16 @@ charge `A` can be dressed with insertions of it iff `A / q ∈ ℤ`: protection 
 this happens iff `q = |A| / n` for some integer `n ≥ 1`, so over finitely many nonzero charges the
 failure set has a maximum, `max_j |A_j|`, and protection holds on the half-line above it.
 
-The hypothesis `A ≠ 0` is implicit in the paper: for `A = 0` protection fails at every `q`.
+The hypothesis `A ≠ 0` is needed: for `A = 0` protection fails at every `q`. Version 2 of the paper states
+it; version 1 left it implicit.
 
 ## Main results
 
 * `GaugeHiggsUnification.SU7QPhi.fails_iff`: protection fails at `q` iff `q = |A| / n`, `n ≥ 1`.
 * `GaugeHiggsUnification.SU7QPhi.isGreatest_failSet`: the failure set has maximum `max_j |A_j|`.
+* `GaugeHiggsUnification.SU7QPhi.fails_zero`: the charge `0` fails at every `q`.
+* `GaugeHiggsUnification.SU7QPhi.fails_three_halves_iff`, `protects_three_halves_iff`: at `q = 3/2`, a charge
+  `3(m/2) + L/2` fails iff `3 ∣ L`, and a family is protected iff no `L_j` is divisible by `3`.
 
 ## References
 
