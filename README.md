@@ -10,7 +10,7 @@ results.
 - ✅ No `sorry`, no `native_decide`, no new axioms (the only exceptions are the comparator challenges
   `FormalizationsTest/Comparator/Challenge*.lean`: they state the trusted statements with `sorry` by design, are not
   part of any build target, and `lake comparator` checks the solutions against them).
-  All 6657 main results depend only on the standard axioms
+  All 6676 main results depend only on the standard axioms
   (`propext`, `Classical.choice`, `Quot.sound`), checked by `scripts/check_axioms.sh` on every push (CI).
   The choice-free core of `SetTheory.Ordinal.Gentzen` depends on `propext` alone.
 - 🔬 Most files are the machine-checked core of a research note: the identities and finite certificates a paper
@@ -336,6 +336,9 @@ commitment; Lake does not enforce it.
 | `Combinatorics.LatinSquare` | `Terrace` 🆕 | Bailey: the Cayley table `L(a, b)` of a finite group is a quasi-complete Latin square iff `a⁻¹` and `b` are terraces. |
 | `Combinatorics.Matroid` | `Transversal` 🆕 | Partial transversals of a finite set system are the independent sets of a matroid (augmentation through Hall's theorem and tight sets) |
 | | `TransversalObstruction` 🆕 | The largest tight subset of a partial transversal decides every insertion and describes the matroid closure |
+| `Combinatorics.Multigraph` | `SpanningTrees` 🆕 | Spanning trees of finite multigraphs: parallel copy, subdivision, contraction and gluing at a vertex; `τ(G₁ ∪ᵥ G₂) = τ(G₁) τ(G₂)` |
+| | `ExtremalRules` 🆕 | For multigraphs with `m` edges: `T(m+1) > T(m)`; a cut vertex is never extremal; a vertex of degree two gives `τ ≤ T(m-1) + T(m-2)`; an extremizer with `m ≥ 4` has no triple edge |
+| | `SkeletonBounds` 🆕 | Matrix-tree theorem for weighted multigraphs, `τ(G) ≤ (2m/(n-1))^(n-1)/n`, and the two bounds for the multigraphs on a fixed skeleton |
 | `Combinatorics.Permanent` | `Bregman` 🆕 | Brégman's theorem: a `(0,1)`-matrix with non-zero row sums `rᵢ` has `per A ≤ ∏ᵢ (rᵢ!)^(1/rᵢ)` (Schrijver's proof). |
 | `Combinatorics.SetFamily` | `Bondy` 🆕 | Bondy's theorem: at most `\|X\|` distinct sets stay distinct after deleting some `x ∈ X` (rank argument over `ZMod 2`). |
 | `Combinatorics.SimpleGraph` | `OrientedIncMatrix` 🆕 | The oriented incidence matrix `N` and the Gram factorization `N Nᵀ = D − A` |

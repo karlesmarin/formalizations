@@ -459,6 +459,9 @@ public import Formalizations.Combinatorics.Caballero.AngularStripCells
 public import Formalizations.Combinatorics.Caballero.AngularK6Remark
 public import Formalizations.Combinatorics.Caballero.AngularK6Examples
 public import Formalizations.Combinatorics.TwistedSchur.OrbitCatalan
+public import Formalizations.Combinatorics.Multigraph.SpanningTrees
+public import Formalizations.Combinatorics.Multigraph.ExtremalRules
+public import Formalizations.Combinatorics.Multigraph.SkeletonBounds
 public import Formalizations.FieldTheory.Finite.CartierOperator
 public import Formalizations.FieldTheory.Finite.OddPowerVandermonde
 public import Formalizations.FieldTheory.Finite.PolynomialCoprimality
