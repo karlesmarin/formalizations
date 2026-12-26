@@ -1,0 +1,8 @@
+chapter Formalizations
+
+session Free_Set_Floor = "HOL-Analysis" +
+  options [timeout = 900]
+  sessions
+    Complex_Bounded_Operators
+  theories
+    Free_Set_Floor
