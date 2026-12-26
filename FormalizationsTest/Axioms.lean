@@ -6685,3 +6685,12 @@ import Formalizations
 #print axioms Multitree.skeleton_bounds
 #print axioms Multitree.prod_le_maxProd
 #print axioms Multitree.exists_prod_eq_maxProd
+#print axioms Chernoff.norm_exp_sub_pow_le
+#print axioms QSL.NoFloorSteps.coeff_quad
+#print axioms QSL.NoFloorSteps.tendsto_mean_two
+#print axioms QSL.NoFloorSteps.tendsto_poly_two
+#print axioms QSL.NoFloorSteps.shifted_I
+#print axioms QSL.NoFloorSteps.tendsto_poly_four
+#print axioms QSL.NoFloorSteps.cubic_ne_zero
+#print axioms QSL.NoFloorSteps.Fast.comp
+#print axioms QSL.NoFloorSteps.Fast.of_tendsto

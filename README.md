@@ -10,7 +10,7 @@ results.
 - ✅ No `sorry`, no `native_decide`, no new axioms (the only exceptions are the comparator challenges
   `FormalizationsTest/Comparator/Challenge*.lean`: they state the trusted statements with `sorry` by design, are not
   part of any build target, and `lake comparator` checks the solutions against them).
-  All 6676 main results depend only on the standard axioms
+  All 6685 main results depend only on the standard axioms
   (`propext`, `Classical.choice`, `Quot.sound`), checked by `scripts/check_axioms.sh` on every push (CI).
   The choice-free core of `SetTheory.Ordinal.Gentzen` depends on `propext` alone.
 - 🔬 Most files are the machine-checked core of a research note: the identities and finite certificates a paper
@@ -263,6 +263,7 @@ commitment; Lake does not enforce it.
 | | `NewtonInequalities` 🆕 | Newton's inequalities `e_k² C(n,k−1) C(n,k+1) ≥ e_{k−1} e_{k+1} C(n,k)²` for real-rooted polynomials; log-concavity of the normalized means; real-rootedness survives `derivative` and `reverse` |
 | | `AlternatingRoots` 🆕 | Alternating coefficients of a monic real polynomial force all roots >= 0; real symmetric matrices with alternating charpoly are PSD (`AlternatingRoots.root_nonneg_of_alternating`, `AlternatingRoots.posSemidef_of_charpoly_alternating`). |
 | | `IsolationCount` 🆕 | Roots of a real polynomial isolated by `d` ordered sign-change intervals: one simple root per interval; count above a threshold (`IsolationCount.isolation_roots`, `IsolationCount.isolation_count_above`, `IsolationCount.isolation_count_above_nb`). |
+| `Analysis.Semigroup` | `ChernoffBound` 🆕 | Chernoff's estimate `‖exp(n(Q − 1))x − Qⁿx‖ ≤ √n ‖Qx − x‖` for a linear contraction `Q` of a real Banach space (classical; the product formula is not in this file) |
 | `Analysis.SpecialFunctions.Airy` | `PowerSeries` 🆕 | The Airy recurrence `c_{k+3} = c_k/((k+2)(k+3))` gives `y'' = X y` in `ℚ⟦X⟧` |
 | | `Basic` 🆕 | The real Airy functions are entire and solve `y'' = x y`; zeros unbounded below (Sturm comparison from Rolle and the IVT); dominant solutions do not decay; a recessive solution by reduction of order and an entire one; infinitely many quantum-bouncer levels |
 | | `Perturbation` 🆕 | `w = u²` for `u'' = (x − E) u` satisfies `w''' = 4 (x − E) w' + 2 w` |
@@ -1332,6 +1333,7 @@ commitment; Lake does not enforce it.
 | `Physics.Particles.StandardModel.SMEFT` | `AllOrdersSelfCouplings` 🆕 | All orders in `α`: `δκ₄ − 6 δκ₃ = α(3α³ + 30α² + 35α − 4)/(3(α+1)²)`, `δκ₅ − 15 δκ₃`, `δκ₆ − 15 δκ₃` in closed form; dimension-8 breaking at first order; catalog `δκ₇ … δκ₁₂` with `δκ₁₁ = δκ₁₂` |
 | | `TopEdgeCollapse` 🆕 | At the degree-12 edge the 11- and 12-point contributions coincide; the 12-point one is `246400 α⁴/(1 + α)²` |
 | | `HiggsSelfCouplings` 🆕 | Tree-level matching of the Higgs self-couplings: `O_φ = (vh + h²/2)³`; `c_φ` pieces with `δκ₄ = 6 δκ₃`; `δκ₄ − 6 δκ₃ = −(4/3)(v²/Λ²) C_{H,kin}`, so the ratio is `6` iff `C_{H,kin} = 0`; leading order `δκ₅ − 15 δκ₃ = δκ₆ − 15 δκ₃ = −5 (v²/Λ²) C_{H,kin}` |
+| `Physics.QuantumMechanics.KerrOscillator` | `NoFloorSteps` 🆕 | Displaced polynomial generators of degree `k`, averaged over `±R`, minus their scalar part and divided by `R^(2(k−1))`, converge on each vector of a common invariant domain to `cₖ(k²AB + k(k−1)/2 (A² + B²))`; gates approximated in arbitrarily short time are closed under products (if evolutions can be concatenated) and strong limits. Two ingredients of a proof; the passage to evolutions and the theorem without a floor are **not** formalized |
 | `Physics.QuantumMechanics.SpeedLimit` | `MargolusLevitin` 🆕 | `1 − (2/π)(x + sin x) ≤ cos x`; Margolus–Levitin: orthogonality at time `τ` forces `π ≤ 2⟨E⟩τ` (`ℏ = 1`) |
 | | `MandelstamTamm` 🆕 | `L¹` Mandelstam–Tamm bound `1 ≤ D₁ τ` with `D₁` the mean absolute energy deviation; textbook form `1 ≤ ΔE · τ` via `D₁ ≤ ΔE` |
 | | `FixedAxisSaturation` 🆕 | The Mandelstam–Tamm integral bound `arccos ‖⟨ψ₀, ψ_T⟩‖ ≤ ∫₀ᵀ ΔE` is an EQUALITY for every fixed-axis two-level pulse `H = f σₓ/2`, `f ≥ 0`, `∫f ≤ π`; a π pulse reaches an orthogonal state with `∫ΔE = π/2` whatever the shape `f`; strict for `π < ∫f < 3π`; for continuous `f` the trajectory solves `ψ′ = −iHψ` |

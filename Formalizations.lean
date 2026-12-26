@@ -37,6 +37,7 @@ public import Formalizations.Analysis.TransformerAttention.ResidualJacobian
 public import Formalizations.Analysis.TransformerAttention.EntropyBound
 public import Formalizations.Analysis.TransformerAttention.MaxEnt
 public import Formalizations.Analysis.InnerProductSpace.Hlawka
+public import Formalizations.Analysis.Semigroup.ChernoffBound
 public import Formalizations.Combinatorics.Additive.AddClosedInterval
 public import Formalizations.Combinatorics.Additive.DissociatedGreedy
 public import Formalizations.Combinatorics.Frieze.IntegerDominance
@@ -903,6 +904,7 @@ public import Formalizations.Physics.QuantumMechanics.SpeedLimit.SpectralArc
 public import Formalizations.Physics.QuantumMechanics.SpeedLimit.ZetaStateFloor
 public import Formalizations.Physics.QuantumMechanics.SpeedLimit.ExchangeQuadrature
 public import Formalizations.Physics.QuantumMechanics.SpeedLimit.RefinedCZBound
+public import Formalizations.Physics.QuantumMechanics.KerrOscillator.NoFloorSteps
 public import Formalizations.Physics.Supergravity.AnomalyQuantization.U2Example
 public import Formalizations.Physics.QSLMultilevel
 public import Formalizations.Physics.RelayReciprocity
