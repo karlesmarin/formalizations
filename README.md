@@ -10,7 +10,7 @@ results.
 - ✅ No `sorry`, no `native_decide`, no new axioms (the only exceptions are the comparator challenges
   `FormalizationsTest/Comparator/Challenge*.lean`: they state the trusted statements with `sorry` by design, are not
   part of any build target, and `lake comparator` checks the solutions against them).
-  All 6730 main results depend only on the standard axioms
+  All 6734 main results depend only on the standard axioms
   (`propext`, `Classical.choice`, `Quot.sound`), checked by `scripts/check_axioms.sh` on every push (CI).
   The choice-free core of `SetTheory.Ordinal.Gentzen` depends on `propext` alone.
 - 🔬 Most files are the machine-checked core of a research note: the identities and finite certificates a paper
@@ -378,6 +378,7 @@ commitment; Lake does not enforce it.
 | | `HeilmannLieb` 🆕 | Interlacing: if `q` alternates at the simple roots of `p`, then `X p − q` is real-rooted and interlaced by `p` |
 | | `HeilmannLiebBound` 🆕 | Weighted Gershgorin (Collatz–Wielandt); Heilmann–Lieb bound: the roots of `μ(G)` lie in `[−2√(Δ−1), 2√(Δ−1)]` for maximum degree `≤ Δ`, `Δ ≥ 2` |
 | | `LogConcave` 🆕 | The matching numbers of a finite graph are log-concave (Heilmann–Lieb), from real-rootedness and Newton's inequality |
+| | `HeilmannLiebEdgeBound` 🆕 | Edge-local Heilmann–Lieb bound: the matching polynomial of a finite connected graph which is not a star has all its roots in `[-B, B]`, `B` the maximum over edges of `√(dₓ-1) + √(d_y-1)`; the same for the adjacency eigenvalues of a tree; the bound fails for every star |
 | `Combinatorics.SimpleGraph.MultiplicityGirth` | `Incidencia` 🆕 | The number of binary zero-boundary edge sets is at most 2^(m + c − v), counting only incident vertices and components on the support. The proof uses the kernel of the transposed incidence matrix. |
 | | `BettiVariable` 🆕 | For Hamilton paths with common endpoints, or Hamilton cycles, the number of distinct unoriented edge sets is bounded by 2^b for the Betti number of the graph of variable edges. |
 | | `CostePlanar` 🆕 | A combinatorial plane drawing with componentwise Euler counts and facial circuits gives the lower bound (b + 1)/2 for fractional cost and the corresponding edge bound at a given girth. |

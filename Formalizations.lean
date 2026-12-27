@@ -74,6 +74,7 @@ public import Formalizations.Combinatorics.SimpleGraph.MatchingPolynomial.PathTr
 public import Formalizations.Combinatorics.SimpleGraph.MatchingPolynomial.RamanujanBound
 public import Formalizations.Combinatorics.SimpleGraph.MatchingPolynomial.Signing
 public import Formalizations.Combinatorics.SimpleGraph.MatchingPolynomial.TwoLift
+public import Formalizations.Combinatorics.SimpleGraph.MatchingPolynomial.HeilmannLiebEdgeBound
 public import Formalizations.Combinatorics.SimpleGraph.MatrixTree.Basic
 public import Formalizations.Combinatorics.SimpleGraph.MatrixTree.Kirchhoff
 public import Formalizations.Combinatorics.SimpleGraph.MatrixTree.SpanningTreeMinor

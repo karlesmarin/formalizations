@@ -6739,3 +6739,7 @@ import Formalizations
 #print axioms QSL.CoherentFloor.ladder_floor
 #print axioms QSL.CoherentFloor.odd_floor
 #print axioms QSL.CoherentFloor.parity_level1
+#print axioms SimpleGraph.tree_charpoly_abs_le_edgeBound
+#print axioms SimpleGraph.connected_matchingPoly_bounded_edgeBound_of_not_star
+#print axioms SimpleGraph.exists_interior_edge_iff_not_star
+#print axioms SimpleGraph.star_violates_edgeBound
