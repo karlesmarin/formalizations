@@ -1,0 +1,8 @@
+chapter Formalizations
+
+session Two_Mirrors = HOL +
+  options [timeout = 600]
+  sessions
+    "HOL-New_Algebra"
+  theories
+    Two_Mirrors

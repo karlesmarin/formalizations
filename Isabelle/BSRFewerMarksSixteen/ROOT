@@ -1,0 +1,6 @@
+chapter Formalizations
+
+session Marks_16 = Segre_Persistence_SOS +
+  options [timeout = 1500]
+  theories
+    Marks_16

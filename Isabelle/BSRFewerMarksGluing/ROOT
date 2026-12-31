@@ -1,0 +1,33 @@
+chapter Formalizations
+
+session Bilinear_Squares_Gluing = "HOL-Analysis" +
+  options [timeout = 1000]
+  theories
+    Bilinear_Squares_Glue
+
+session Bilinear_Squares_Full_Row in "Bilinear_Squares_Full_Row" = Bilinear_Squares_Gluing +
+  options [timeout = 1000]
+  theories
+    Bilinear_Squares_Full_Row
+
+session Bilinear_Squares_21k in "Bilinear_Squares_21k" = Bilinear_Squares_Gluing +
+  options [timeout = 3600]
+  sessions
+    Display_Chain
+  theories
+    Display_Gram
+    Cross_Certificate
+    Display_Copies
+    Three_By_Three
+    Six_By_Five
+    Oracle_Check_21k
+
+session Bilinear_Squares_26k in "Bilinear_Squares_26k" = Bilinear_Squares_Gluing +
+  options [timeout = 14000]
+  sessions
+    Display_Chain
+    Bilinear_Squares_21k
+  theories
+    Fast_Run
+    Six_By_Six_Copies
+    Oracle_Check_26k

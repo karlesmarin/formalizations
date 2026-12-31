@@ -1,0 +1,16 @@
+chapter Formalizations
+
+session LRAT_Bridge = HOL +
+  options [timeout = 900]
+  sessions
+    "HOL-Library"
+  theories
+    LRAT_Bridge
+    LRAT_Kernel
+
+session Star_Count in "Star_Count" = HOL +
+  options [timeout = 3600]
+  sessions
+    LRAT_Bridge
+  theories
+    Star_Count

@@ -129,6 +129,7 @@ isabelle build -v -D WeightedPartialSums
 isabelle build -v -D SU7Rung
 isabelle build -v -d AFP/Integer_Frieze_Rows -D FriezeCorollary
 isabelle build -v -D UniversalHyperbolicGeometry
+isabelle build -v -d <afp>/thys -d AFP/Segre_Persistence_SOS -D BSRFewerMarksLRAT -D BSRFewerMarksChain -D BSRFewerMarksReductions -D BSRFewerMarksGluing -D BSRFewerMarksMirrors -D BSRFewerMarksSixteen
 ```
 
 `docker/Dockerfile` adds the LaTeX packages needed to build the documents of the AFP sessions
@@ -207,3 +208,20 @@ Sessions that were finished in the working queue and had not been uploaded.
 | `MultiplicityGirth/` (`Cor_BT`) | With the closed forms for the Hamilton-cycle minimum C(g) as a definition, the arithmetic Bollobás–Thomason corollary gives the bound, the equality cases, and the exact excess (g + 1)/4 for g ≡ 3 mod 4 and g ≥ 7. The graph-theoretic minimum is outside this session. |
 | `FreeSetFloor/` (`Free_Set_Floor`) | A time floor for leaving a set of unit vectors on which a symmetric involution S has non-negative expectation: a unit curve with Lipschitz constant J that starts in the set, followed by an inner-product-preserving map that keeps the set, reaches overlap at least 1 - e with a unit vector t, S t = -t, only if pi/4 - arccos (1 - e) <= J T. With the angle arccos |<u, v>| and its triangle inequality. Any complex inner product space. |
 | `ThreeLevelObservation/` (`Three_Level_Observation`) | Three-level observation with positive weights and quadratic scale constraints. The reduced 27-coordinate map is injective exactly when q and r differ. Equal weights q and r leave two real degrees of freedom in each nonempty fibre. |
+| `BSRFewerMarksLRAT/` (`LRAT_Bridge`) | Biquadratic SOS rank beyond the extended second-order Zarankiewicz number: a checker of LRAT proofs and the commands that replay them in the kernel |
+| `BSRFewerMarksChain/` (`Display_Chain`) | Biquadratic SOS rank beyond the extended second-order Zarankiewicz number: local chains on a display bound the number of squares; `BSR(6,6) >= 26` (`six_by_six_needs_26_squares`) |
+| `BSRFewerMarksReductions/` (`Display_Reductions`) | Biquadratic SOS rank beyond the extended second-order Zarankiewicz number: shortening sums of squares; 16 cells is the most without a rectangle in the 6 x 6 grid (`c4_free_6_6_card_le`); needs `AFP/Segre_Persistence_SOS` |
+| `BSRFewerMarksChain/` (`Display_Tables`) | Biquadratic SOS rank beyond the extended second-order Zarankiewicz number: the forms for 7 x 6 (30 squares) up to 10 x 10 (70 squares) |
+| `BSRFewerMarksReductions/` (`Bilinear_Squares_Bounds`) | Biquadratic SOS rank beyond the extended second-order Zarankiewicz number: a cap on the number of squares, and sums of squares that vanish at a point |
+| `BSRFewerMarksGluing/` (`Bilinear_Squares_Gluing`) | Biquadratic SOS rank beyond the extended second-order Zarankiewicz number: gluing and twisted copies (`bilinear_squares_glue_blocks`, `bilinear_squares_twisted_copies`) |
+| `BSRFewerMarksGluing/` (`Bilinear_Squares_Full_Row`) | Biquadratic SOS rank beyond the extended second-order Zarankiewicz number: the full-row obstruction (`full_row_obstruction_change`) |
+| `BSRFewerMarksReductions/` (`Bilinear_Squares_Zero_Bound`) | Biquadratic SOS rank beyond the extended second-order Zarankiewicz number: removing a column at a zero |
+| `BSRFewerMarksGluing/` (`Bilinear_Squares_21k`) | Biquadratic SOS rank beyond the extended second-order Zarankiewicz number: `BSR(6k,5) >= 21k` (`bilinear_squares_need_21_times_k`) |
+| `BSRFewerMarksGluing/` (`Bilinear_Squares_26k`) | Biquadratic SOS rank beyond the extended second-order Zarankiewicz number: `BSR(6k,6) >= 26k` (`bilinear_squares_need_26_times_k`) |
+| `BSRFewerMarksMirrors/` (`Two_Mirrors`) | Biquadratic SOS rank beyond the extended second-order Zarankiewicz number: the two-mirrors lemma (`two_mirrors`); needs `HOL-New_Algebra` |
+| `BSRFewerMarksSixteen/` (`Marks_16`) | Biquadratic SOS rank beyond the extended second-order Zarankiewicz number: every rectangle-free table of 16 cells is one reference table (`c4_free_6_6_card_16_unique`); needs `AFP/Segre_Persistence_SOS` |
+| `BSRFewerMarksReductions/` (`Display_Identities`) | Biquadratic SOS rank beyond the extended second-order Zarankiewicz number: 199 identities, each saving one square (`display_with_identity_shortens`) |
+| `BSRFewerMarksLRAT/` (`Star_Count`) | Biquadratic SOS rank beyond the extended second-order Zarankiewicz number: ten unions contain a pattern, by an LRAT certificate replayed in the kernel (the `.lrat.xz` file is read directly) |
+| `BSRFewerMarksReductions/` (`Sixteen_Marks_Bound`) | Biquadratic SOS rank beyond the extended second-order Zarankiewicz number: the second-order number of the 6 x 6 grid is 25 (`second_order_zarankiewicz_6_6`) |
+| `BSRFewerMarksChain/` (`Display_Chain_85`) | Biquadratic SOS rank beyond the extended second-order Zarankiewicz number: `BSR(8,5) >= 28` (`eight_by_five_needs_28_squares`) |
+| `BSRFewerMarksChain/` (`Display_Chain_105`) | Biquadratic SOS rank beyond the extended second-order Zarankiewicz number: `BSR(10,5) >= 35` (`ten_by_five_needs_35_squares`) |

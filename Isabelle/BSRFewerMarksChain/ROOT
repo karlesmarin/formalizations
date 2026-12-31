@@ -1,0 +1,33 @@
+chapter Formalizations
+
+session Display_Chain = HOL +
+  options [timeout = 1500]
+  theories
+    Display_Chain
+    Six_By_Six
+
+session Display_Tables in "Display_Tables" = HOL +
+  options [timeout = 7200]
+  sessions
+    Display_Chain
+  theories
+    Display_Chain_Fast
+    Seven_By_Six
+    Seven_By_Seven
+    Eight_By_Eight
+    Nine_By_Nine
+    Ten_By_Ten
+
+session Display_Chain_85 in "Display_Chain_85" = HOL +
+  options [timeout = 3000]
+  sessions
+    Display_Chain
+  theories
+    Eight_By_Five
+
+session Display_Chain_105 in "Display_Chain_105" = HOL +
+  options [timeout = 3000]
+  sessions
+    Display_Tables
+  theories
+    Ten_By_Five

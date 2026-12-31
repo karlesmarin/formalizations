@@ -1,0 +1,45 @@
+chapter Formalizations
+
+session Display_Reductions = "HOL-Analysis" +
+  options [timeout = 1500]
+  sessions
+    Segre_Persistence_SOS
+  theories
+    Display_Reductions
+    Grid_Rectangles
+
+session Bilinear_Squares_Bounds in "Bilinear_Squares_Bounds" = Display_Reductions +
+  options [timeout = 1500]
+  sessions
+    "HOL-Types_To_Sets"
+  theories
+    Bilinear_Basics
+    Bilinear_Squares_Cap
+    Bilinear_Zero_Point
+
+session Bilinear_Squares_Zero_Bound in "Bilinear_Squares_Zero_Bound" = Bilinear_Squares_Bounds +
+  options [timeout = 1500]
+  theories
+    Bilinear_Squares_Zero_Bound
+
+session Display_Identities in "Display_Identities" = Display_Reductions +
+  options [timeout = 1500]
+  theories
+    Ident_Display
+    Ident_Sym
+    Ident_All
+
+session Sixteen_Marks_Bound in "Sixteen_Marks_Bound" = Display_Identities +
+  options [timeout = 7200]
+  sessions
+    LRAT_Bridge
+    Marks_16
+    Star_Count
+    Display_Chain
+    Display_Reductions
+  theories
+    Pattern_Check
+    Sixteen_Marks_Bound
+    Table_25
+    Zarankiewicz_Value
+    Oracle_Check_25
