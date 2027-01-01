@@ -1227,3 +1227,9 @@ public import Formalizations.AccionesFinitas.Reflejar
 public import Formalizations.AccionesFinitas.RespuestaLLM
 public import Formalizations.AccionesFinitas.Rango
 public import Formalizations.AccionesFinitas.Emparejados
+public import Formalizations.EnsayosObservacion.Horizonte
+public import Formalizations.EnsayosObservacion.HorizonteGeneral
+public import Formalizations.EnsayosObservacion.OrigenMoore
+public import Formalizations.EnsayosObservacion.Mitades
+public import Formalizations.EnsayosObservacion.MemoriaMitades
+public import Formalizations.EnsayosObservacion.Siete
