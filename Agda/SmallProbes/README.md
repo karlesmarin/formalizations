@@ -1,7 +1,7 @@
 # Small probes: no chosen logical codes for predicates on a universe
 
-Agda formalization accompanying the paper *Small probes and the impossibility of chosen logical codes for
-predicates on a universe* (Carles Marín, 2027).
+Agda formalization accompanying the paper *The predicates on a universe have no small copy without resizing:
+small probes and chosen logical codes* (Carles Marín, 2027).
 
 ## The question
 
