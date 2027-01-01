@@ -21,6 +21,8 @@ objects.
 
 * `upper`: on the pair of sizes four and three the only compatible families choose an input and translate it.
 * `identified`: the map erasing the anti-diagonal determines the second answer.
+* `three_maps_suffice`: the two projections and the map erasing the anti-diagonal are enough.
+* `erase_needed`: without that third map the ternary sum remains compatible.
 * `all_small`: if every object of size four has a fixed point, the ternary sum extends.
 * `six`: a bound of six states on each pair of distinct objects lets the ternary sum through when each has at
   most four.
@@ -132,18 +134,30 @@ theorem sizes (a : V I →+ B) :
 
 variable {a : V I →+ B} {U : Answers (duo a) J}
 
-theorem coordinates (s : C (single a)) (e : Together (duo a) F U) (x : J → B × B) :
-    U false x = (F _ s (fun j => (x j).1),F _ s (fun j => (x j).2)) :=
-  Prod.ext ((e.each false).out _ s _ (maps a).1 x) ((e.each false).out _ s _ (maps a).2.1 x)
+/-- All that is asked of the added answers: naturality on the catalogue and compatibility with the
+two projections of the four-state object and with the map erasing the anti-diagonal. -/
+structure ThreeMaps (s : C (single a)) (F : Family C J) (U : Answers (duo a) J) : Prop where
+  base : Natural C F
+  first : Comm (U false) (F _ s) (Prod.fst : B × B → B)
+  second : Comm (U false) (F _ s) (Prod.snd : B × B → B)
+  erase : Comm (U false) (U true) forget
 
-theorem reduction (e : Together (duo a) F U) (x : J → B × B) :
+theorem toThreeMaps (s : C (single a)) (e : Together (duo a) F U) : ThreeMaps s F U :=
+  ⟨e.base,(e.each false).out _ s _ (maps a).1,(e.each false).out _ s _ (maps a).2.1,
+    e.across false true _ (maps a).2.2⟩
+
+theorem coordinates {s : C (single a)} (e : ThreeMaps s F U) (x : J → B × B) :
+    U false x = (F _ s (fun j => (x j).1),F _ s (fun j => (x j).2)) :=
+  Prod.ext (e.first x) (e.second x)
+
+theorem reduction {s : C (single a)} (e : ThreeMaps s F U) (x : J → B × B) :
     forget (U false x) = U true (fun j => forget (x j)) :=
-  e.across false true _ (maps a).2.2 x
+  e.erase x
 
 theorem identified (s : C (single a)) {U' : Answers (duo a) J}
-    (e : Together (duo a) F U) (e' : Together (duo a) F U') : U = U' := by
+    (e : ThreeMaps s F U) (e' : ThreeMaps s F U') : U = U' := by
   have first : U false = U' false := funext fun x =>
-    (coordinates s e x).trans (coordinates s e' x).symm
+    (coordinates e x).trans (coordinates e' x).symm
   funext i x
   cases i
   · exact congrFun first x
@@ -169,7 +183,7 @@ theorem switch (x y : J → B) (sep : ∀ j, x j = 0 ∨ y j = 0) :
       exact h v.symm
     simp [forget,h,ne]
 
-theorem only_one (s : C (single a)) (e : Together (duo a) F U) {S : Finset J} {d : B}
+theorem only_one (s : C (single a)) (e : ThreeMaps s F U) {S : Finset J} {d : B}
     (law : ∀ x : J → B, F _ s x = d + ∑ j ∈ S, x j) : S.card ≤ 1 := by
   classical
   by_contra! h
@@ -186,13 +200,14 @@ theorem only_one (s : C (single a)) (e : Together (duo a) F U) {S : Finset J} {d
     rw [reduction e,reduction e,f]
   have read (j : J) (p : j ∈ S) : ∑ l ∈ S, delta j l = 1 := by
     simp [delta,p]
-  rw [coordinates s e,coordinates s e] at g
+  rw [coordinates e,coordinates e] at g
   simp only [r,t,law,sum_add_distrib,read i hi,read k hk,twice,sum_const_zero,add_zero] at g
   simp [forget] at g
 
-theorem upper [Nontrivial I] [Fintype J] (P : Panel C) (s : C (single a)) :
-    Together (duo a) F U ↔ Selects (duo a) F U := by
-  refine ⟨?_,always⟩
+/-- Three maps suffice: answers compatible with them choose one input and translate it. -/
+theorem three_maps_suffice [Nontrivial I] [Fintype J] (P : Panel C) (s : C (single a)) :
+    ThreeMaps s F U ↔ Selects (duo a) F U := by
+  refine ⟨?_,fun sel => toThreeMaps s (always sel)⟩
   intro e
   obtain ⟨S,v,odd,h⟩ := normal P e.base
   have le := only_one s e (S := S) (d := a v) (fun x => congrFun (h _ s) x)
@@ -203,9 +218,36 @@ theorem upper [Nontrivial I] [Fintype J] (P : Panel C) (s : C (single a)) :
     rw [h]
     simp [affine,step,add_comm]
   let U' : Answers (duo a) J := fun i x => (duo a i).run v (x j)
-  have e' : Together (duo a) F U' := always ⟨j,v,p,fun _ _ => rfl⟩
+  have e' : ThreeMaps s F U' := toThreeMaps s (always ⟨j,v,p,fun _ _ => rfl⟩)
   have u := identified s e e'
   exact ⟨j,v,p,fun i x => congrFun (congrFun u i) x⟩
+
+theorem upper [Nontrivial I] [Fintype J] (P : Panel C) (s : C (single a)) :
+    Together (duo a) F U ↔ Selects (duo a) F U :=
+  ⟨fun e => (three_maps_suffice P s).mp (toThreeMaps s e),always⟩
+
+/-- Control: without the map erasing the anti-diagonal, naturality on the catalogue and the two
+projections do not exclude the ternary sum. -/
+theorem erase_needed [Nontrivial I] (P : Panel C) (s : C (single a)) :
+    ∃ (F : Family C (Fin 3)) (U : Answers (duo a) (Fin 3)), Natural C F ∧
+      Comm (U false) (F _ s) (Prod.fst : B × B → B) ∧
+      Comm (U false) (F _ s) (Prod.snd : B × B → B) ∧ ¬ Selects (duo a) F U := by
+  let G : Op (Fin 3) (B × B) := fun x => ∑ j, x j
+  let H : Op (Fin 3) (Option B) := fun x => x 0
+  refine ⟨fun T _ => affine univ 0 T,fun i => match i with
+    | false => G
+    | true => H, (Aridades.three P 0).1, ?_, ?_, ?_⟩
+  · intro (x : Fin 3 → B × B)
+    change (∑ j, x j).1 = affine univ (0 : V I) (single a) (fun j => (x j).1)
+    simp only [affine,map_zero,zero_add]
+    exact map_sum (AddMonoidHom.fst B B) x univ
+  · intro (x : Fin 3 → B × B)
+    change (∑ j, x j).2 = affine univ (0 : V I) (single a) (fun j => (x j).2)
+    simp only [affine,map_zero,zero_add]
+    exact map_sum (AddMonoidHom.snd B B) x univ
+  · rintro ⟨j,w,h,_⟩
+    refine (Aridades.three P 0).2 ⟨j,w,fun T t x => ?_⟩
+    exact (h T t x).trans (add_comm _ _)
 
 theorem blocks [Nontrivial I] (P : Panel C) (s : C (single a)) : Forces C (duo a) :=
   fun _ _ _ _ => (upper P s).mp

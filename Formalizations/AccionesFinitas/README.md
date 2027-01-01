@@ -14,14 +14,14 @@ Module and declaration names are in Spanish, as cited by the paper.
 | Theorem 7 | classification of natural operations, uniqueness | `Aridades.natural_iff`, `Aridades.unique` |
 | Proposition 8 | two copies and three copies | `Aridades.two_copies`, `Aridades.three_copies` |
 | Theorem 9 | both minima (5; maximum 4 and total 7) | `CuatroEstados.minimum_five`, `CuatroYTres.minimum_seven` |
-| Lemma 10 | upper bound (Lean assumes all maps; the paper shows that three suffice) | `CuatroYTres.reduction`, `CuatroYTres.only_one`, `CuatroYTres.upper` |
+| Lemma 10 | upper bound, and the two projections and the erasing map suffice | `CuatroYTres.three_maps_suffice`, `CuatroYTres.upper`, `CuatroYTres.erase_needed` |
 | Lemma 11 | the five-point action | `CincoEstados.five_states` |
 | Lemma 12 | lower bound | `CuatroYTres.six`, `CuatroYTres.two_required` |
 | Theorem 13 | classification and count | `Parejas.optimal_iff`, `TiposOptimos.classification` |
 | Theorem 14 | classification of the five-point actions | `CincoOptimos.forced_fold`, `CincoOptimos.single_classification` |
-| Proposition 15 | size bound and regular example (the application to the optimal actions is in the paper) | `PanelMinimo.small_action`, `PanelMinimo.regular_fails` |
+| Proposition 15 | the sequent in every object of the catalogue and of both optimal extensions, and the size of the smallest countermodel | `Externo.every_object`, `Externo.smallest_countermodel`, `Externo.two_buttons_fails` |
 | Lemma 16 | commutation with injections and six failures | `Terna.injection`, `Terna.six_failures` |
-| Proposition 17 | in set models (syntactic derivability is not claimed) | `Continuar.criterion`, `Reflejar.continuation_iff` |
+| Proposition 17 | in set models with the fifteen axioms (syntactic derivability is not claimed) | `Continuar.continue_iff_null`, `Reflejar.continuation_iff` |
 | Proposition 18 | certificates, uniqueness and transport | `RespuestaLLM.certificate_or_two_solutions`, `RespuestaLLM.binary_split`, `RespuestaLLM.transport` |
 | Definition 1 | natural operations and injections | `Naturalidad.allEquiv`, `Naturalidad.embeddingsEquiv` |
 
@@ -41,6 +41,7 @@ Proposition 5 (the Fano plane count) is not part of the Lean code. It is checked
 | `CincoEstados` | Two copies of a reading and a fixed state |
 | `CuatroEstados` | The minimum size of an object excluding the ternary sum |
 | `CuatroYTres` | Four states and three, with all maps between objects |
+| `Externo` | The sequent accepted by the devices and failing on the regular action |
 | `Parejas` | Classification of the extensions by four and three states |
 | `TiposOptimos` | Number of classes of minimum extensions for binary actions |
 | `CincoOptimos` | Classification of the optimal five-state additions |

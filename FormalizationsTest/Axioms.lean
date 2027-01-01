@@ -6854,6 +6854,10 @@ import Formalizations
 #print axioms PanelMinimo.catalog_obeys
 #print axioms PanelMinimo.copies_obey
 #print axioms PanelMinimo.operations_not_laws
+#print axioms Externo.regular_action
+#print axioms Externo.smallest_countermodel
+#print axioms Externo.every_object
+#print axioms Externo.two_buttons_fails
 #print axioms CincoEstados.projection
 #print axioms CincoEstados.size
 #print axioms CincoEstados.action
@@ -6908,12 +6912,15 @@ import Formalizations
 #print axioms CuatroYTres.restore
 #print axioms CuatroYTres.maps
 #print axioms CuatroYTres.sizes
+#print axioms CuatroYTres.toThreeMaps
 #print axioms CuatroYTres.coordinates
 #print axioms CuatroYTres.reduction
 #print axioms CuatroYTres.identified
 #print axioms CuatroYTres.switch
 #print axioms CuatroYTres.only_one
+#print axioms CuatroYTres.three_maps_suffice
 #print axioms CuatroYTres.upper
+#print axioms CuatroYTres.erase_needed
 #print axioms CuatroYTres.blocks
 #print axioms CuatroYTres.four_needed
 #print axioms CuatroYTres.small_source
