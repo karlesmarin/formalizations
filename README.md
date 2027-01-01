@@ -25,6 +25,10 @@ results.
 🦉 **Isabelle/HOL.** Some results are also formalized in Isabelle (ports of Lean modules, and entries prepared for
 the Archive of Formal Proofs); see [`Isabelle/README.md`](Isabelle/README.md). They are built separately from Lean.
 
+🐦 **Agda.** Some results are formalized in Agda (`--safe --without-K`, built-ins only, no postulates); see
+[`Agda/README.md`](Agda/README.md). Each folder has its own pinned Docker image and check script with negative
+controls, run by the [agda workflow](.github/workflows/agda.yml).
+
 📐 **Transformer attention, Part I.** An [Isabelle2026/AFP session](Isabelle/TransformerAttentionPartI/)
 formalizes eight groups of conditional results on finite attention laws,
 instrument calibration, truncation, softmax stability and a Ci–RoPE integral
