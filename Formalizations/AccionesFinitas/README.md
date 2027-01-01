@@ -1,0 +1,69 @@
+# Finite actions: recovering term operations
+
+Lean 4 / Mathlib formalization accompanying the paper *Recovering the term operations of elementary abelian 2-groups needs five added points, or four and three. Ternary lower bounds and a classification checked in Lean* (Carles Marín).
+
+Module and declaration names are in Spanish, as cited by the paper.
+
+## Paper results and declarations
+
+| Paper | What Lean checks | Declarations |
+|---|---|---|
+| Theorem 3 | bijection with ker M, rank criterion, exact minimum | `Rango.unary`, `Rango.reconstructs_iff_rank`, `Reconstruccion.naturalEquiv`, `Reconstruccion.minimum` |
+| Corollary 4 | discrepancies and count after deleting planes | `Independencia.any_discrepancies`, `Independencia.after_count` |
+| Proposition 6 | equal frequencies, 16 and 32 natural rules | `Emparejados.matched`, `Emparejados.card_A`, `Emparejados.card_B`, `Emparejados.same_frequency` |
+| Theorem 7 | classification of natural operations, uniqueness | `Aridades.natural_iff`, `Aridades.unique` |
+| Proposition 8 | two copies and three copies | `Aridades.two_copies`, `Aridades.three_copies` |
+| Theorem 9 | both minima (5; maximum 4 and total 7) | `CuatroEstados.minimum_five`, `CuatroYTres.minimum_seven` |
+| Lemma 10 | upper bound (Lean assumes all maps; the paper shows that three suffice) | `CuatroYTres.reduction`, `CuatroYTres.only_one`, `CuatroYTres.upper` |
+| Lemma 11 | the five-point action | `CincoEstados.five_states` |
+| Lemma 12 | lower bound | `CuatroYTres.six`, `CuatroYTres.two_required` |
+| Theorem 13 | classification and count | `Parejas.optimal_iff`, `TiposOptimos.classification` |
+| Theorem 14 | classification of the five-point actions | `CincoOptimos.forced_fold`, `CincoOptimos.single_classification` |
+| Proposition 15 | size bound and regular example (the application to the optimal actions is in the paper) | `PanelMinimo.small_action`, `PanelMinimo.regular_fails` |
+| Lemma 16 | commutation with injections and six failures | `Terna.injection`, `Terna.six_failures` |
+| Proposition 17 | in set models (syntactic derivability is not claimed) | `Continuar.criterion`, `Reflejar.continuation_iff` |
+| Proposition 18 | certificates, uniqueness and transport | `RespuestaLLM.certificate_or_two_solutions`, `RespuestaLLM.binary_split`, `RespuestaLLM.transport` |
+| Definition 1 | natural operations and injections | `Naturalidad.allEquiv`, `Naturalidad.embeddingsEquiv` |
+
+Proposition 5 (the Fano plane count) is not formalized: the paper proves it in the text and checks it
+by exhaustive computation.
+
+## Modules
+
+| Module | Content |
+|---|---|
+| `Terna` | A ternary operation and its six failures |
+| `Naturalidad` | Operations that survive a change of states in a finite action |
+| `Reconstruccion` | How many two-bit quotients reconstruct an action from the one-bit readings |
+| `Independencia` | What can be violated when one test is removed |
+| `Aridades` | Unary reconstruction, odd sums and copies |
+| `PanelMinimo` | Separating operations from common laws |
+| `CincoEstados` | Two copies of a reading and a fixed state |
+| `CuatroEstados` | The minimum size of an object excluding the ternary sum |
+| `CuatroYTres` | Four states and three, with all maps between objects |
+| `Parejas` | Classification of the extensions by four and three states |
+| `TiposOptimos` | Number of classes of minimum extensions for binary actions |
+| `CincoOptimos` | Classification of the optimal five-state additions |
+| `SegmentosCerrados` | What the endpoints of an oriented segment forget |
+| `Sierpinski` | One chain connecting Jost p. 267 and Caramello pp. 75, 126 and 131 |
+| `Continuar` | The question that separates one turn from rest |
+| `Reflejar` | Which information is preserved when segments are translated |
+| `RespuestaLLM` | When an answer admits a certificate |
+| `Rango` | The reconstruction criterion through the rank of the incidence matrix |
+| `Emparejados` | Two designs of eleven rows with the same frequencies |
+
+`SegmentosCerrados` and `Sierpinski` are the segment and Heyting-algebra controls used by the circle modules.
+
+## Check
+
+From the repository root:
+
+    lake exe cache get
+    lake build
+
+No `sorry`, no `native_decide`. The axioms of the results are printed by `FormalizationsTest/Axioms.lean`; they are
+among `propext`, `Classical.choice` and `Quot.sound`.
+
+## Acknowledgement
+
+I worked with an AI assistant.
