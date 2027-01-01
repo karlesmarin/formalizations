@@ -19,6 +19,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Build the pinned Agda image
-        run: docker build -t agda-${{ matrix.folder }} Agda/${{ matrix.folder }}
-      - name: Type-check the files and run the negative controls (last line must be "=== fallos: 0")
-        run: docker run --rm --network none -v "$PWD/Agda/${{ matrix.folder }}:/src:ro" agda-${{ matrix.folder }} sh /src/comprobar.sh
+        run: docker build -t agda-check Agda/${{ matrix.folder }}
+      - name: "Type-check the files and run the negative controls (the last line must be: === fallos: 0)"
+        run: docker run --rm --network none -v "$PWD/Agda/${{ matrix.folder }}:/src:ro" agda-check sh /src/comprobar.sh
