@@ -25,8 +25,8 @@ Module and declaration names are in Spanish, as cited by the paper.
 | Proposition 18 | certificates, uniqueness and transport | `RespuestaLLM.certificate_or_two_solutions`, `RespuestaLLM.binary_split`, `RespuestaLLM.transport` |
 | Definition 1 | natural operations and injections | `Naturalidad.allEquiv`, `Naturalidad.embeddingsEquiv` |
 
-Proposition 5 (the Fano plane count) is not formalized: the paper proves it in the text and checks it
-by exhaustive computation.
+Proposition 5 (the Fano plane count) is not part of the Lean code. It is checked in Isabelle/HOL, theorem
+`seven` of [`Isabelle/Fano_Seven`](../../Isabelle/Fano_Seven).
 
 ## Modules
 
