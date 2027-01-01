@@ -1,0 +1,4 @@
+session Fano_Seven = HOL +
+  options [timeout = 600]
+  theories
+    Fano_Seven

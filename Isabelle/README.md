@@ -148,6 +148,7 @@ Sessions that were finished in the working queue and had not been uploaded.
 | `ArchimedesZone/` (`Archimedes_Zone`) | Archimedes' hat-box theorem: the area of the zone of a sphere of radius r between heights a and b is 2 pi r (b - a) |
 | `ERTLower/` (`ERT_Lower`) | Erdős–Rubin–Taylor lower bound for the bipartite list-colouring threshold: 2^k <= n(k) (formal-conjectures erdos_629 variant) |
 | `SchurNumbers/` (`Schur_Numbers`) | Schur numbers S(2) = 4 and S(3) = 13 (statements as in atlas-lean) |
+| `Fano_Seven/` (`Fano_Seven`) | from *Recovering the term operations of elementary abelian 2-groups needs five added points, or four and three* (January 2027), Proposition prop:seven: of the 35 choices of four planes of the Fano plane, 28 recover the unary operations and each of the other 7 admits 16 solutions; those 7 are in bijection with the points, each missing exactly one (`seven`); built as its own session over HOL |
 | `Erdos1148Weaker/` (`Erdos_1148_Weaker`) | Every n is x^2 + y^2 - z^2 with x^2, y^2, z^2 <= n + 2 sqrt n (weaker form of Erdős problem 1148, formal-conjectures) |
 | `RowLemma/` (`Row_Lemma`) | Row lemma of characters_at_aP: shift-compatible row operators give h^A = (1 - S)^2 h (d even) and (1 - S^2) h (d odd) |
 | `BoundaryInertia/` (`Boundary_Inertia_Arith`) | Arithmetic of the boundary inertia inequality N(q-1)+C(N+2,2) <= M, its m x 4 form 2(3m-1)(q-1) <= m(m+7) and the equivalence with 6q <= m+13 for m >= 5 |
