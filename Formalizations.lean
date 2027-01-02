@@ -1228,6 +1228,12 @@ public import Formalizations.AccionesFinitas.RespuestaLLM
 public import Formalizations.AccionesFinitas.Rango
 public import Formalizations.AccionesFinitas.Emparejados
 public import Formalizations.AccionesFinitas.Externo
+public import Formalizations.AccionesFinitas.Sobreyecciones
+public import Formalizations.AccionesFinitas.SobreyeccionesCuatroTres
+public import Formalizations.AccionesFinitas.UnarioPrimo
+public import Formalizations.AccionesFinitas.UnarioPrimoAridad
+public import Formalizations.AccionesFinitas.UnarioPrimoMinimos
+public import Formalizations.AccionesFinitas.CuatroCiclico
 public import Formalizations.EnsayosObservacion.Horizonte
 public import Formalizations.EnsayosObservacion.HorizonteGeneral
 public import Formalizations.EnsayosObservacion.OrigenMoore

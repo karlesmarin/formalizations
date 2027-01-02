@@ -1,6 +1,6 @@
 # Finite actions: recovering term operations
 
-Lean 4 / Mathlib formalization accompanying the paper *Recovering the term operations of elementary abelian 2-groups needs five added points, or four and three. Ternary lower bounds and a classification checked in Lean* (Carles Marín).
+Lean 4 / Mathlib formalization accompanying the paper *Recovering the term operations of elementary abelian groups needs 2p added points for odd p and five for p = 2. Lower bounds and classifications checked in Lean* (Carles Marín).
 
 Module and declaration names are in Spanish, as cited by the paper.
 
@@ -19,10 +19,16 @@ Module and declaration names are in Spanish, as cited by the paper.
 | Lemma 12 | lower bound | `CuatroYTres.six`, `CuatroYTres.two_required` |
 | Theorem 13 | classification and count | `Parejas.optimal_iff`, `TiposOptimos.classification` |
 | Theorem 14 | classification of the five-point actions | `CincoOptimos.forced_fold`, `CincoOptimos.single_classification` |
-| Proposition 15 | the sequent in every object of the catalogue and of both optimal extensions, and the size of the smallest countermodel | `Externo.every_object`, `Externo.smallest_countermodel`, `Externo.two_buttons_fails` |
-| Lemma 16 | commutation with injections and six failures | `Terna.injection`, `Terna.six_failures` |
-| Proposition 17 | in set models with the fifteen axioms (syntactic derivability is not claimed) | `Continuar.continue_iff_null`, `Reflejar.continuation_iff` |
-| Proposition 18 | certificates, uniqueness and transport | `RespuestaLLM.certificate_or_two_solutions`, `RespuestaLLM.binary_split`, `RespuestaLLM.transport` |
+| Theorem 15 | surjective arrows only: sizes 4, 7 and 6, one arrow never suffices, two suffice on six points, three are needed on the pair four and three | `Sobreyecciones.four_needed`, `Sobreyecciones.seven_needed`, `Sobreyecciones.six_points`, `Sobreyecciones.six_attained`, `Sobreyecciones.one_arrow_never`, `Sobreyecciones.two_arrows`, `Sobreyecciones.one_charged_arrow`, `SobreyeccionesCuatroTres.two_never`, `SobreyeccionesCuatroTres.three_attained` |
+| After Theorem 15 | which of the eighteen arrows that touch the pair recover the terms, and the 128 minimal sets | `SobreyeccionesCuatroTres.recovers_iff`, `SobreyeccionesCuatroTres.minimal_iff`, `SobreyeccionesCuatroTres.count_three` |
+| Proposition 16 | minimum number of planes, for every prime | `UnarioPrimo.minimum_number`, `UnarioPrimo.card_points` |
+| Theorem 17 | odd prime: affine sums, two copies recover the terms, and the minimum 2p | `UnarioPrimo.base_iff`, `UnarioPrimo.recovers_two`, `UnarioPrimo.not_recovers`, `UnarioPrimo.minimum_single`, `UnarioPrimo.minimum_max`, `UnarioPrimo.minimum_total` |
+| Theorem 18 | one added action of 2p points, on a complete base: it must be two copies of one action, and different characters give different classes | `UnarioPrimo.single_classification`, `UnarioPrimo.two_iso` |
+| Theorem 19 | the cyclic group of order four: eight points, and the classification of the actions of eight points | `CuatroCiclico.exists_large_four`, `CuatroCiclico.recovers_W`, `CuatroCiclico.classification_four` |
+| Proposition 20 | the sequent in every object of the catalogue and of both optimal extensions, and the size of the smallest countermodel | `Externo.every_object`, `Externo.smallest_countermodel`, `Externo.two_buttons_fails` |
+| Lemma 21 | commutation with injections and six failures | `Terna.injection`, `Terna.six_failures` |
+| Proposition 22 | in set models with the fifteen axioms (syntactic derivability is not claimed) | `Continuar.continue_iff_null`, `Reflejar.continuation_iff` |
+| Proposition 23 | certificates, uniqueness and transport | `RespuestaLLM.certificate_or_two_solutions`, `RespuestaLLM.binary_split`, `RespuestaLLM.transport` |
 | Definition 1 | natural operations and injections | `Naturalidad.allEquiv`, `Naturalidad.embeddingsEquiv` |
 
 Proposition 5 (the Fano plane count) is not part of the Lean code. It is checked in Isabelle/HOL, theorem
@@ -52,6 +58,12 @@ Proposition 5 (the Fano plane count) is not part of the Lean code. It is checked
 | `RespuestaLLM` | When an answer admits a certificate |
 | `Rango` | The reconstruction criterion through the rank of the incidence matrix |
 | `Emparejados` | Two designs of eleven rows with the same frequencies |
+| `Sobreyecciones` | Surjective arrows only: sizes and number of arrows |
+| `SobreyeccionesCuatroTres` | Which surjective arrows of the pair four and three recover the terms |
+| `UnarioPrimo` | The minimum number of two-dimensional quotients, for every prime |
+| `UnarioPrimoAridad` | Higher arity for odd primes: one more object of 2p points, and nothing smaller |
+| `UnarioPrimoMinimos` | Odd primes: the two minima and the classification of the additions of 2p points |
+| `CuatroCiclico` | The cyclic group of order four needs eight added points |
 
 `SegmentosCerrados` and `Sierpinski` are the segment and Heyting-algebra controls used by the circle modules.
 
