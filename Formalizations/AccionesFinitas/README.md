@@ -1,6 +1,6 @@
 # Finite actions: recovering term operations
 
-Lean 4 / Mathlib formalization accompanying the paper *Recovering the term operations of elementary abelian groups needs 2p added points for odd p and five for p = 2. Lower bounds and classifications checked in Lean* (Carles Marín).
+Lean 4 / Mathlib formalization accompanying the paper *Recovering the term operations of actions of elementary abelian groups needs 2p added points for odd p and five for p = 2. Lower bounds and classifications checked in Lean* (Carles Marín).
 
 Module and declaration names are in Spanish, as cited by the paper.
 
@@ -21,14 +21,18 @@ Module and declaration names are in Spanish, as cited by the paper.
 | Theorem 14 | classification of the five-point actions | `CincoOptimos.forced_fold`, `CincoOptimos.single_classification` |
 | Theorem 15 | surjective arrows only: sizes 4, 7 and 6, one arrow never suffices, two suffice on six points, three are needed on the pair four and three | `Sobreyecciones.four_needed`, `Sobreyecciones.seven_needed`, `Sobreyecciones.six_points`, `Sobreyecciones.six_attained`, `Sobreyecciones.one_arrow_never`, `Sobreyecciones.two_arrows`, `Sobreyecciones.one_charged_arrow`, `SobreyeccionesCuatroTres.two_never`, `SobreyeccionesCuatroTres.three_attained` |
 | After Theorem 15 | which of the eighteen arrows that touch the pair recover the terms, and the 128 minimal sets | `SobreyeccionesCuatroTres.recovers_iff`, `SobreyeccionesCuatroTres.minimal_iff`, `SobreyeccionesCuatroTres.count_three` |
-| Proposition 16 | minimum number of planes, for every prime | `UnarioPrimo.minimum_number`, `UnarioPrimo.card_points` |
-| Theorem 17 | odd prime: affine sums, two copies recover the terms, and the minimum 2p | `UnarioPrimo.base_iff`, `UnarioPrimo.recovers_two`, `UnarioPrimo.not_recovers`, `UnarioPrimo.minimum_single`, `UnarioPrimo.minimum_max`, `UnarioPrimo.minimum_total` |
-| Theorem 18 | one added action of 2p points, on a complete base: it must be two copies of one action, and different characters give different classes | `UnarioPrimo.single_classification`, `UnarioPrimo.two_iso` |
-| Theorem 19 | the cyclic group of order four: eight points, and the classification of the actions of eight points | `CuatroCiclico.exists_large_four`, `CuatroCiclico.recovers_W`, `CuatroCiclico.classification_four` |
-| Proposition 20 | the sequent in every object of the catalogue and of both optimal extensions, and the size of the smallest countermodel | `Externo.every_object`, `Externo.smallest_countermodel`, `Externo.two_buttons_fails` |
-| Lemma 21 | commutation with injections and six failures | `Terna.injection`, `Terna.six_failures` |
-| Proposition 22 | in set models with the fifteen axioms (syntactic derivability is not claimed) | `Continuar.continue_iff_null`, `Reflejar.continuation_iff` |
-| Proposition 23 | certificates, uniqueness and transport | `RespuestaLLM.certificate_or_two_solutions`, `RespuestaLLM.binary_split`, `RespuestaLLM.transport` |
+| Theorem 16 | all equivariant arrows or only the surjective ones: the minimum is two, and three with added objects of at most four points | `FlechasLibres.one_never`, `FlechasLibres.two_never_small`, `FlechasLibres.minimum_arrows`, `FlechasLibres.minimum_small` |
+| Proposition 17 | minimum number of planes, for every prime | `UnarioPrimo.minimum_number`, `UnarioPrimo.card_points` |
+| Theorem 18 | odd prime: affine sums, two copies recover the terms, and the minimum 2p | `UnarioPrimo.base_iff`, `UnarioPrimo.recovers_two`, `UnarioPrimo.not_recovers`, `UnarioPrimo.minimum_single`, `UnarioPrimo.minimum_max`, `UnarioPrimo.minimum_total` |
+| Theorem 19 | one added action of 2p points, on a complete base: it must be two copies of one action, and different characters give different classes | `UnarioPrimo.single_classification`, `UnarioPrimo.two_iso` |
+| Theorem 20 | odd prime: two arrows recover the terms on two copies, one arrow never does | `UnarioPrimoFlechas.two_arrows`, `UnarioPrimoFlechas.one_arrow_never`, `UnarioPrimoFlechas.minimum_arrows` |
+| Theorem 21 | the cyclic group of order four: eight points, and the classification of the actions of eight points | `CuatroCiclico.exists_large_four`, `CuatroCiclico.recovers_W`, `CuatroCiclico.classification_four` |
+| Theorem 22 | cyclic group of order n at least three: two regular orbits recover the terms, and 2n is the least size of one added action exactly when n is a prime power | `CopiasPotenciaPrima.recovers_regular`, `CopiasPotenciaPrima.exists_large`, `CopiasPotenciaPrima.classification`, `CopiasPotenciaPrima.exists_smaller`, `CopiasPotenciaPrima.least_iff` |
+| Theorem 23 | a fixed point and two copies of each quotient, for quotients of an abelian group that separate its points; 2a + 2b + 1 points for coprime a, b, and eleven for order six (the minimum for order six is not claimed) | `CopiasYPunto.recovers_fold`, `CopiasYPunto.card_fold`, `CopiasYPunto.recovers_coprime`, `CopiasYPunto.card_mix`, `CopiasYPunto.mix_lt`, `CopiasYPunto.recovers_six` |
+| Proposition 24 | the sequent in every object of the catalogue and of both optimal extensions, and the size of the smallest countermodel | `Externo.every_object`, `Externo.smallest_countermodel`, `Externo.two_buttons_fails` |
+| Lemma 25 | commutation with injections and six failures | `Terna.injection`, `Terna.six_failures` |
+| Proposition 26 | in set models with the fifteen axioms (syntactic derivability is not claimed) | `Continuar.continue_iff_null`, `Reflejar.continuation_iff` |
+| Proposition 27 | certificates, uniqueness and transport | `RespuestaLLM.certificate_or_two_solutions`, `RespuestaLLM.binary_split`, `RespuestaLLM.transport` |
 | Definition 1 | natural operations and injections | `Naturalidad.allEquiv`, `Naturalidad.embeddingsEquiv` |
 
 Proposition 5 (the Fano plane count) is not part of the Lean code. It is checked in Isabelle/HOL, theorem
@@ -64,6 +68,10 @@ Proposition 5 (the Fano plane count) is not part of the Lean code. It is checked
 | `UnarioPrimoAridad` | Higher arity for odd primes: one more object of 2p points, and nothing smaller |
 | `UnarioPrimoMinimos` | Odd primes: the two minima and the classification of the additions of 2p points |
 | `CuatroCiclico` | The cyclic group of order four needs eight added points |
+| `CopiasYPunto` | Two copies of each quotient and a fixed point: eleven points suffice for the cyclic group of order six |
+| `CopiasPotenciaPrima` | Two regular orbits are the least addition exactly when the order is a prime power |
+| `UnarioPrimoFlechas` | Odd primes: two arrows recover the terms and one does not |
+| `FlechasLibres` | The least number of arrows when non-surjective arrows are admitted |
 
 `SegmentosCerrados` and `Sierpinski` are the segment and Heyting-algebra controls used by the circle modules.
 

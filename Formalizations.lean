@@ -1234,6 +1234,10 @@ public import Formalizations.AccionesFinitas.UnarioPrimo
 public import Formalizations.AccionesFinitas.UnarioPrimoAridad
 public import Formalizations.AccionesFinitas.UnarioPrimoMinimos
 public import Formalizations.AccionesFinitas.CuatroCiclico
+public import Formalizations.AccionesFinitas.CopiasYPunto
+public import Formalizations.AccionesFinitas.CopiasPotenciaPrima
+public import Formalizations.AccionesFinitas.UnarioPrimoFlechas
+public import Formalizations.AccionesFinitas.FlechasLibres
 public import Formalizations.EnsayosObservacion.Horizonte
 public import Formalizations.EnsayosObservacion.HorizonteGeneral
 public import Formalizations.EnsayosObservacion.OrigenMoore
