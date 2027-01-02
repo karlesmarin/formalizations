@@ -287,3 +287,7 @@
 "Isabelle/BSRFewerMarksReductions/Sixteen_Marks_Bound/Zarankiewicz_Value.thy" = "AlgebraicGeometry/SegrePersistence"
 "Isabelle/BSRFewerMarksChain/Display_Chain_85/Eight_By_Five.thy" = "AlgebraicGeometry/SegrePersistence"
 "Isabelle/BSRFewerMarksChain/Display_Chain_105/Ten_By_Five.thy" = "AlgebraicGeometry/SegrePersistence"
+"Isabelle/RelayReciprocity/Relay_Reciprocity.thy" = "Physics"
+"Isabelle/SOSProductRelation/SOS_Patterns/SOS_Patterns.thy" = "Combinatorics/Zarankiewicz"
+"Isabelle/AFP/Hilbert_Symbol/Rational_Hilbert_Symbol.thy" = "NumberTheory/Residues"
+"Isabelle/AFP/Hilbert_Symbol/Hilbert_Reciprocity.thy" = "NumberTheory/Residues"

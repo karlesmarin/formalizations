@@ -1,0 +1,12 @@
+chapter AFP
+
+session Hilbert_Symbol = "HOL-Number_Theory" +
+  options [timeout = 900]
+  sessions
+    Probabilistic_Prime_Tests
+  theories
+    Rational_Hilbert_Symbol
+    Hilbert_Reciprocity
+  document_files
+    "root.tex"
+    "root.bib"

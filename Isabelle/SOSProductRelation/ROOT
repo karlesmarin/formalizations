@@ -4,3 +4,8 @@ session SOS_Product_Relation = "HOL-Analysis" +
   options [timeout = 900]
   theories
     SOS_Product_Relation
+
+session SOS_Patterns in "SOS_Patterns" = SOS_Product_Relation +
+  options [timeout = 900]
+  theories
+    SOS_Patterns
