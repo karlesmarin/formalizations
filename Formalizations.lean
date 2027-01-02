@@ -1234,3 +1234,7 @@ public import Formalizations.EnsayosObservacion.OrigenMoore
 public import Formalizations.EnsayosObservacion.Mitades
 public import Formalizations.EnsayosObservacion.MemoriaMitades
 public import Formalizations.EnsayosObservacion.Siete
+public import Formalizations.EnsayosObservacion.Observaciones
+public import Formalizations.EnsayosObservacion.Garantias
+public import Formalizations.EnsayosObservacion.PoliticasEfectivas
+public import Formalizations.EnsayosObservacion.ModuloLocal

@@ -14,6 +14,10 @@ Module and declaration names are partly in Spanish, as cited by the essays.
 | II, reset | `n - c` additional trials suffice; some boxes need them all | `OrigenMoore.reinicios`, `OrigenMoore.ajustada`, `OrigenMoore.ajustada_adaptativa` |
 | II, criterion | with `k` halvings, equal responses exactly for equal residues modulo `2 ^ (k + 1)` | `Mitades.experiment` |
 | II, memory | `2 ^ (k + 1)` states are needed and suffice, and their square with reset | `MemoriaMitades.exact_memory` |
+| II, kinds of questions | finite, decidable, affirmable and measurable questions form a strict chain; a strategy exists exactly for locally constant questions | `Observaciones.strict_chain`, `Observaciones.policy_iff` |
+| II, guarantee and possibility | finite guarantees give the interior and finite possibilities the closure; the complete profile determines the number | `Garantias.finite_guarantee`, `Garantias.every_prefix`, `Garantias.singleton_gap` |
+| II, programs that stop | a computable policy exists exactly for computable questions with a computable modulus | `PoliticasEfectivas.characterization`, `PoliticasEfectivas.no_extra` |
+| II, the two conditions | they are independent, and questions of different computability can need the same prefixes | `ModuloLocal.first_example`, `ModuloLocal.second_example`, `ModuloLocal.same_requirements` |
 
 The count of the four-of-seven design is also checked in Isabelle/HOL, theorem `seven` of
 [`Isabelle/Fano_Seven`](../../Isabelle/Fano_Seven).
